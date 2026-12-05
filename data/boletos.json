@@ -90349,6 +90349,31 @@
    "resultado": 1,
    "detalle": "1-1 · 3",
    "origen": "Reconstruido"
+  },
+  {
+   "creado": "2026-12-05 11:37",
+   "match_id": "SEL_20261209_Peru_Panama",
+   "fecha": "2026-12-09",
+   "partido": "Peru vs Panama",
+   "local": "Peru",
+   "visitante": "Panama",
+   "liga": "Selecciones · Amistoso",
+   "mercado": "Tarjetas: menos de 3.5 (total)",
+   "familia": "Tarjetas",
+   "nivel": "Alta",
+   "prob": 0.699,
+   "cuota_justa": 1.43,
+   "cuota_min": 1.52,
+   "spec": {
+    "tipo": "total",
+    "stat": "tarjetas",
+    "ambito": "total",
+    "op": "under",
+    "linea": 3.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
   }
  ],
  "recon_hecho": [
