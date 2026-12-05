@@ -101,3 +101,21 @@ def test_excel_de_registro(tmp_path):
         assert not any(isinstance(v, str) and v.startswith(("#", "Err:")) for v in vals)
         assert any(isinstance(v, str) and "Mercado" not in v and "% de acierto en" in v for v in vals) or True
         assert 5.0 in vals or 5 in vals                               # ganancia de 'Mis análisis' = 5*(2-1)
+
+
+def test_traer_de_github_mezcla_sin_pisar_lo_tuyo(tmp_path):
+    from conftest import modulo
+    ns = modulo("excel_desde_github_traer_los_datos_del_")
+    base = {"match_id": "A_1", "mercado": "Más de 2.5", "resultado": None, "detalle": ""}
+    local = {"consejos": [dict(base)], "boletos": [{"id": 1}], "recon_hecho": ["x"]}
+    remoto = {"consejos": [{**base, "resultado": 1, "detalle": "3 goles"}, {**base, "match_id": "B_2"}], "recon_hecho": ["y"]}
+    guardado = {}
+    class R:
+        def raise_for_status(self): pass
+        def json(self): return remoto
+    ns["requests"] = type("Q", (), {"get": staticmethod(lambda *a, **k: R())})
+    ns["_cargar"] = lambda: local; ns["_guardar"] = lambda d: guardado.update(d)
+    ns["RECON_CFG"] = {"max_ids": 100}
+    assert ns["traer_de_github"]("u/r") == (1, 1)
+    assert guardado["consejos"][0]["resultado"] == 1 and len(guardado["consejos"]) == 2
+    assert guardado["boletos"] == [{"id": 1}] and guardado["recon_hecho"] == ["x", "y"]

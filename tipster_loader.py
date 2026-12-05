@@ -35,6 +35,8 @@ def cargar(ns=None, shim=True, hasta=None):
         t = f.read_text(encoding="utf-8")
         if MARCA_FINAL in t:
             final = t; break
+        if "# SOLO_COLAB" in t:
+            continue                                    # celdas que solo se usan a mano en Colab
         if hasta is not None and f.name[:2] > hasta:
             break
         exec(compile(limpio(t), str(f), "exec"), ns)

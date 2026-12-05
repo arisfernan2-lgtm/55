@@ -46,3 +46,6 @@ Crea un secret `APIFOOTBALL_KEY` (Settings → Secrets → Actions) con tu clave
 
 ## Historial reconstruido
 `reconstruir_consejos(hist)` (src/53_zz) crea consejos de partidos ya jugados de los últimos 21 días usando solo datos anteriores a cada bloque de 7 días (origen "Reconstruido"). Corre dentro de "Actualizar todo".
+
+## Excel rápido en Colab
+La celda "Excel actualizado sin correr todo el modelo" (src/54_zzz, marcada # SOLO_COLAB, que el cargador omite) trae a Drive lo que calculó GitHub y regenera registro_55.xlsx.
