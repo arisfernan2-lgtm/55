@@ -333,7 +333,16 @@ function renderTabs(){
 function trendRow(label,a,b,fmt){
   return '<tr><td>'+label+'</td><td>'+fmt(a)+'</td><td>'+fmt(b)+'</td></tr>';
 }
+/* El detalle de cada partido pesa miles de elementos: se dibuja solo al abrirlo (antes: todos de golpe = lag en el celular) */
+var LAZY={},LAZYN=0;
 function matchHTML(m){
+  var full=matchHTMLFull(m),a='<div class="body">',i=full.indexOf(a),fin='</div></details>';
+  if(i<0||full.slice(-fin.length)!==fin)return full;
+  var id=++LAZYN;LAZY[id]=full.slice(i+a.length,full.length-fin.length);
+  return full.slice(0,i)+'<div class="body" data-lazy="'+id+'"></div></details>'}
+document.addEventListener("toggle",function(ev){var d=ev.target;if(!d||!d.classList||!d.classList.contains("match")||!d.open)return;
+  var b=d.querySelector(".body[data-lazy]");if(!b)return;var id=b.getAttribute("data-lazy");b.innerHTML=LAZY[id]||"";b.removeAttribute("data-lazy");delete LAZY[id]},true);
+function matchHTMLFull(m){
   CUR_M=m;
   var p=m.prob||{}, inc=m.incert||{}, c=m.corners||{}, tl=(m.tendencias||{}).local||{}, tv=(m.tendencias||{}).visitante||{};
   var apuestas=m.apuestas||[], nval=apuestas.filter(function(b){return b.valor}).length;

@@ -3,9 +3,20 @@ import json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent
 
 
+def _redondear(x, nd=5):
+    if isinstance(x, float):
+        return round(x, nd)
+    if isinstance(x, list):
+        return [_redondear(v, nd) for v in x]
+    if isinstance(x, dict):
+        return {k: _redondear(v, nd) for k, v in x.items()}
+    return x
+
+
 def main():
     datos = (ROOT / "site" / "dashboard_v4_data.json").read_text(encoding="utf-8")
-    json.loads(datos)                                          # valida que sea JSON
+    obj = json.loads(datos)                                    # valida que sea JSON
+    datos = json.dumps(_redondear(obj), ensure_ascii=False, separators=(",", ":"))   # sin espacios y con 5 decimales: el panel pesa bastante menos
     tpl = (ROOT / "panel" / "dashboard_tpl.html").read_text(encoding="utf-8")
     assert "__DATA__" in tpl and "IS_SAMPLE = true" in tpl, "la plantilla no tiene los marcadores esperados"
     html = tpl.replace("__DATA__", datos.replace("</", "<\\/")).replace("IS_SAMPLE = true", "IS_SAMPLE = false", 1)
