@@ -25,6 +25,9 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.a
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
   e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(C).then(h=>h.put(e.request,c));return r}).catch(()=>caches.match(e.request)))});
 """, encoding="utf-8")
+    xl = ROOT / "data" / "registro_55.xlsx"                      # el Excel de registro también queda descargable desde el panel publicado
+    if xl.exists():
+        shutil.copy(xl, ROOT / "site" / "registro_55.xlsx")
     print(f"✅ Panel generado: site/index.html ({len(html)/1e6:.1f} MB)")
 
 
