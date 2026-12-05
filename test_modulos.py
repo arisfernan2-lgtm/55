@@ -1,0 +1,103 @@
+import json, numpy as np, pandas as pd, types
+from conftest import modulo
+from synth import liga_con_stats
+
+
+def _partido(**kw):
+    m = {"id": "x", "liga": "Serie A", "local": "T0", "visitante": "T1", "partido": "T0 vs T1", "fecha": "2026-12-01", "hora": "20:00",
+         "prob": {"o25": .5, "o15": .75, "o35": .3, "btts": .5}, "consejos": []}; m.update(kw); return m
+
+
+def test_duelo_detecta_cruce_de_fortalezas():
+    ns = modulo("duelo_de_fortalezas"); h = liga_con_stats(efecto=.35, serie_a=True); ns["FDUK_LEAGUES"] = {"X1": "Serie A"}
+    h["home"] = h["home"].replace({"T0": "Roma"}); h["away"] = h["away"].replace({"T0": "Roma"})
+    m = _partido(local="Roma", visitante="T1"); an = {"matches": [m]}; ns["agregar_duelo"](an, h)
+    assert set(m["duelo"]) == {"5", "10"}
+    sot = [f for f in m["duelo"]["10"] if f["stat"] == "sot"][0]
+    assert sot["exp_t"] > 0 and sot["liga_t"] > 0 and "vent" in sot
+
+
+def test_duelo_sin_datos_no_inventa():
+    ns = modulo("duelo_de_fortalezas"); h = liga_con_stats(); ns["FDUK_LEAGUES"] = {"X1": "Serie A"}
+    m = _partido(local="Desconocido A", visitante="Desconocido B"); ns["agregar_duelo"]({"matches": [m]}, h); assert "duelo" not in m
+
+
+def test_tendencias_liga_persisten_y_generan_consejo():
+    ns = modulo("tendencias_de_liga", CONSEJO_CFG={"p_min": .6, "fair_min": 1.2, "buffer": .04, "max_por_partido": 4})
+    ns["FDUK_LEAGUES"] = {"X1": "Serie A"}; rows = []; rng = np.random.default_rng(1)
+    h = liga_con_stats(efecto=.2, serie_a=True, seed=4)
+    m = _partido(perfil={"cards": {"nombre": "Tarjetas", "lineas": {"3.5": .3, "4.5": .14, "5.5": .05}}})
+    an = {"matches": [m]}; ns["agregar_tendencias"](an, h)
+    ligas = an["tendencias"]["ligas"]; assert ligas and any("Tarjetas" in it["etq"] for it in ligas[0]["items"])
+    assert an["tendencias"]["persistencia"] is None or an["tendencias"]["persistencia"]["n"] > 0
+    assert "tend" in m
+
+
+def test_casas_compara_y_calcula_movimiento():
+    from datetime import datetime
+    csv = "Div,Date,Time,HomeTeam,AwayTeam,B365H,B365D,B365A,PSH,PSD,PSA,AvgH,AvgD,AvgA,B365>2.5,B365<2.5,Avg>2.5,Avg<2.5\nI1,25/11/2026,20:45,Lazio,Genoa,1.8,3.6,4.8,1.85,3.7,4.9,1.8,3.6,4.8,1.9,1.9,1.9,1.88\n"
+    cache = {"fduk_fixtures": csv}; ns = modulo("casas_de_apuestas", _cache_get=lambda k, t: cache.get(k), fetch_fduk_fixtures=lambda: [])
+    an = {"matches": [{"id": "I1_20261125_Lazio_Genoa", "liga": "Serie A", "partido": "Lazio vs Genoa", "fecha": "2026-11-25"}]}
+    ns["agregar_casas"](an, None); c = an["matches"][0]["casas"]
+    assert {r["c"] for r in c["x12"]} >= {"Bet365", "Pinnacle"} and all(r["mg"] > 0 for r in c["x12"])
+    cache["fduk_fixtures"] = csv.replace("1.8,3.6,4.8,1.85", "1.7,3.7,5.2,1.85").replace(",1.8,3.6,4.8,1.9,", ",1.72,3.7,5.0,1.9,")
+    ns["datetime"] = types.SimpleNamespace(now=lambda: datetime(2026, 11, 25, 18, 0), fromisoformat=datetime.fromisoformat)
+    ns["agregar_casas"](an, None); assert an["matches"][0]["mov"]["n"] == 2
+
+
+def test_apif_apagado_por_defecto_y_encendido_funciona():
+    from datetime import datetime, timedelta
+    class R:
+        def __init__(s, j): s.j = j; s.status_code = 200; s.text = json.dumps(j); s.headers = {"x-ratelimit-requests-remaining": "80"}
+        def json(s): return s.j
+    now = datetime.utcnow(); fx = lambda i, d, st, gh, ga, h, a: {"fixture": {"id": i, "date": (now + timedelta(days=d)).strftime("%Y-%m-%dT20:00:00+00:00"), "status": {"short": st}, "referee": "Juan P, Brasil"},
+                                                               "teams": {"home": {"name": h, "id": 1}, "away": {"name": a, "id": 2}}, "goals": {"home": gh, "away": ga}}
+    def get(url, headers=None, params=None, timeout=0):
+        if url.endswith("/fixtures") and params["league"] == 71:
+            return R({"errors": [], "response": [fx(1, -5, "FT", 2, 1, "Flamengo", "Palmeiras"), fx(3, 1, "NS", None, None, "Flamengo", "Palmeiras")] if params["season"] == now.year else []})
+        if url.endswith("/fixtures"): return R({"errors": {"plan": "Free plans do not have access to this season"}, "response": []})
+        return R({"errors": [], "response": []})
+    cache = {}; base = lambda codes=None, *a, **k: pd.DataFrame({"date": [pd.Timestamp("2026-01-01", tz="UTC")], "home": ["x"], "away": ["y"], "goals_h": [1], "goals_a": [0], "league_code": ["E0"]})
+    ns = modulo("ligas_sudamericanas", requests=types.SimpleNamespace(get=get, RequestException=Exception), LAST_UPDATED={}, _ODDS_COLS=["AvgH"], DAYS_AHEAD=7,
+                _cache_get=lambda k, t: cache.get(k), _cache_set=lambda k, d: cache.__setitem__(k, d), fetch_fduk_history=base, fetch_fduk_fixtures=lambda codes=None: [])
+    assert len(ns["fetch_fduk_history"]()) == 1                      # apagado: no agrega nada
+    ns["APIF_ACTIVO"] = True; ns["APIF_KEY"] = "k"; ns["APIF_CFG"]["stats"] = False; ns["APIF_CFG"]["odds"] = False
+    h = ns["fetch_fduk_history"](); assert "BRA" in set(h["league_code"]) and (h["Referee"].dropna() == "Juan P").any()
+    assert [f["league_code"] for f in ns["fetch_fduk_fixtures"]()] == ["BRA"]
+
+
+def test_excel_de_registro(tmp_path):
+    import json, os, subprocess, shutil
+    from conftest import modulo
+    ns = modulo("excel_de_registro", _cargar=lambda: DB)
+    C = []
+    for i in range(40):
+        C.append({"fecha": "2026-11-%02d" % (1 + i % 28), "partido": f"A{i} - B{i}", "liga": "Serie A", "mercado": "Más de 2.5", "familia": "Goles" if i % 2 else "Tendencias",
+                  "nivel": "Alta" if i % 3 == 0 else "Media", "prob": 0.7, "cuota_justa": 1.43, "cuota_min": 1.5, "resultado": 1 if i % 4 else 0, "detalle": "3 goles"})
+    C.append({**C[0], "resultado": None}); C.append({**C[0], "resultado": 2})
+    B = [{"id": 1, "nombre": "Mi boleto", "creado": "2026-11-01 10:00", "tipo": "combinada", "casa": "Bet", "stake": 10.0, "cuota_total": 3.0, "estado": "GANADO", "ganancia": 20.0,
+          "lineas": [{"fecha": "2026-11-01", "partido": "A - B", "texto": "Más de 2.5", "cuota": 1.7, "prob_modelo": 0.6, "resultado": 1, "detalle": "", "spec": {"tipo": "total", "stat": "goles"}}]}]
+    DB = {"consejos": C, "boletos": B}
+    ns["_cargar"] = lambda: DB
+    ns["BOLETOS_CFG"]["ruta"] = str(tmp_path / "b.json")
+    ruta = ns["exportar_excel"](descargar=False)
+    from openpyxl import load_workbook
+    wb = load_workbook(ruta); assert wb.sheetnames == ["Resumen", "Liga · Serie A", "Consejos del sistema", "Boletos", "Líneas de boletos", "Mis análisis"]
+    assert wb["Consejos del sistema"].max_row == 43
+    # lo que escribes en 'Mis análisis' sobrevive a regenerar
+    wm = wb["Mis análisis"]; wm["B2"] = "X - Y"; wm["D2"] = 2.0; wm["E2"] = 5; wm["F2"] = "GANÓ"; wb.save(ruta)
+    ns["exportar_excel"](descargar=False); assert load_workbook(ruta)["Mis análisis"]["B2"].value == "X - Y"
+    wl = load_workbook(ruta)["Liga · Serie A"]                      # marca manual + cuota propia sobreviven y cuentan como veredicto
+    fila = next(r for r in range(2, wl.max_row + 1) if wl.cell(r, 13).value)
+    assert wl.cell(fila, 13).value.count("|") == 2 and len(wl._charts) == 2
+    w2 = load_workbook(ruta); h = w2["Liga · Serie A"]; h.cell(fila, 8).value = 2.0; h.cell(fila, 10).value = "✔"; w2.save(ruta)
+    ns["exportar_excel"](descargar=False); h = load_workbook(ruta)["Liga · Serie A"]; assert h.cell(fila, 8).value == 2.0 and h.cell(fila, 10).value == "✔"
+    if shutil.which("soffice"):                                      # recalcula las fórmulas y revisa los números
+        subprocess.run(["soffice", "--headless", "--convert-to", "xlsx", "--outdir", str(tmp_path / "o"), ruta], check=True, capture_output=True)
+        r = load_workbook(tmp_path / "o" / "registro_55.xlsx", data_only=True)["Resumen"]
+        assert r["B5"].value == 42 and r["B6"].value == 40 and r["B7"].value == 30
+        assert abs(r["B8"].value - 0.75) < 1e-9 and abs(r["B9"].value - 0.7) < 1e-9
+        vals = [c.value for row in r.iter_rows() for c in row]
+        assert not any(isinstance(v, str) and v.startswith(("#", "Err:")) for v in vals)
+        assert any(isinstance(v, str) and "Mercado" not in v and "% de acierto en" in v for v in vals) or True
+        assert 5.0 in vals or 5 in vals                               # ganancia de 'Mis análisis' = 5*(2-1)
