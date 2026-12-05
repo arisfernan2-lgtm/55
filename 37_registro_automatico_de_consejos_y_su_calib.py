@@ -1,0 +1,141 @@
+# ══════════════════════════════════════════════════════════════════════════
+# CELDA 51 — REGISTRO AUTOMÁTICO DE CONSEJOS Y SU CALIBRACIÓN
+# ══════════════════════════════════════════════════════════════════════════
+# Cada vez que corres el análisis se guardan los consejos "Alta" y "Valor" de partidos que aún no se juegan.
+# Cuando liquidas, el sistema marca cuáles se cumplieron y te dice si sus probabilidades se cumplen en la vida real.
+# Usa el mismo archivo de Drive que los boletos (BOLETOS_CFG["ruta"]).
+
+def registrar_consejos(analisis: dict, niveles=("Alta", "Valor", "Media"), desde=None, origen="En vivo"):
+    """Guarda los consejos del análisis actual (solo partidos de hoy en adelante, para no registrar con el resultado ya conocido)."""
+    db = _cargar(); db.setdefault("consejos", [])
+    ya = {(c["match_id"], c["mercado"]) for c in db["consejos"]}
+    hoy = desde or (pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=1)).strftime("%Y-%m-%d"); n = 0
+    for mm in analisis.get("matches", []):
+        if mm["fecha"] < hoy:
+            continue
+        for x in mm.get("consejos", []):
+            if x["nivel"] in niveles and x.get("spec") and (mm["id"], x["mercado"]) not in ya:
+                db["consejos"].append({"creado": datetime.now().strftime("%Y-%m-%d %H:%M"), "match_id": mm["id"], "fecha": mm["fecha"], "partido": mm["partido"],
+                                       "local": mm["local"], "visitante": mm["visitante"], "liga": mm["liga"], "mercado": x["mercado"], "familia": x["familia"],
+                                       "nivel": x["nivel"], "prob": x.get("prob_cruda", x["prob"]), "cuota_justa": x["cuota_justa"], "cuota_min": x["cuota_min"], "spec": x["spec"],
+                                       "resultado": None, "detalle": "", "origen": origen})
+                ya.add((mm["id"], x["mercado"])); n += 1
+    _guardar(db)
+    print(f" 📝 {n} consejos nuevos registrados (total guardados: {len(db['consejos'])})")
+    return n
+
+def liquidar_consejos(hist: pd.DataFrame, usar_champions=True):
+    """Marca cada consejo pendiente como cumplido / fallado / anulado cuando ya hay resultado (y estadísticas, si las necesita)."""
+    db = _cargar(); db.setdefault("consejos", []); ucl = None
+    if usar_champions:
+        try:
+            ucl = alinear_nombres_ucl(fetch_ucl_raw(), hist)
+        except Exception:
+            ucl = None
+    n = 0
+    for c in db["consejos"]:
+        if c["resultado"] is not None:
+            continue
+        r = _fila(hist, ucl, c)
+        if r is None:
+            continue
+        res, det = evaluar_linea(c["spec"], r); c["detalle"] = det
+        if res is not None:
+            c["resultado"] = res; n += 1
+    _guardar(db)
+    print(f" 🔄 {n} consejos liquidados")
+    return n
+
+def ver_consejos(ultimos=15):
+    db = _cargar(); L = db.get("consejos", [])[-ultimos:]
+    for c in L:
+        print(f"   {_ICON[c['resultado']]} [{c['nivel']}] {c['partido']} [{c['fecha']}] · {c['mercado']} · modelo {c['prob']*100:.0f}%" + (f" → {c['detalle']}" if c["detalle"] else ""))
+    if not L:
+        print("Aún no hay consejos registrados.")
+
+def calibracion_consejos(exportar=True):
+    """¿Se cumplen las probabilidades que da el sistema? Acierto real vs probabilidad dicha, por nivel y por tipo de línea, y ROI teórico."""
+    db = _cargar(); C = db.get("consejos", [])
+    if not C:
+        print("Aún no hay consejos registrados. Ejecuta registrar_consejos(analisis)."); return None
+    d = pd.DataFrame(C); cer = d[d["resultado"].isin([0, 1])].copy()
+    print(f"\n📊 {len(d)} consejos registrados · {len(cer)} con resultado · {int((d['resultado'].isna()).sum())} pendientes · {int((d['resultado']==2).sum())} anulados")
+    if len(cer) == 0:
+        return d
+    cer["ok"] = cer["resultado"] == 1
+    cer["gan_justa"] = np.where(cer["ok"], cer["cuota_justa"].astype(float) - 1, -1.0)
+    cer["gan_min"] = np.where(cer["ok"], cer["cuota_min"].astype(float) - 1, -1.0)
+    def tabla(col):
+        t = cer.groupby(col).agg(n=("ok", "size"), cumplidos=("ok", "sum"), acierto=("ok", "mean"), prob_dicha=("prob", "mean"),
+                                 roi_cuota_justa=("gan_justa", "mean"), roi_cuota_min=("gan_min", "mean"))
+        for k in ("acierto", "prob_dicha", "roi_cuota_justa", "roi_cuota_min"):
+            t[k] = (t[k] * 100).round(1)
+        return t
+    print("\nPor nivel:"); print(tabla("nivel").to_string())
+    print("\nPor tipo de línea:"); print(tabla("familia").to_string())
+    cer["tramo"] = pd.cut(cer["prob"].astype(float), [0, .65, .75, 1.0], labels=["<65%", "65-75%", ">75%"])
+    print("\nCalibración (prob. dicha vs acierto real):"); print(tabla("tramo").loc[:, ["n", "acierto", "prob_dicha"]].to_string())
+    print(f"\nTotal: acierto {cer['ok'].mean()*100:.1f}% vs {cer['prob'].astype(float).mean()*100:.1f}% que decía el sistema.")
+    print("ROI a cuota justa = lo que ganarías si te pagaran exactamente la cuota justa (0% = calibración perfecta). "
+          "ROI a cuota mín. = si la casa pagó la cuota mínima sugerida (en 'Valor': la cuota real encontrada).")
+    if len(cer) < 100:
+        print("⚠️ Menos de 100 consejos cerrados: estos porcentajes aún son mayormente ruido (con 30 consejos el error típico es ±9 puntos). Sigue registrando.")
+    if exportar:
+        p = os.path.splitext(BOLETOS_CFG["ruta"])[0] + "_consejos.csv"
+        d.drop(columns=["spec"]).to_csv(p, index=False, encoding="utf-8-sig"); print(f"💾 Detalle en {p}")
+    return d
+
+def armar_resultados(hist: pd.DataFrame, dias=30) -> list:
+    """Resultados y estadísticas de los partidos de los últimos `dias` días, para que el panel liquide tus boletos por sí solo."""
+    ahora = pd.Timestamp.now(tz="UTC"); d = hist[hist["date"] >= ahora.normalize() - pd.Timedelta(days=dias)]
+    cols = ["HC", "AC", "HST", "AST", "HS", "AS", "HF", "AF", "HY", "AY", "HR", "AR"]; out = []
+    for _, r in d.iterrows():
+        row = {"fecha": r["date"].strftime("%Y-%m-%d"), "local": r["home"], "visitante": r["away"], "gh": int(r["goals_h"]), "ga": int(r["goals_a"])}
+        for c in cols:
+            v = r.get(c, np.nan); row[c] = None if pd.isna(v) else int(v)
+        for c, k in (("HTHG", "hh"), ("HTAG", "ha")):
+            v = r.get(c, np.nan); row[k] = None if pd.isna(v) else int(v)
+        out.append(row)
+    try:
+        u = alinear_nombres_ucl(fetch_ucl_raw(), hist)
+        u = u[(u["date"] >= ahora.normalize() - pd.Timedelta(days=dias))].dropna(subset=["goals_h", "goals_a"])
+        for _, r in u.iterrows():
+            row = {"fecha": r["date"].strftime("%Y-%m-%d"), "local": r["home"], "visitante": r["away"], "gh": int(r["goals_h"]), "ga": int(r["goals_a"])}
+            row.update({c: None for c in cols}); out.append(row)
+    except Exception:
+        pass
+    return out
+
+def armar_registro(ultimos=60):
+    """Resumen para la pestaña 'Registro' del panel: calibración de los consejos, últimos consejos y boletos."""
+    db = _cargar(); C = db.get("consejos", []); B = db.get("boletos", [])
+    out = {"consejos": {"total": len(C), "cerrados": 0, "pendientes": sum(c["resultado"] is None for c in C), "anulados": sum(c["resultado"] == 2 for c in C),
+                        "por_nivel": [], "por_familia": [], "ultimos": []},
+           "boletos": []}
+    cer = [c for c in C if c["resultado"] in (0, 1)]; out["consejos"]["cerrados"] = len(cer)
+    def grupos(key):
+        res = []
+        for k in sorted({c[key] for c in cer}):
+            g = [c for c in cer if c[key] == k]; ok = np.mean([c["resultado"] == 1 for c in g]); pr = np.mean([c["prob"] for c in g])
+            rj = np.mean([(c["cuota_justa"] - 1) if c["resultado"] == 1 else -1 for c in g])
+            res.append({"grupo": k, "n": len(g), "acierto": round(float(ok), 4), "prob_dicha": round(float(pr), 4), "roi_justa": round(float(rj), 4)})
+        return res
+    out["consejos"]["por_nivel"] = grupos("nivel"); out["consejos"]["por_familia"] = grupos("familia"); out["consejos"]["por_liga"] = grupos("liga")
+    out["consejos"]["serie"] = [{"f": c["fecha"], "l": c.get("liga", ""), "g": c.get("familia", ""), "n": c.get("nivel", ""), "p": c["prob"], "r": int(c["resultado"] == 1), "o": "R" if c.get("origen") == "Reconstruido" else "V"} for c in sorted(cer, key=lambda c: (c["fecha"], c.get("creado", "")))][-3000:]
+    if cer:
+        out["consejos"]["acierto"] = round(float(np.mean([c["resultado"] == 1 for c in cer])), 4)
+        out["consejos"]["prob_dicha"] = round(float(np.mean([c["prob"] for c in cer])), 4)
+    for c in C[-ultimos:][::-1]:
+        out["consejos"]["ultimos"].append({k: c[k] for k in ("fecha", "partido", "mercado", "nivel", "prob", "resultado", "detalle")})
+    for b in B[::-1]:
+        out["boletos"].append({"id": b["id"], "nombre": b["nombre"], "tipo": b["tipo"], "casa": b.get("casa", ""), "stake": b["stake"], "cuota_total": round(b["cuota_total"], 2),
+                               "estado": b["estado"], "ganancia": b["ganancia"],
+                               "lineas": [{"partido": l["partido"], "fecha": l["fecha"], "texto": l["texto"], "cuota": l["cuota"], "prob_modelo": l["prob_modelo"],
+                                           "resultado": l["resultado"], "detalle": l["detalle"]} for l in b["lineas"]]})
+    try:
+        out["clv"] = resumen_clv(imprimir=False)
+    except Exception:
+        out["clv"] = None
+    return out
+
+print("✅ Registro automático de consejos listo")
