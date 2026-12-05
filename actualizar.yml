@@ -1,0 +1,79 @@
+name: Actualizar 55
+
+on:
+  schedule:
+    - cron: "0 11 * * *"   # 06:00 Colombia: modelo completo + cuotas (gasta créditos de The Odds API)
+    - cron: "0 3 * * *"    # 22:00 Colombia: resultados, liquidación y CLV (sin The Odds API)
+  workflow_dispatch:
+    inputs:
+      con_odds:
+        description: "Usar The Odds API en esta corrida (gasta créditos)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-55
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Actualizar todo
+        env:
+          API_KEY_FD: ${{ secrets.API_KEY_FD }}
+          APIFOOTBALL_KEY: ${{ secrets.APIFOOTBALL_KEY }}
+          API_KEY_ODDS: ${{ (github.event.schedule == '0 11 * * *' || inputs.con_odds) && secrets.API_KEY_ODDS || '' }}
+        run: python run_actualizar.py
+
+      - name: Guardar registro, CLV y cachés en el repo
+        if: always()
+        run: |
+          git config user.name "55-bot"
+          git config user.email "55-bot@users.noreply.github.com"
+          git add data
+          if ! git diff --cached --quiet; then
+            git commit -m "Actualizar datos ($(date -u +%F\ %H:%M) UTC)"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Guardar el panel como archivo descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: panel-55
+          path: site/
+          retention-days: 7
+
+      - name: Preparar Pages
+        if: ${{ vars.PUBLICAR_PAGES == 'true' }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  publicar:
+    needs: actualizar
+    if: ${{ vars.PUBLICAR_PAGES == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
