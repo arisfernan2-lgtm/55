@@ -123,3 +123,25 @@ def test_traer_de_github_mezcla_sin_pisar_lo_tuyo(tmp_path):
     assert ns["traer_de_github"]("u/r") == (1, 1)
     assert guardado["consejos"][0]["resultado"] == 1 and len(guardado["consejos"]) == 2
     assert guardado["boletos"] == [{"id": 1}] and guardado["recon_hecho"] == ["x", "y"]
+
+
+def test_depurar_fixtures_mismo_partido_con_dos_fechas():
+    from conftest import modulo
+    import pandas as pd
+    ns = modulo("calendario_de_respaldo", OPENF={}, OPENF_BASE="", DAYS_AHEAD=7, requests=None, difflib=__import__("difflib"), re=__import__("re"), unicodedata=__import__("unicodedata"))
+    mk = lambda d, o: {"match_id": f"I1_{d}_Frosinone_Inter", "date": f"2026-12-{d[-2:]}", "time": "", "home": "Frosinone", "away": "Inter", "league_code": "I1", "odds_best": o, "odds_avg": o}
+    f = [mk("20261205", {"1": 3.0}), mk("20261206", {})]                 # football-data (con cuotas) y openfootball (otra fecha)
+    assert [x["date"] for x in ns["_depurar_fixtures"](f, None)] == ["2026-12-05"]
+    hist = pd.DataFrame({"date": [pd.Timestamp("2026-12-05", tz="UTC")], "home": ["Frosinone"], "away": ["Inter"], "league_code": ["I1"]})
+    assert ns["_depurar_fixtures"](f, hist) == []                         # ya jugado: no vuelve a aparecer
+    otro = {**mk("20261214", {}), "home": "Milan"}
+    assert len(ns["_depurar_fixtures"]([otro], hist)) == 1                 # otro partido no se toca
+
+
+def test_depurar_consejos_duplicados():
+    from conftest import modulo
+    ns = modulo("registro_automatico_de_consejos_y_su_calib")
+    base = {"liga": "Serie A", "partido": "Frosinone vs Inter", "mercado": "Más de 2.5", "resultado": None}
+    db = {"consejos": [{**base, "match_id": "I1_20261206_F_I", "fecha": "2026-12-06"}, {**base, "match_id": "I1_20261205_F_I", "fecha": "2026-12-05"},
+                       {**base, "match_id": "I1_20261213_F_I", "fecha": "2026-12-13"}]}
+    assert ns["_depurar_consejos"](db) == 1 and sorted(c["fecha"] for c in db["consejos"]) == ["2026-12-05", "2026-12-13"]

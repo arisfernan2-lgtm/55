@@ -5,16 +5,37 @@
 # Cuando liquidas, el sistema marca cuáles se cumplieron y te dice si sus probabilidades se cumplen en la vida real.
 # Usa el mismo archivo de Drive que los boletos (BOLETOS_CFG["ruta"]).
 
+def _depurar_consejos(db, tol=3):
+    """Quita consejos PENDIENTES de un mismo partido (liga + local-visitante) repetido con otra fecha a ≤`tol` días: se queda el más temprano."""
+    vistos, quitar = {}, []
+    for i, c in sorted(enumerate(db.get("consejos", [])), key=lambda x: x[1]["fecha"]):
+        k = (c["liga"], c["partido"], c["mercado"]); d = pd.Timestamp(c["fecha"])
+        if any(abs((d - x[0]).days) <= tol and x[1] != c["match_id"] for x in vistos.get(k, [])):
+            if c.get("resultado") is None:
+                quitar.append(i)
+            continue
+        vistos.setdefault(k, []).append((d, c["match_id"]))
+    for i in sorted(quitar, reverse=True):
+        del db["consejos"][i]
+    return len(quitar)
+
 def registrar_consejos(analisis: dict, niveles=("Alta", "Valor", "Media"), desde=None, origen="En vivo"):
     """Guarda los consejos del análisis actual (solo partidos de hoy en adelante, para no registrar con el resultado ya conocido)."""
     db = _cargar(); db.setdefault("consejos", [])
+    nd = _depurar_consejos(db)
+    if nd:
+        print(f"   🧹 {nd} consejos duplicados (mismo partido con otra fecha) eliminados")
     ya = {(c["match_id"], c["mercado"]) for c in db["consejos"]}
+    cerca = {}
+    for c in db["consejos"]:
+        cerca.setdefault((c["liga"], c["partido"], c["mercado"]), []).append((pd.Timestamp(c["fecha"]), c["match_id"]))
     hoy = desde or (pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=1)).strftime("%Y-%m-%d"); n = 0
     for mm in analisis.get("matches", []):
         if mm["fecha"] < hoy:
             continue
         for x in mm.get("consejos", []):
-            if x["nivel"] in niveles and x.get("spec") and (mm["id"], x["mercado"]) not in ya:
+            gemelo = any(abs((pd.Timestamp(mm["fecha"]) - d0).days) <= 3 and mid != mm["id"] for d0, mid in cerca.get((mm["liga"], mm["partido"], x["mercado"]), []))
+            if x["nivel"] in niveles and x.get("spec") and (mm["id"], x["mercado"]) not in ya and not gemelo:
                 db["consejos"].append({"creado": datetime.now().strftime("%Y-%m-%d %H:%M"), "match_id": mm["id"], "fecha": mm["fecha"], "partido": mm["partido"],
                                        "local": mm["local"], "visitante": mm["visitante"], "liga": mm["liga"], "mercado": x["mercado"], "familia": x["familia"],
                                        "nivel": x["nivel"], "prob": x.get("prob_cruda", x["prob"]), "cuota_justa": x["cuota_justa"], "cuota_min": x["cuota_min"], "spec": x["spec"],
