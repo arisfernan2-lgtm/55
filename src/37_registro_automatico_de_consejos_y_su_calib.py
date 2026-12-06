@@ -9,7 +9,7 @@ def _depurar_consejos(db, tol=3):
     """Quita consejos PENDIENTES de un mismo partido (liga + local-visitante) repetido con otra fecha a ≤`tol` días: se queda el más temprano."""
     vistos, quitar = {}, []
     for i, c in sorted(enumerate(db.get("consejos", [])), key=lambda x: x[1]["fecha"]):
-        k = (c["liga"], c["partido"], c["mercado"]); d = pd.Timestamp(c["fecha"])
+        k = (c["liga"], c["partido"]); d = pd.Timestamp(c["fecha"])
         if any(abs((d - x[0]).days) <= tol and x[1] != c["match_id"] for x in vistos.get(k, [])):
             if c.get("resultado") is None:
                 quitar.append(i)

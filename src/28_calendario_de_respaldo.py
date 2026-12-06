@@ -88,7 +88,7 @@ def fetch_fixtures_respaldo(history: pd.DataFrame, codes=None, days_ahead=None) 
         print(f"  ℹ️ equipos sin equivalente en el histórico (se omiten): {sorted(sin_mapa)}")
     return out
 
-def _depurar_fixtures(allf, history, tol=3):
+def _depurar_fixtures(allf, history, tol=3, conocidos=None):
     """Un mismo partido puede venir de dos calendarios con fechas distintas (football-data y openfootball) o seguir en la lista cuando ya se jugó.
     1) Mismo local-visitante a menos de `tol` días: se queda UNO (el de football-data, que trae cuotas; si no, el más temprano).
     2) Si el histórico ya tiene ese partido jugado cerca de esa fecha, se descarta."""
@@ -96,6 +96,8 @@ def _depurar_fixtures(allf, history, tol=3):
     if history is not None and len(history):
         for (c, h, a), g in history.groupby(["league_code", "home", "away"])["date"]:
             jug[(c, h, a)] = [pd.Timestamp(x).tz_localize(None) if getattr(x, "tzinfo", None) else pd.Timestamp(x) for x in g]
+    for k, ds in (conocidos or {}).items():     # partidos ya registrados antes con otra fecha ya pasada (aún no están en el histórico)
+        jug.setdefault(k, []).extend(ds)
     out, vistos = [], {}
     for f in sorted(allf, key=lambda f: (0 if f.get("odds_best") or f.get("odds_avg") else 1, f["date"])):
         k = (f["league_code"], f["home"], f["away"]); d = pd.Timestamp(f["date"])
@@ -106,12 +108,27 @@ def _depurar_fixtures(allf, history, tol=3):
         vistos.setdefault(k, []).append(d); out.append(f)
     return out
 
+def _conocidos_registrados():
+    """(liga, local, visita) -> fechas de partidos que ya estaban en el registro de consejos con fecha anterior a hoy."""
+    import json as _j
+    out = {}
+    try:
+        db = _j.load(open(BOLETOS_CFG["ruta"], encoding="utf-8"))
+        hoy = pd.Timestamp.now(tz="UTC").tz_localize(None).normalize()
+        for c in db.get("consejos", []):
+            p = str(c.get("match_id", "")).split("_", 3)
+            if len(p) == 4 and pd.Timestamp(c["fecha"]) < hoy:
+                out.setdefault((p[0], p[2], p[3]), set()).add(pd.Timestamp(c["fecha"]))
+    except Exception:
+        return {}
+    return {k: list(v) for k, v in out.items()}
+
 def fetch_fixtures_completos(history: pd.DataFrame, codes=None) -> list:
     """fixtures.csv (con cuotas) + calendario de respaldo (sin cuotas) para lo que falte. Sin duplicados ni partidos ya jugados."""
     base = fetch_fduk_fixtures(codes)
     resp = fetch_fixtures_respaldo(history, codes)
     allf = sorted(base + resp, key=lambda f: (f["date"], f["time"], f["league_code"]))
-    n0 = len(allf); allf = _depurar_fixtures(allf, history)
+    n0 = len(allf); allf = _depurar_fixtures(allf, history, conocidos=_conocidos_registrados())
     allf = sorted(allf, key=lambda f: (f["date"], f["time"], f["league_code"]))
     print(f" 📅 {len(base)} partidos con cuotas (football-data) + {len(resp)} del calendario de respaldo → {len(allf)} únicos ({n0 - len(allf)} duplicados o ya jugados descartados)")
     return allf
