@@ -11,3 +11,4 @@
   - Kelly fraccionado (¼) con tope: Thorp; Baker & McHale (2013) sobre incertidumbre de parámetros → ✔.
   - CLV (cuota que tomaste vs. cierre) como señal más rápida que el ROI → ✔ (necesita 100–200 apuestas).
   - **Pendiente:** intervalos de confianza (bootstrap) del ROI en la hoja de análisis; corrección por pruebas múltiples (FDR) en las tendencias por liga.
+- **Tendencias:** corrección por pruebas múltiples (Benjamini-Hochberg, q=10%) sobre todas las ligas y líneas; el panel muestra cuántas pasan.

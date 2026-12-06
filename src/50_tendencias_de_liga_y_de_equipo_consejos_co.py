@@ -8,7 +8,7 @@
 #    (¿remata mucho a puerta? ¿permite muchos?).
 # 3) Partido: solo se crea un consejo cuando se alinean señales independientes (liga + equipo local + equipo visitante + modelo del partido).
 #    Se registra como cualquier otro consejo, así el seguimiento te dirá si esta familia ("Tendencias") se cumple o no.
-TEND_CFG = {"temporadas": 3, "min_liga": 120, "z_liga": 2.58, "tasa_min": 0.56, "n_temp_min": 40, "k_equipo": 10, "ventana": 15, "min_equipo": 8,
+TEND_CFG = {"temporadas": 3, "min_liga": 120, "z_liga": 2.58, "z_pre": 1.96, "fdr": 0.10, "tasa_min": 0.56, "n_temp_min": 40, "k_equipo": 10, "ventana": 15, "min_equipo": 8,
             "lado_min": 0.58, "p_min": 0.60, "p_max": 0.83, "ratio_min": 1.10, "k_ratio": 8, "max_por_partido": 3}
 _TEND_SERIES = [("goles", "goles", "Goles", [1.5, 2.5, 3.5]), ("btts", "btts", "Ambos marcan", [0.5]),
                 ("corners", "corners", "Corners", [8.5, 9.5, 10.5, 11.5]), ("tarjetas", "tarjetas", "Tarjetas", [3.5, 4.5, 5.5]),
@@ -59,17 +59,35 @@ def _tend_item(vals, seas, L, key, nom, z_min):
 
 def _tend_liga(d):
     seas = sorted(d["season"].unique(), reverse=True)[:TEND_CFG["temporadas"]]
-    d = d[d["season"].isin(seas)]; items, medias = [], {}
+    d = d[d["season"].isin(seas)]; items, medias = [], {}; ntests = 0
     for key, stat, nom, lines in _TEND_SERIES:
         v = _tend_tot(d, key)
         if (~np.isnan(v)).sum() >= TEND_CFG["min_liga"]:
             medias[key] = round(float(np.nanmean(v)), 2)
         for L in lines:
-            it = _tend_item(v, d["season"].values, L, key, nom, TEND_CFG["z_liga"])
+            if (~np.isnan(v)).sum() >= TEND_CFG["min_liga"]:
+                ntests += 1                                  # cada (serie, línea) con datos suficientes es una prueba más
+            it = _tend_item(v, d["season"].values, L, key, nom, TEND_CFG["z_pre"])   # prefiltro; la decisión final la toma el FDR global
             if it:
                 items.append(it)
     items.sort(key=lambda x: -x["z"])
-    return {"items": items, "medias": medias, "n": len(d), "temporadas": seas}
+    return {"items": items, "medias": medias, "n": len(d), "temporadas": seas, "ntests": ntests}
+
+
+def _tend_fdr(ligas):
+    """Benjamini-Hochberg sobre TODAS las pruebas de todas las ligas: al probar cientos de tendencias, algunas salen 'fuertes' solo por azar.
+    Solo se conservan las que resisten ese filtro (q = TEND_CFG['fdr'])."""
+    from math import erfc, sqrt
+    m = sum(r.get("ntests", 0) for r in ligas.values())
+    cand = sorted(((erfc(it["z"] / sqrt(2)), c, it) for c, r in ligas.items() for it in r["items"]), key=lambda x: x[0])
+    kmax = 0
+    for i, (pv, _, _) in enumerate(cand, 1):
+        if pv <= TEND_CFG["fdr"] * i / max(m, 1):
+            kmax = i
+    keep = {id(x[2]) for x in cand[:kmax]}
+    for r in ligas.values():
+        r["items"] = [it for it in r["items"] if id(it) in keep]
+    return {"pruebas": m, "candidatas": len(cand), "pasan": kmax, "q": TEND_CFG["fdr"]}
 
 def _tend_persistencia(tablas):
     """Detecta con las temporadas anteriores y mide en la última: ¿se mantuvo la tendencia?"""
@@ -155,6 +173,7 @@ def agregar_tendencias(analisis, history):
                 if key in _LADOS:
                     r["lado"][key] = float(np.nanmean(v)) / 2.0
         ligas[c] = r
+    fdr = _tend_fdr(ligas)
     pers = _tend_persistencia(tablas)
     sale = []
     for c, r in ligas.items():
@@ -249,7 +268,7 @@ def agregar_tendencias(analisis, history):
             if x["nivel"] in ("Alta", "Valor"):
                 dest.append({**x, "partido": mm["partido"], "fecha": mm["fecha"], "hora": mm["hora"], "liga": mm["liga"], "local": mm["local"], "visitante": mm["visitante"]})
     dest.sort(key=lambda x: ({"Valor": 0, "Alta": 1}[x["nivel"]], -x["prob"])); analisis["consejos"] = dest[:40]
-    analisis["tendencias"] = {"ligas": sale, "persistencia": pers, "ventana": TEND_CFG["ventana"],
+    analisis["tendencias"] = {"ligas": sale, "persistencia": pers, "fdr": fdr, "ventana": TEND_CFG["ventana"],
                               "nota": "Las casas conocen las tendencias de su liga y ajustan la línea: una tendencia no es ventaja por sí sola. Se usa como señal junto al modelo, y el seguimiento mide si se cumple."}
     print(f" 🔎 Tendencias: {sum(len(s['items']) for s in sale)} de liga en {len(sale)} ligas · {n_c} consejos nuevos en {n_m} partidos" +
           (f" · persistencia: {pers['mantienen_pct']}% de {pers['n']} se mantuvieron en la última temporada" if pers else ""))

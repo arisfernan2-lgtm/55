@@ -31,6 +31,9 @@ def test_tendencias_liga_persisten_y_generan_consejo():
     ligas = an["tendencias"]["ligas"]; assert ligas and any("Tarjetas" in it["etq"] for it in ligas[0]["items"])
     assert an["tendencias"]["persistencia"] is None or an["tendencias"]["persistencia"]["n"] > 0
     assert "tend" in m
+    f = an["tendencias"]["fdr"]; assert f["pruebas"] > 0 and f["pasan"] <= f["candidatas"]
+    # el filtro sube la vara: con muchas pruebas, un z=2.0 suelto NO pasa; uno enorme sí
+    lig = {"A": {"ntests": 200, "items": [{"z": 2.0}, {"z": 6.0}]}}; ns["_tend_fdr"](lig); assert lig["A"]["items"] == [{"z": 6.0}]
 
 
 def test_casas_compara_y_calcula_movimiento():
