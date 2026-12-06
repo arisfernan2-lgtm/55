@@ -142,6 +142,11 @@ def armar_registro(ultimos=60):
             res.append({"grupo": k, "n": len(g), "acierto": round(float(ok), 4), "prob_dicha": round(float(pr), 4), "roi_justa": round(float(rj), 4)})
         return res
     out["consejos"]["por_nivel"] = grupos("nivel"); out["consejos"]["por_familia"] = grupos("familia"); out["consejos"]["por_liga"] = grupos("liga")
+    # lista para la sección "Consejos por liga y mercado": cerrados de las últimas 3 semanas + todos los pendientes (compacta, para que el panel no pese)
+    lim = (pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=21)).strftime("%Y-%m-%d")
+    lis = [c for c in C if c["resultado"] is None or c["fecha"] >= lim]
+    out["consejos"]["lista"] = [[c["fecha"], c["partido"], c.get("liga", ""), c.get("familia", ""), c["mercado"], c.get("nivel", ""), round(c["prob"], 3), c.get("cuota_justa"), c.get("cuota_min"),
+                                 c["resultado"], c.get("detalle", ""), c["match_id"]] for c in sorted(lis, key=lambda x: (x["fecha"], x["partido"]))][:6000]
     out["consejos"]["serie"] = [{"f": c["fecha"], "l": c.get("liga", ""), "g": c.get("familia", ""), "n": c.get("nivel", ""), "p": c["prob"], "r": int(c["resultado"] == 1), "o": "R" if c.get("origen") == "Reconstruido" else "V"} for c in sorted(cer, key=lambda c: (c["fecha"], c.get("creado", "")))][-3000:]
     if cer:
         out["consejos"]["acierto"] = round(float(np.mean([c["resultado"] == 1 for c in cer])), 4)

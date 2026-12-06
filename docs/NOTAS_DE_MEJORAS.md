@@ -13,3 +13,4 @@
   - **Pendiente:** intervalos de confianza (bootstrap) del ROI en la hoja de análisis; corrección por pruebas múltiples (FDR) en las tendencias por liga.
 - **Tendencias:** corrección por pruebas múltiples (Benjamini-Hochberg, q=10%) sobre todas las ligas y líneas; el panel muestra cuántas pasan.
 - **Fechas:** un mismo partido podía entrar dos veces con fechas distintas (football-data vs openfootball) o seguir en la lista ya jugado. Ahora se deduplica por local-visitante (±3 días) y se descartan los ya jugados; los consejos pendientes duplicados se limpian solos.
+- **Panel:** nueva sección "Consejos de la liga · jugados y próximos" en Registro (reemplaza mirar el Excel): filtro por mercado y estado, ✔/✘ del sistema, tu cuota y tu marca (se guardan en el dispositivo), ROI con tus cuotas.

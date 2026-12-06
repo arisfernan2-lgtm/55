@@ -1514,7 +1514,39 @@ function lmInner(){
     return '<div class="lmrow"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(m)+(star?'<span class="lmstar">⭐ fuerte</span>':'')+'</span><div style="width:'+w+'%"><div class="lmbar" title="'+t.k+' ganó · '+t.f+' falló"><i style="width:'+(100*t.k/t.n)+'%;background:var(--good)"></i><i style="width:'+(100*t.f/t.n)+'%;background:var(--bad)"></i></div></div><span><b style="color:'+col+'">'+Math.round(t.a*100)+'%</b> <span style="color:var(--muted)">(dijo '+Math.round(t.p*100)+'%) · '+t.k+'✔ '+t.f+'✘</span></span></div>'}).join("");
   h+='<p style="color:var(--muted);font-size:12px;max-width:72ch;margin:8px 0 0">'+(F.best?'<b>Mercado fuerte de '+esc(LM.liga)+':</b> '+esc(F.best.m)+' ('+Math.round(F.best.a*100)+'% en '+F.best.n+' partidos).'+(F.worst&&F.worst.m!==F.best.m?' El más flojo: '+esc(F.worst.m)+' ('+Math.round(F.worst.a*100)+'%).':''):'Aún no hay un mercado con 10 partidos cerrados en esta liga.')+' Con menos de ~30 partidos por mercado es orientativo y puede ser suerte. Barra: verde = ganó, rojo = falló; su largo muestra cuántos partidos hay.</p>';
   return h}
-document.addEventListener("click",function(ev){var t=ev.target,b=t.closest&&t.closest(".lmo"),l=t.closest&&t.closest("td.l[data-l]");if(!b&&!l)return;if(b)LM.orig=b.dataset.o;if(l)LM.liga=l.dataset.l;var e=document.getElementById("lmsec");if(e)e.innerHTML=lmInner()});
+document.addEventListener("click",function(ev){var t=ev.target,b=t.closest&&t.closest(".lmo"),l=t.closest&&t.closest("td.l[data-l]");if(!b&&!l)return;if(b)LM.orig=b.dataset.o;if(l){LM.liga=l.dataset.l;CL.pag=0}var e=document.getElementById("lmsec");if(e)e.innerHTML=lmInner();if(l||b)clRefresh()});
+
+/* ───────── CONSEJOS POR LIGA Y MERCADO (lo que antes estaba en el Excel): jugados con ✔/✘ y próximos; tus cuotas y marcas se guardan en este dispositivo ───────── */
+var CL={mer:"",est:"todos",pag:0},CL_MARCAS=ls("tipster_marcas",{});
+function clFilas(){return (((DATA.registro||{}).consejos||{}).lista||[]).filter(function(r){return r[2]===LM.liga})}
+function clFinal(r){var m=CL_MARCAS[r[11]+"|"+r[4]];m=m&&m.m;return m==="ok"?1:m==="no"?0:m==="an"?2:r[9]}
+function clInner(){
+  var F=clFilas(),mer={};F.forEach(function(r){mer[r[3]]=(mer[r[3]]||0)+1});var ms=Object.keys(mer).sort(function(a,b){return mer[b]-mer[a]});
+  if(!F.length)return '<h2>Consejos de '+esc(LM.liga)+'</h2><div class="empty">Sin consejos recientes ni próximos en esta liga.</div>';
+  if(CL.mer&&!mer[CL.mer])CL.mer="";
+  var G=F.filter(function(r){var f=clFinal(r);return(!CL.mer||r[3]===CL.mer)&&(CL.est==="todos"||(CL.est==="pend"&&f==null)||(CL.est==="ok"&&f===1)||(CL.est==="no"&&f===0))});
+  G.sort(function(a,b){var pa=clFinal(a)==null?0:1,pb=clFinal(b)==null?0:1;return pa-pb||(pa?(a[0]<b[0]?1:-1):(a[0]<b[0]?-1:1))});
+  var cer=G.filter(function(r){var f=clFinal(r);return f===0||f===1}),ok=cer.filter(function(r){return clFinal(r)===1}).length,per=15,tot=Math.max(1,Math.ceil(G.length/per));if(CL.pag>=tot)CL.pag=tot-1;
+  var chip=function(k,v,l,cur){return '<button type="button" class="dsw clb'+(cur===v?" on":"")+'" data-k="'+k+'" data-v="'+esc(v)+'" aria-pressed="'+(cur===v)+'">'+l+'</button>'};
+  var h='<h2>Consejos de '+esc(LM.liga)+' · jugados y próximos</h2><p style="color:var(--muted);font-size:12.5px;margin:0 0 8px">Elige la liga en el mapa de arriba. Tu cuota y tu marca (✔/✘) se guardan en este dispositivo y mandan sobre el resultado del sistema.</p>';
+  h+='<div class="filters" style="margin-bottom:6px">'+chip("mer","","Todos",CL.mer)+ms.map(function(m){return chip("mer",m,esc(m)+" ("+mer[m]+")",CL.mer)}).join("")+'</div>';
+  h+='<div class="filters" style="margin-bottom:8px">'+[["todos","Todos"],["pend","Próximos / pendientes"],["ok","Cumplidos"],["no","Fallados"]].map(function(o){return chip("est",o[0],o[1],CL.est)}).join("")+'</div>';
+  h+='<div style="color:var(--muted);font-size:12.5px;margin-bottom:6px">'+G.length+' consejos'+(cer.length?' · cerrados '+cer.length+' · acierto <b>'+Math.round(100*ok/cer.length)+'%</b>':'')+'</div>';
+  h+='<div class="hmw"><table class="hm" style="font-size:12px"><thead><tr><th class="l">Fecha</th><th class="l">Partido</th><th class="l">Mercado</th><th>Nivel</th><th>Prob.</th><th>Cuota justa</th><th>Mi cuota</th><th>Sistema</th><th>Mi marca</th></tr></thead><tbody>';
+  h+=G.slice(CL.pag*per,CL.pag*per+per).map(function(r){var k=r[11]+"|"+r[4],mk=CL_MARCAS[k]||{},f=clFinal(r),sis=r[9]===1?"✔":r[9]===0?"✘":r[9]===2?"—":"·",col=f===1?"var(--good)":f===0?"var(--bad)":"var(--muted)";
+    return '<tr><td class="l" style="cursor:default;font-weight:400;min-width:76px">'+esc(r[0].slice(5))+'</td><td class="l" style="cursor:default;font-weight:400">'+esc(r[1])+'</td><td class="l" style="cursor:default;font-weight:400">'+esc(r[4])+(r[10]?'<small style="color:var(--muted)">'+esc(r[10])+'</small>':'')+'</td>'+
+     '<td class="v">'+esc(r[5])+'</td><td class="v">'+Math.round(r[6]*100)+'%</td><td class="v">'+(r[7]?num(r[7],2):"—")+'</td>'+
+     '<td class="v"><input data-cl="'+esc(k)+'" data-f="c" value="'+esc(mk.c||"")+'" inputmode="decimal" style="width:54px" aria-label="Mi cuota"></td>'+
+     '<td class="v" style="color:'+col+';font-weight:700;font-size:15px">'+sis+'</td>'+
+     '<td class="v"><select data-cl="'+esc(k)+'" data-f="m" aria-label="Mi marca"><option value="">·</option><option value="ok"'+(mk.m==="ok"?" selected":"")+'>✔</option><option value="no"'+(mk.m==="no"?" selected":"")+'>✘</option><option value="an"'+(mk.m==="an"?" selected":"")+'>anulado</option></select></td></tr>'}).join("");
+  h+='</tbody></table></div><div style="display:flex;gap:8px;align-items:center;margin-top:8px"><button type="button" class="dsw clp" data-d="-1"'+(CL.pag<=0?" disabled":"")+'>‹</button><span style="color:var(--muted);font-size:12.5px">Página '+(CL.pag+1)+' de '+tot+'</span><button type="button" class="dsw clp" data-d="1"'+(CL.pag>=tot-1?" disabled":"")+'>›</button></div>';
+  /* ROI con tus cuotas */
+  var rr=0,nn=0;G.forEach(function(r){var m=CL_MARCAS[r[11]+"|"+r[4]],q=m&&parseFloat(m.c),f=clFinal(r);if(q>1&&(f===0||f===1)){nn++;rr+=f===1?q-1:-1}});
+  if(nn)h+='<p style="margin:8px 0 0;font-size:13px">ROI con tus cuotas (1 unidad por consejo, '+nn+' con cuota): <b style="color:'+(rr>=0?"var(--good)":"var(--bad)")+'">'+(rr>=0?"+":"")+num(100*rr/nn,1)+'%</b></p>';
+  return h}
+function clRefresh(){var e=document.getElementById("clsec");if(e)e.innerHTML=clInner()}
+document.addEventListener("click",function(ev){var t=ev.target,b=t.closest&&t.closest(".clb"),p=t.closest&&t.closest(".clp");if(b){CL[b.dataset.k]=b.dataset.v;CL.pag=0;clRefresh()}else if(p&&!p.disabled){CL.pag+=parseInt(p.dataset.d);clRefresh()}});
+document.addEventListener("change",function(ev){var t=ev.target;if(!t||!t.dataset||!t.dataset.cl)return;var k=t.dataset.cl,m=CL_MARCAS[k]||(CL_MARCAS[k]={});m[t.dataset.f]=t.value.replace(",",".");if(!m.c&&!m.m)delete CL_MARCAS[k];ss("tipster_marcas",CL_MARCAS);clRefresh();var e=document.getElementById("lmsec");if(e)e.innerHTML=lmInner()});
 function viewRegistro(){
   var R=DATA.registro;
   if(!R||(!R.consejos.total&&!(R.boletos||[]).length&&!(R.clv&&R.clv.total)))return '<div class="empty">Todavía no hay registro. Corre el cuaderno V4.6: la celda 29 guarda los consejos, la 49 crea boletos y la 50 los liquida y vuelve a generar este archivo.</div>';
@@ -1525,7 +1557,7 @@ function viewRegistro(){
   h+=grpTable(C.por_nivel,"Por nivel")+grpTable(C.por_familia,"Por tipo de línea")+((C.por_liga||[]).length?grpTable(C.por_liga,"Por liga"):"");
   h+='<p style="color:var(--muted);font-size:12.5px;max-width:72ch">ROI a cuota justa: lo que ganarías si te pagaran exactamente la cuota justa (0% = probabilidades bien calibradas). Las casas cobran margen, así que el ROI real será menor.</p></section>';
   h+=seguimientoHTML(C);
-  LM_S=C.serie||[];if(LM_S.length)h+='<section id="lmsec">'+lmInner()+'</section>';
+  LM_S=C.serie||[];if(LM_S.length){h+='<section id="lmsec">'+lmInner()+'</section>';if((C.lista||[]).length)h+='<section id="clsec">'+clInner()+'</section>'}
   if(R.clv&&R.clv.total){var V=R.clv;
     h+='<section><h2>CLV: tu cuota contra la de cierre ('+V.total+' registradas)</h2><p style="color:var(--muted);font-size:12.5px;max-width:72ch;margin:2px 0 8px">CLV = cuota que mostró el sistema ÷ cuota justa de cierre − 1. Si en promedio es positivo, compras más barato que el mercado final: es la mejor señal de ventaja real y aparece con ~100-200 selecciones, mucho antes que las ganancias.</p>'+
       '<div class="kv"><span>Medidas / esperando cierre</span><b>'+V.cerrados+' / '+V.pendientes+'</b></div>';
