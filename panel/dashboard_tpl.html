@@ -267,6 +267,7 @@ input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2px 
 .hmw{overflow-x:auto}.hm{border-collapse:separate;border-spacing:3px;font-size:12px;width:100%}.hm th{font-weight:600;color:var(--muted);padding:4px 6px;text-align:center;white-space:nowrap}.hm th.l,.hm td.l{text-align:left}.hm td{border-radius:7px;text-align:center;padding:6px 4px;min-width:62px;color:#fff}.hm td.l{background:none;color:var(--fg);min-width:130px;cursor:pointer;font-weight:600;padding:6px 8px;border-radius:7px}.hm tr.sel td.l{background:var(--accent);color:#04120d}.hm td small{display:block;font-weight:400;opacity:.85;font-size:10px}.hm td.v{background:var(--surface2);color:var(--muted)}
 .lmbar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--surface2)}.lmbar i{display:block;height:100%}.lmrow{display:grid;grid-template-columns:120px 1fr 130px;gap:8px;align-items:center;margin:6px 0;font-size:12.5px}@media(max-width:560px){.lmrow{grid-template-columns:90px 1fr 100px}}.lmstar{display:inline-block;background:rgba(46,158,91,.18);color:var(--good);border-radius:999px;padding:1px 8px;font-weight:700;font-size:11px;margin-left:4px}
 .dsw{background:var(--card2,rgba(255,255,255,.05));border:1px solid var(--line,rgba(255,255,255,.12));color:var(--muted);border-radius:999px;padding:3px 12px;font:600 12px inherit;cursor:pointer}.dsw.on{background:var(--accent);color:#04120d;border-color:transparent}
+.fab,[data-act=chip],[data-act=adv],[data-act=bdia]{display:none!important}
 </style>
 
 <div class="wrap">
@@ -290,7 +291,7 @@ var SAMPLE = __DATA__;
 var DATA = SAMPLE, IS_SAMPLE = true, IS_V4 = !!(SAMPLE.meta&&SAMPLE.meta.version>=4), TAB = "hoy";
 var CF = {nivel:"",liga:""}, OF = {thr:"3"}, CMP = {a:"",b:"",sede:"a",modo:"clubes"};
 var F = {liga:"", q:""}, TSORT = {key:"over25", dir:-1}, TFILT = {liga:"", q:""};
-var TABS = [["hoy","Hoy"],["partidos","Partidos"],["oportunidades","Oportunidades"],["tendencias","Tendencias"],["consejos","Consejos"],["boletos","Boletos"],["banca","Banca"],["registro","Registro"],["comparar","Comparar"],["backtest","Backtest"]];
+var TABS = [["hoy","Hoy"],["partidos","Partidos"],["oportunidades","Oportunidades"],["tendencias","Tendencias"],["consejos","Consejos"],["banca","Banca"],["registro","Registro"]];
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function pct(x){return x==null||isNaN(x)?"—":Math.round(x*100)+"%"}
@@ -1273,7 +1274,7 @@ function lineBuilder(m){
     if(it.length)G.push([o.nombre,it]);
   });
   if(!G.length)return "";
-  var h='<section class="wide"><h3>Armar boleto con este partido</h3><p style="color:var(--muted);font-size:12.5px;margin:2px 0 8px">Toca las líneas que quieras (se marcan en azul); luego ve a la pestaña <b>Boletos</b> para poner cuotas y guardarlo. Los porcentajes son del modelo.</p>';
+  var h='<section class="wide" style="display:none"><h3>Armar boleto con este partido</h3><p style="color:var(--muted);font-size:12.5px;margin:2px 0 8px">Toca las líneas que quieras (se marcan en azul); luego ve a la pestaña <b>Boletos</b> para poner cuotas y guardarlo. Los porcentajes son del modelo.</p>';
   G.forEach(function(g){h+='<div style="margin:6px 0"><div style="color:var(--muted);font-size:12px;margin-bottom:3px">'+esc(g[0])+'</div><div style="display:flex;flex-wrap:wrap;gap:6px">'+
     g[1].map(function(x){var l=mkLine(m,x[0],x[1]);return '<button type="button" class="lc'+(slipIdx(l)>=0?' sel':'')+'" data-act="chip" data-i="'+regLine(l)+'">'+esc(l.texto)+' · '+pct(x[1])+'</button>'}).join("")+'</div></div>'});
   return h+misCuotasHTML(m,G)+'</section>';
@@ -1281,7 +1282,7 @@ function lineBuilder(m){
 function toggleLine(l){var i=slipIdx(l);if(i>=0)SLIP.splice(i,1);else SLIP.push(l);saveSlip();return i<0}
 function updFab(){
   var f=document.getElementById("fab");if(!f){f=document.createElement("button");f.id="fab";f.className="btn fab";f.onclick=function(){TAB="boletos";render();window.scrollTo(0,0)};document.body.appendChild(f)}
-  f.style.display=(SLIP.length&&TAB!=="boletos")?"block":"none";f.textContent="🎫 Boleto ("+SLIP.length+")";
+  f.style.display="none";f.textContent="🎫 Boleto ("+SLIP.length+")";
   var t=document.getElementById("tab-boletos");if(t)t.textContent="Boletos"+(SLIP.length?" ("+SLIP.length+")":"");
 }
 /* — liquidación — */
@@ -1639,7 +1640,8 @@ function render(){
   LINEREG=[];renderMeta();renderTabs();
   var v=document.getElementById("view");
   v.setAttribute("role","tabpanel");v.setAttribute("aria-labelledby","tab-"+TAB);
-  v.innerHTML=TAB==="hoy"?viewHoy():TAB==="banca"?viewBanca():TAB==="partidos"?viewPartidos():TAB==="oportunidades"?viewOport():TAB==="tendencias"?viewTend():TAB==="comparar"?viewComparar():TAB==="consejos"?viewConsejos():TAB==="registro"?viewRegistro():TAB==="boletos"?viewBoletos():viewBack();
+  if(!TABS.some(function(t){return t[0]===TAB}))TAB="hoy";
+  v.innerHTML=TAB==="hoy"?viewHoy():TAB==="banca"?viewBanca():TAB==="partidos"?viewPartidos():TAB==="oportunidades"?viewOport():TAB==="tendencias"?viewTend():TAB==="consejos"?viewConsejos():TAB==="registro"?viewRegistro():viewHoy();
   var e;
   if(e=document.getElementById("hf"))e.onchange=function(){HOYF.fecha=this.value;render()};
   if(e=document.getElementById("bk_ini"))e.onchange=function(){BANCA.inicial=this.value;saveBanca();render()};
