@@ -38,10 +38,11 @@ def test_casas_compara_y_calcula_movimiento():
     csv = "Div,Date,Time,HomeTeam,AwayTeam,B365H,B365D,B365A,PSH,PSD,PSA,AvgH,AvgD,AvgA,B365>2.5,B365<2.5,Avg>2.5,Avg<2.5\nI1,25/11/2026,20:45,Lazio,Genoa,1.8,3.6,4.8,1.85,3.7,4.9,1.8,3.6,4.8,1.9,1.9,1.9,1.88\n"
     cache = {"fduk_fixtures": csv}; ns = modulo("casas_de_apuestas", _cache_get=lambda k, t: cache.get(k), fetch_fduk_fixtures=lambda: [])
     an = {"matches": [{"id": "I1_20261125_Lazio_Genoa", "liga": "Serie A", "partido": "Lazio vs Genoa", "fecha": "2026-11-25"}]}
+    sn = types.SimpleNamespace; ns["datetime"] = sn(now=lambda: datetime(2026, 11, 25, 12, 0), fromisoformat=datetime.fromisoformat)   # fecha fija: el test no puede depender del día en que corre
     ns["agregar_casas"](an, None); c = an["matches"][0]["casas"]
     assert {r["c"] for r in c["x12"]} >= {"Bet365", "Pinnacle"} and all(r["mg"] > 0 for r in c["x12"])
     cache["fduk_fixtures"] = csv.replace("1.8,3.6,4.8,1.85", "1.7,3.7,5.2,1.85").replace(",1.8,3.6,4.8,1.9,", ",1.72,3.7,5.0,1.9,")
-    ns["datetime"] = types.SimpleNamespace(now=lambda: datetime(2026, 11, 25, 18, 0), fromisoformat=datetime.fromisoformat)
+    ns["datetime"] = sn(now=lambda: datetime(2026, 11, 25, 18, 0), fromisoformat=datetime.fromisoformat)
     ns["agregar_casas"](an, None); assert an["matches"][0]["mov"]["n"] == 2
 
 
