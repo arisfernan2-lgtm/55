@@ -123,6 +123,13 @@ def agregar_perfil_y_consejos(analisis: dict, history: pd.DataFrame) -> dict:
                 perfil = perfil_partido(history[history["league_code"] == code], idx, mm["local"], mm["visitante"], now, lg=code)
             except Exception as e:
                 perfil = {}
+        elif mm["liga"] in ("Champions League", "Europa League"):      # sin liga propia: perfil de cada equipo en su liga doméstica
+            try:
+                perfil = perfil_partido(history, idx, mm["local"], mm["visitante"], now, lg=None, cruzado=True)
+                if perfil:
+                    mm["nota"] = (mm.get("nota") or "") + " Corners, tarjetas y tiros: estimados con el perfil de cada equipo en su liga doméstica (menos fiable que en liga)."
+            except Exception:
+                perfil = {}
         mm["perfil"] = perfil; n_p += bool(perfil)
         mm["consejos"] = consejos_partido(mm, perfil)
         niv = [x["nivel"] for x in mm["consejos"]]

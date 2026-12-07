@@ -80,9 +80,23 @@ class PerfilIndex:
                         "ult_favor": [float(x) for x in rf[-8:]], "ult_contra": [float(x) for x in ra[-8:]], "ult_total": [float(x) for x in (rf + ra)[-8:]]})
         return out
 
-    def esperado(self, s, home, away, ref, lg=None, detail=False):
+    def esperado(self, s, home, away, ref, lg=None, detail=False, cruzado=False):
         """Esperado (local, visitante) de la estadística s, o None si no hay muestra."""
-        Th = self.t.get((s, home, "H")); lg = lg or (Th["lg"] if Th else None)
+        Th = self.t.get((s, home, "H"))
+        if lg is None and cruzado:
+            Ta = self.t.get((s, away, "A"))
+            if Th is None or Ta is None:
+                return None
+            mH, mA = self._lg_mean(s, Th["lg"], ref), self._lg_mean(s, Ta["lg"], ref)
+            if mH is None or mA is None:
+                return None
+            a = self._team(s, home, "H", ref, mH[0], mH[1], detail); b = self._team(s, away, "A", ref, mA[1], mA[0], detail)
+            if a is None or b is None:
+                return None
+            mh, ma = 0.5 * (mH[0] + mA[0]), 0.5 * (mH[1] + mA[1])      # media común; cada equipo aporta su factor relativo a SU liga
+            eh = mh * (a["f"] / mH[0]) * (b["a"] / mA[0]); ea = ma * (b["f"] / mA[1]) * (a["a"] / mH[1])
+            return {"eh": float(eh), "ea": float(ea), "mu_h": float(mh), "mu_a": float(ma), "local_casa": a, "visita_fuera": b}
+        lg = lg or (Th["lg"] if Th else None)
         if lg is None:
             Ta = self.t.get((s, away, "A")); lg = Ta["lg"] if Ta else None
         if lg is None:
@@ -106,7 +120,7 @@ def _p_over(mu, k, line):
 
 PERFIL_CACHE = {}
 
-def perfil_partido(dl: pd.DataFrame, idx: "PerfilIndex", home: str, away: str, ref=None, lg=None) -> dict:
+def perfil_partido(dl: pd.DataFrame, idx: "PerfilIndex", home: str, away: str, ref=None, lg=None, cruzado=False) -> dict:
     """
     Para cada estadística: esperado de cada equipo = promedio de (a) el modelo de conteo ajustado a toda la liga (como corners V4) y
     (b) el perfil por sede sin extremos. Fuera de muestra, ese promedio fue mejor que cada uno por separado.
@@ -118,11 +132,13 @@ def perfil_partido(dl: pd.DataFrame, idx: "PerfilIndex", home: str, away: str, r
     for s, (ch, ca, nombre) in PERFIL_STATS.items():
         if ch not in d.columns:
             continue
-        e = idx.esperado(s, home, away, ref, lg=lg, detail=True)
+        e = idx.esperado(s, home, away, ref, lg=lg, detail=True, cruzado=cruzado)
         if e is None:
             continue
         eh, ea = e["eh"], e["ea"]; metodo = "perfil"
         try:
+            if cruzado:
+                raise ValueError("equipos de ligas distintas: solo perfil por sede")
             ck = (lg, s, str(ref.date()))
             if lg is not None and ck in PERFIL_CACHE:
                 mc = PERFIL_CACHE[ck]

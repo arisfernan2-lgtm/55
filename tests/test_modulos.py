@@ -145,3 +145,16 @@ def test_depurar_consejos_duplicados():
     db = {"consejos": [{**base, "match_id": "I1_20261206_F_I", "fecha": "2026-12-06"}, {**base, "match_id": "I1_20261205_F_I", "fecha": "2026-12-05"},
                        {**base, "match_id": "I1_20261213_F_I", "fecha": "2026-12-13"}]}
     assert ns["_depurar_consejos"](db) == 1 and sorted(c["fecha"] for c in db["consejos"]) == ["2026-12-05", "2026-12-13"]
+
+
+def test_perfil_champions_cruza_dos_ligas():
+    from scipy.stats import nbinom
+    ns = modulo("perfil_por_sede", nbinom=nbinom)
+    h1 = liga_con_stats(efecto=.2, seed=1); h2 = liga_con_stats(efecto=.2, seed=2)
+    h1["league_code"] = "A1"; h2["league_code"] = "B1"
+    h2["home"] = h2["home"].str.replace("T", "U"); h2["away"] = h2["away"].str.replace("T", "U")
+    h = pd.concat([h1, h2], ignore_index=True)
+    idx = ns["PerfilIndex"](h); ref = h["date"].max() + pd.Timedelta(days=1)
+    p = ns["perfil_partido"](h, idx, "T0", "U1", ref, lg=None, cruzado=True)
+    assert "sot" in p and p["sot"]["esperado_total"] > 0 and p["sot"]["metodo"] == "perfil"
+    assert ns["perfil_partido"](h, idx, "T0", "Nadie", ref, lg=None, cruzado=True) == {}
