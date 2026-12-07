@@ -158,3 +158,15 @@ def test_perfil_champions_cruza_dos_ligas():
     p = ns["perfil_partido"](h, idx, "T0", "U1", ref, lg=None, cruzado=True)
     assert "sot" in p and p["sot"]["esperado_total"] > 0 and p["sot"]["metodo"] == "perfil"
     assert ns["perfil_partido"](h, idx, "T0", "Nadie", ref, lg=None, cruzado=True) == {}
+
+
+def test_roi_mercado_con_cuota_de_cierre_e_intervalo():
+    ns = modulo("registro_automatico_de_consejos", _fila=lambda h, u, c: c["_r"])
+    cs = []
+    for i in range(60):
+        gana = i % 2 == 0
+        cs.append({"spec": {"tipo": "resultado", "res": "1"}, "resultado": 1 if gana else 0, "liga": "Serie A", "origen": "En vivo", "_r": {"AvgCH": 2.2}})
+    cs.append({"spec": {"tipo": "total", "stat": "corners"}, "resultado": 1, "_r": {"AvgCH": 2.0}})   # sin precio: se ignora
+    o = ns["roi_mercado"]({"consejos": cs}, None)
+    g = o["global"]; assert o["n_total"] == 60 and abs(g["roi"] - (0.5 * 1.2 - 0.5)) < 1e-9
+    assert g["ic_lo"] < g["roi"] < g["ic_hi"] and 0 <= g["p_perdida"] <= 1

@@ -1548,6 +1548,19 @@ function clInner(){
 function clRefresh(){var e=document.getElementById("clsec");if(e)e.innerHTML=clInner()}
 document.addEventListener("click",function(ev){var t=ev.target,b=t.closest&&t.closest(".clb"),p=t.closest&&t.closest(".clp");if(b){CL[b.dataset.k]=b.dataset.v;CL.pag=0;clRefresh()}else if(p&&!p.disabled){CL.pag+=parseInt(p.dataset.d);clRefresh()}});
 document.addEventListener("change",function(ev){var t=ev.target;if(!t||!t.dataset||!t.dataset.cl)return;var k=t.dataset.cl,m=CL_MARCAS[k]||(CL_MARCAS[k]={});m[t.dataset.f]=t.value.replace(",",".");if(!m.c&&!m.m)delete CL_MARCAS[k];ss("tipster_marcas",CL_MARCAS);clRefresh();var e=document.getElementById("lmsec");if(e)e.innerHTML=lmInner()});
+function roiMercadoHTML(C){
+  var Q=C.roi_mercado;if(!Q)return "";
+  var h='<section><h2>ROI real con cuotas de mercado</h2>';
+  if(Q.estado!=="OK")return h+'<div class="empty">Aún hay pocos consejos de 1X2 y Over/Under 2.5 cerrados ('+(Q.n_total||0)+'). Hacen falta al menos 20.</div></section>';
+  function veredicto(r){return r.p_perdida>=.9?'<span class="pill bad">pierde</span>':r.p_perdida<=.1?'<span class="pill good">gana</span>':'<span class="pill warn">no se distingue de la suerte</span>'}
+  function fila(k,r){return '<tr><td>'+esc(k)+'</td><td class="n">'+r.n+'</td><td class="n">'+pct(r.acierto)+'</td><td class="n '+(r.roi>=0?'pos':'neg')+'">'+(r.roi>0?"+":"")+num(r.roi*100,1)+'%</td><td class="n">'+num(r.ic_lo*100,0)+'% a '+(r.ic_hi>0?"+":"")+num(r.ic_hi*100,0)+'%</td><td>'+veredicto(r)+'</td></tr>'}
+  var G=Q.global,rows=fila("Todo junto",G);
+  Object.keys(Q.por_mercado||{}).forEach(function(k){rows+=fila(k,Q.por_mercado[k])});
+  Object.keys(Q.por_liga||{}).forEach(function(k){rows+=fila("Liga: "+k,Q.por_liga[k])});
+  h+='<p style="color:var(--muted);margin:2px 0 8px;max-width:72ch">Lo que habrías ganado o perdido apostando 1 unidad a cada consejo con precio de mercado. <b>Rango</b> = donde probablemente está el ROI verdadero (95%). Si el rango incluye el 0%, todavía no se puede decir que el sistema gane dinero.</p>'+
+    '<div class="tablewrap"><table><thead><tr><th>Grupo</th><th class="n">Apuestas</th><th class="n">Acierto</th><th class="n">ROI</th><th class="n">Rango 95%</th><th>Lectura</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+    '<p style="color:var(--muted);font-size:12px;max-width:72ch;margin-top:6px">'+esc(Q.nota||"")+'</p></section>';
+  return h}
 function viewRegistro(){
   var R=DATA.registro;
   if(!R||(!R.consejos.total&&!(R.boletos||[]).length&&!(R.clv&&R.clv.total)))return '<div class="empty">Todavía no hay registro. Corre el cuaderno V4.6: la celda 29 guarda los consejos, la 49 crea boletos y la 50 los liquida y vuelve a generar este archivo.</div>';
@@ -1557,7 +1570,7 @@ function viewRegistro(){
     (C.cerrados<100?'<div class="notice">Solo '+C.cerrados+' consejos cerrados: con tan pocos, el porcentaje tiene un error de ±'+Math.round(100/Math.sqrt(C.cerrados))+' puntos. Sigue registrando antes de sacar conclusiones.</div>':'');}
   h+=grpTable(C.por_nivel,"Por nivel")+grpTable(C.por_familia,"Por tipo de línea")+((C.por_liga||[]).length?grpTable(C.por_liga,"Por liga"):"");
   h+='<p style="color:var(--muted);font-size:12.5px;max-width:72ch">ROI a cuota justa: lo que ganarías si te pagaran exactamente la cuota justa (0% = probabilidades bien calibradas). Las casas cobran margen, así que el ROI real será menor.</p></section>';
-  h+=seguimientoHTML(C);
+  h+=roiMercadoHTML(C);h+=seguimientoHTML(C);
   LM_S=C.serie||[];if(LM_S.length){h+='<section id="lmsec">'+lmInner()+'</section>';if((C.lista||[]).length)h+='<section id="clsec">'+clInner()+'</section>'}
   if(R.clv&&R.clv.total){var V=R.clv;
     h+='<section><h2>CLV: tu cuota contra la de cierre ('+V.total+' registradas)</h2><p style="color:var(--muted);font-size:12.5px;max-width:72ch;margin:2px 0 8px">CLV = cuota que mostró el sistema ÷ cuota justa de cierre − 1. Si en promedio es positivo, compras más barato que el mercado final: es la mejor señal de ventaja real y aparece con ~100-200 selecciones, mucho antes que las ganancias.</p>'+

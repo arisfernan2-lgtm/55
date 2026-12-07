@@ -45,6 +45,51 @@ def registrar_consejos(analisis: dict, niveles=("Alta", "Valor", "Media"), desde
     print(f" 📝 {n} consejos nuevos registrados (total guardados: {len(db['consejos'])})")
     return n
 
+
+ROI_MERCADO_CFG = {"boot": 2000, "semilla": 55, "min_n": 20}
+_ROI_COLS = {"1": ("AvgCH", "AvgH", "B365H"), "X": ("AvgCD", "AvgD", "B365D"), "2": ("AvgCA", "AvgA", "B365A"),
+             "over": ("AvgC>2.5", "Avg>2.5", "B365>2.5"), "under": ("AvgC<2.5", "Avg<2.5", "B365<2.5")}
+
+def _mercado_con_cuota(spec):
+    """Solo líneas con precio directo en football-data: 1X2 simple y Over/Under 2.5 de goles totales."""
+    if spec.get("tipo") == "resultado" and spec.get("res") in ("1", "X", "2"):
+        return spec["res"], {"1": "1X2 Local", "X": "1X2 Empate", "2": "1X2 Visitante"}[spec["res"]]
+    if spec.get("tipo") == "total" and spec.get("stat") == "goles" and spec.get("ambito") == "total" and spec.get("linea") == 2.5 and spec.get("op") in ("over", "under"):
+        return spec["op"], "Más de 2.5 goles" if spec["op"] == "over" else "Menos de 2.5 goles"
+    return None, None
+
+def _roi_resumen(profits):
+    x = np.asarray(profits, float); n = len(x)
+    rng = np.random.default_rng(ROI_MERCADO_CFG["semilla"]); m = rng.choice(x, (ROI_MERCADO_CFG["boot"], n)).mean(axis=1)
+    return {"n": int(n), "acierto": round(float((x > 0).mean()), 4), "roi": round(float(x.mean()), 4),
+            "ic_lo": round(float(np.percentile(m, 2.5)), 4), "ic_hi": round(float(np.percentile(m, 97.5)), 4),
+            "p_perdida": round(float((m <= 0).mean()), 3)}
+
+def roi_mercado(db, hist):
+    """ROI REAL de los consejos cerrados que tienen precio de mercado (1X2 y O/U 2.5) con cuota de cierre promedio, stake plano de 1, y su intervalo (bootstrap 95%).
+    `p_perdida` = fracción de remuestreos donde el ROI es ≤ 0: cerca de 1 = pierde; cerca de 0 = gana; cerca de 0.5 = no se puede distinguir de la suerte."""
+    filas = []
+    for c in db.get("consejos", []):
+        if c.get("resultado") not in (0, 1):
+            continue
+        k, nom = _mercado_con_cuota(c.get("spec", {}))
+        if k is None:
+            continue
+        r = _fila(hist, None, c)
+        if r is None:
+            continue
+        cuota = next((float(r[col]) for col in _ROI_COLS[k] if col in r and r[col] is not None and not pd.isna(r[col]) and float(r[col]) > 1), None)
+        if cuota is None:
+            continue
+        filas.append({"mercado": nom, "liga": c.get("liga", ""), "origen": c.get("origen", ""), "profit": (cuota - 1) if c["resultado"] == 1 else -1.0})
+    out = {"n_total": len(filas), "nota": "Cuota de cierre promedio del mercado, stake plano de 1. Solo 1X2 y Over/Under 2.5 (los demás mercados no tienen precio en la fuente)."}
+    if len(filas) < ROI_MERCADO_CFG["min_n"]:
+        out["estado"] = "POCOS DATOS"; return out
+    d = pd.DataFrame(filas); out["estado"] = "OK"; out["global"] = _roi_resumen(d["profit"])
+    out["por_mercado"] = {m: _roi_resumen(g["profit"]) for m, g in d.groupby("mercado") if len(g) >= 8}
+    out["por_liga"] = {l: _roi_resumen(g["profit"]) for l, g in d.groupby("liga") if len(g) >= 15}
+    return out
+
 def liquidar_consejos(hist: pd.DataFrame, usar_champions=True):
     """Marca cada consejo pendiente como cumplido / fallado / anulado cuando ya hay resultado (y estadísticas, si las necesita)."""
     db = _cargar(); db.setdefault("consejos", []); ucl = None
@@ -63,6 +108,10 @@ def liquidar_consejos(hist: pd.DataFrame, usar_champions=True):
         res, det = evaluar_linea(c["spec"], r); c["detalle"] = det
         if res is not None:
             c["resultado"] = res; n += 1
+    try:
+        db["roi_mercado"] = roi_mercado(db, hist)
+    except Exception as e:
+        print(f"  ⚠️ ROI de mercado no calculado: {e}")
     _guardar(db)
     print(f" 🔄 {n} consejos liquidados")
     return n
@@ -141,6 +190,7 @@ def armar_registro(ultimos=60):
             rj = np.mean([(c["cuota_justa"] - 1) if c["resultado"] == 1 else -1 for c in g])
             res.append({"grupo": k, "n": len(g), "acierto": round(float(ok), 4), "prob_dicha": round(float(pr), 4), "roi_justa": round(float(rj), 4)})
         return res
+    out["consejos"]["roi_mercado"] = db.get("roi_mercado")
     out["consejos"]["por_nivel"] = grupos("nivel"); out["consejos"]["por_familia"] = grupos("familia"); out["consejos"]["por_liga"] = grupos("liga")
     # lista para la sección "Consejos por liga y mercado": cerrados de las últimas 3 semanas + todos los pendientes (compacta, para que el panel no pese)
     lim = (pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=21)).strftime("%Y-%m-%d")
