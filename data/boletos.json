@@ -92879,6 +92879,53 @@
    "resultado": null,
    "detalle": "",
    "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 12:49",
+   "match_id": "E1_20261209_Southampton_Burnley",
+   "fecha": "2026-12-09",
+   "partido": "Southampton vs Burnley",
+   "local": "Southampton",
+   "visitante": "Burnley",
+   "liga": "Championship",
+   "mercado": "Tiros a puerta: menos de 10.5 (total)",
+   "familia": "Tiros a puerta",
+   "nivel": "Alta",
+   "prob": 0.682,
+   "cuota_justa": 1.47,
+   "cuota_min": 1.56,
+   "spec": {
+    "tipo": "total",
+    "stat": "sot",
+    "ambito": "total",
+    "op": "under",
+    "linea": 10.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 12:49",
+   "match_id": "D1_20261212_Werder Bremen_Leverkusen",
+   "fecha": "2026-12-12",
+   "partido": "Werder Bremen vs Leverkusen",
+   "local": "Werder Bremen",
+   "visitante": "Leverkusen",
+   "liga": "Bundesliga",
+   "mercado": "Leverkusen (empate no apuesta)",
+   "familia": "Resultado",
+   "nivel": "Alta",
+   "prob": 0.68,
+   "cuota_justa": 1.47,
+   "cuota_min": 1.56,
+   "spec": {
+    "tipo": "resultado",
+    "res": "DNB2"
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
   }
  ],
  "recon_hecho": [
