@@ -79,8 +79,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "0-1 · 1",
    "origen": "En vivo"
   },
   {
@@ -105,7 +105,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -130,7 +130,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -155,7 +155,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -180,7 +180,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -204,8 +204,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "0-1 · 1",
    "origen": "En vivo"
   },
   {
@@ -230,7 +230,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -255,7 +255,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "5-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -276,8 +276,8 @@
     "tipo": "btts",
     "si": true
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "5-2",
    "origen": "En vivo"
   },
   {
@@ -301,8 +301,8 @@
     "op": "over",
     "linea": 2.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "5-2 · 7",
    "origen": "En vivo"
   },
   {
@@ -327,7 +327,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "5-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -352,7 +352,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "5-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -377,7 +377,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "5-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -402,7 +402,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "5-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -427,7 +427,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -452,7 +452,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -476,8 +476,8 @@
     "op": "over",
     "linea": 2.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "1-0 · 1",
    "origen": "En vivo"
   },
   {
@@ -502,7 +502,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -527,7 +527,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -552,7 +552,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -576,8 +576,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-2 · 3",
    "origen": "En vivo"
   },
   {
@@ -601,8 +601,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-2 · 3",
    "origen": "En vivo"
   },
   {
@@ -627,7 +627,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -652,7 +652,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -677,7 +677,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -702,7 +702,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -727,7 +727,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -751,8 +751,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "1-0 · 1",
    "origen": "En vivo"
   },
   {
@@ -777,7 +777,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -802,7 +802,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -823,8 +823,8 @@
     "tipo": "resultado",
     "res": "DNB1"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-0",
    "origen": "En vivo"
   },
   {
@@ -845,8 +845,8 @@
     "tipo": "resultado",
     "res": "1X"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-0",
    "origen": "En vivo"
   },
   {
@@ -871,7 +871,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -896,7 +896,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -920,8 +920,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "4-3 · 7",
    "origen": "En vivo"
   },
   {
@@ -946,7 +946,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-3 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -971,7 +971,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-3 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -992,8 +992,8 @@
     "tipo": "resultado",
     "res": "1X"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "4-3",
    "origen": "En vivo"
   },
   {
@@ -1018,7 +1018,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-3 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -1043,7 +1043,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-3 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -1068,7 +1068,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-3 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -1093,7 +1093,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -1117,8 +1117,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "0-2 · 2",
    "origen": "En vivo"
   },
   {
@@ -1143,7 +1143,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -1168,7 +1168,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -1189,8 +1189,8 @@
     "tipo": "resultado",
     "res": "X2"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "0-2",
    "origen": "En vivo"
   },
   {
@@ -1211,8 +1211,8 @@
     "tipo": "resultado",
     "res": "DNB2"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "0-2",
    "origen": "En vivo"
   },
   {
@@ -1236,8 +1236,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "0-2 · 2",
    "origen": "En vivo"
   },
   {
@@ -1956,7 +1956,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -1981,7 +1981,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2006,7 +2006,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2027,8 +2027,8 @@
     "tipo": "resultado",
     "res": "X2"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "3-0",
    "origen": "En vivo"
   },
   {
@@ -2053,7 +2053,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2078,7 +2078,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2103,7 +2103,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2127,8 +2127,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "3-1 · 4",
    "origen": "En vivo"
   },
   {
@@ -2153,7 +2153,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2178,7 +2178,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2203,7 +2203,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2228,7 +2228,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2252,8 +2252,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "3-1 · 4",
    "origen": "En vivo"
   },
   {
@@ -2278,7 +2278,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2302,8 +2302,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-4 · 6",
    "origen": "En vivo"
   },
   {
@@ -2327,8 +2327,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "2-4 · 6",
    "origen": "En vivo"
   },
   {
@@ -2353,7 +2353,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-4 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2378,7 +2378,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-4 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2403,7 +2403,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-4 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2424,8 +2424,8 @@
     "tipo": "resultado",
     "res": "1"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "1-1",
    "origen": "En vivo"
   },
   {
@@ -2450,7 +2450,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2475,7 +2475,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2500,7 +2500,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2525,7 +2525,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2550,7 +2550,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2575,7 +2575,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2600,7 +2600,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2624,8 +2624,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-2 · 3",
    "origen": "En vivo"
   },
   {
@@ -2650,7 +2650,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2675,7 +2675,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2699,8 +2699,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-2 · 3",
    "origen": "En vivo"
   },
   {
@@ -2725,7 +2725,7 @@
     "linea": 1.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2750,7 +2750,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2922,7 +2922,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2947,7 +2947,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2972,7 +2972,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -2997,7 +2997,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -3022,7 +3022,7 @@
     "linea": 1.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -3047,7 +3047,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -3072,7 +3072,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -3447,7 +3447,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -3472,7 +3472,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -3497,7 +3497,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -3518,8 +3518,8 @@
     "tipo": "resultado",
     "res": "2"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "2-0",
    "origen": "En vivo"
   },
   {
@@ -3544,7 +3544,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4044,7 +4044,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4069,7 +4069,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4094,7 +4094,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4115,8 +4115,8 @@
     "tipo": "btts",
     "si": true
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "2-0",
    "origen": "En vivo"
   },
   {
@@ -4140,8 +4140,8 @@
     "op": "over",
     "linea": 2.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "2-0 · 2",
    "origen": "En vivo"
   },
   {
@@ -4166,7 +4166,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4191,7 +4191,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4216,7 +4216,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4241,7 +4241,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4262,8 +4262,8 @@
     "tipo": "resultado",
     "res": "DNB1"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 2,
+   "detalle": "1-1",
    "origen": "En vivo"
   },
   {
@@ -4284,8 +4284,8 @@
     "tipo": "resultado",
     "res": "1X"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-1",
    "origen": "En vivo"
   },
   {
@@ -4310,7 +4310,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4334,8 +4334,8 @@
     "op": "over",
     "linea": 2.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "1-1 · 2",
    "origen": "En vivo"
   },
   {
@@ -4356,8 +4356,8 @@
     "tipo": "btts",
     "si": true
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-1",
    "origen": "En vivo"
   },
   {
@@ -4382,7 +4382,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4407,7 +4407,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4428,8 +4428,8 @@
     "tipo": "resultado",
     "res": "1"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "3-1",
    "origen": "En vivo"
   },
   {
@@ -4453,8 +4453,8 @@
     "op": "over",
     "linea": 2.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "3-1 · 4",
    "origen": "En vivo"
   },
   {
@@ -4479,7 +4479,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4504,7 +4504,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4529,7 +4529,7 @@
     "linea": 1.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4550,8 +4550,8 @@
     "tipo": "resultado",
     "res": "DNB1"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "1-3",
    "origen": "En vivo"
   },
   {
@@ -4575,8 +4575,8 @@
     "op": "over",
     "linea": 2.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-3 · 4",
    "origen": "En vivo"
   },
   {
@@ -4601,7 +4601,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-3 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4626,7 +4626,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-3 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4647,8 +4647,8 @@
     "tipo": "btts",
     "si": true
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-3",
    "origen": "En vivo"
   },
   {
@@ -4673,7 +4673,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-3 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4698,7 +4698,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-3 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4723,7 +4723,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4747,8 +4747,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-2 · 3",
    "origen": "En vivo"
   },
   {
@@ -4773,7 +4773,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4798,7 +4798,7 @@
     "linea": 1.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4823,7 +4823,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4848,7 +4848,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4873,7 +4873,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4898,7 +4898,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-3 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4923,7 +4923,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-3 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4948,7 +4948,7 @@
     "linea": 1.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-3 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4973,7 +4973,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-3 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -4998,7 +4998,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-3 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5019,8 +5019,8 @@
     "tipo": "resultado",
     "res": "1X"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "3-3",
    "origen": "En vivo"
   },
   {
@@ -5045,7 +5045,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-3 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5069,8 +5069,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "0-2 · 2",
    "origen": "En vivo"
   },
   {
@@ -5095,7 +5095,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5120,7 +5120,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5145,7 +5145,7 @@
     "linea": 1.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5170,7 +5170,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5194,8 +5194,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "0-2 · 2",
    "origen": "En vivo"
   },
   {
@@ -5220,7 +5220,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5245,7 +5245,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5269,8 +5269,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-1 · 3",
    "origen": "En vivo"
   },
   {
@@ -5295,7 +5295,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5320,7 +5320,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5344,8 +5344,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-1 · 3",
    "origen": "En vivo"
   },
   {
@@ -5370,7 +5370,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5395,7 +5395,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5420,7 +5420,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5445,7 +5445,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5470,7 +5470,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5495,7 +5495,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5519,8 +5519,8 @@
     "op": "over",
     "linea": 2.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "3-1 · 4",
    "origen": "En vivo"
   },
   {
@@ -5545,7 +5545,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5569,8 +5569,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-1 · 2",
    "origen": "En vivo"
   },
   {
@@ -5595,7 +5595,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5619,8 +5619,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-1 · 2",
    "origen": "En vivo"
   },
   {
@@ -5641,8 +5641,8 @@
     "tipo": "resultado",
     "res": "DNB2"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 2,
+   "detalle": "1-1",
    "origen": "En vivo"
   },
   {
@@ -5667,7 +5667,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5692,7 +5692,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5717,7 +5717,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5742,7 +5742,7 @@
     "linea": 1.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5766,8 +5766,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "0-1 · 1",
    "origen": "En vivo"
   },
   {
@@ -5792,7 +5792,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5817,7 +5817,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5842,7 +5842,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5866,8 +5866,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "0-1 · 1",
    "origen": "En vivo"
   },
   {
@@ -5892,7 +5892,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5916,8 +5916,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "2-2 · 4",
    "origen": "En vivo"
   },
   {
@@ -5942,7 +5942,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5967,7 +5967,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -5992,7 +5992,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -6016,8 +6016,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-2 · 4",
    "origen": "En vivo"
   },
   {
@@ -6042,7 +6042,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -6067,7 +6067,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -6092,7 +6092,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -6117,7 +6117,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -6142,7 +6142,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -6167,7 +6167,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -6192,7 +6192,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -6216,8 +6216,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-1 · 3",
    "origen": "En vivo"
   },
   {
@@ -6242,7 +6242,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -6266,8 +6266,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-1 · 3",
    "origen": "En vivo"
   },
   {
@@ -6288,8 +6288,8 @@
     "tipo": "resultado",
     "res": "DNB2"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "2-1",
    "origen": "En vivo"
   },
   {
@@ -6314,7 +6314,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -6339,7 +6339,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -6364,7 +6364,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -6389,7 +6389,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -6414,7 +6414,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -6438,8 +6438,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-1 · 2",
    "origen": "En vivo"
   },
   {
@@ -6463,8 +6463,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-1 · 2",
    "origen": "En vivo"
   },
   {
@@ -6489,7 +6489,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -6514,7 +6514,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -6538,8 +6538,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "0-2 · 2",
    "origen": "En vivo"
   },
   {
@@ -6564,7 +6564,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -6588,8 +6588,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "0-2 · 2",
    "origen": "En vivo"
   },
   {
@@ -6614,7 +6614,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -6639,7 +6639,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -6660,8 +6660,8 @@
     "tipo": "resultado",
     "res": "X2"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "0-2",
    "origen": "En vivo"
   },
   {
@@ -6685,8 +6685,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-0 · 1",
    "origen": "En vivo"
   },
   {
@@ -6711,7 +6711,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -6735,8 +6735,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "1-0 · 1",
    "origen": "En vivo"
   },
   {
@@ -6757,8 +6757,8 @@
     "tipo": "resultado",
     "res": "1X"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-0",
    "origen": "En vivo"
   },
   {
@@ -6783,7 +6783,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -6808,7 +6808,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -6833,7 +6833,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -6858,7 +6858,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -6882,8 +6882,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "4-1 · 5",
    "origen": "En vivo"
   },
   {
@@ -6907,8 +6907,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "4-1 · 5",
    "origen": "En vivo"
   },
   {
@@ -6929,8 +6929,8 @@
     "tipo": "resultado",
     "res": "DNB1"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "4-1",
    "origen": "En vivo"
   },
   {
@@ -6955,7 +6955,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -6980,7 +6980,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -7005,7 +7005,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -7680,7 +7680,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -7705,7 +7705,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -7730,7 +7730,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -7754,8 +7754,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-1 · 3",
    "origen": "En vivo"
   },
   {
@@ -7779,8 +7779,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-1 · 3",
    "origen": "En vivo"
   },
   {
@@ -7805,7 +7805,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -7830,7 +7830,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -8030,7 +8030,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -8055,7 +8055,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -8080,7 +8080,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -8104,8 +8104,8 @@
     "op": "over",
     "linea": 2.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "1-0 · 1",
    "origen": "En vivo"
   },
   {
@@ -8130,7 +8130,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -8155,7 +8155,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -8180,7 +8180,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -8205,7 +8205,7 @@
     "linea": 1.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-4 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -8230,7 +8230,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-4 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -8255,7 +8255,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-4 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -8279,8 +8279,8 @@
     "op": "over",
     "linea": 2.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "0-4 · 4",
    "origen": "En vivo"
   },
   {
@@ -8305,7 +8305,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-4 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -8330,7 +8330,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-4 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -8355,7 +8355,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-4 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -8548,8 +8548,8 @@
     "tipo": "resultado",
     "res": "2"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "1-1",
    "origen": "En vivo"
   },
   {
@@ -8573,8 +8573,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-1 · 2",
    "origen": "En vivo"
   },
   {
@@ -8599,7 +8599,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -8624,7 +8624,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -8648,8 +8648,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-1 · 2",
    "origen": "En vivo"
   },
   {
@@ -8674,7 +8674,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -8699,7 +8699,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -8899,7 +8899,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-4 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -8924,7 +8924,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-4 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -8949,7 +8949,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-4 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -8974,7 +8974,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-4 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -8995,8 +8995,8 @@
     "tipo": "resultado",
     "res": "DNB2"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 2,
+   "detalle": "4-4",
    "origen": "En vivo"
   },
   {
@@ -9020,8 +9020,8 @@
     "op": "over",
     "linea": 2.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "4-4 · 8",
    "origen": "En vivo"
   },
   {
@@ -9046,7 +9046,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-4 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -9067,8 +9067,8 @@
     "tipo": "btts",
     "si": true
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-1",
    "origen": "En vivo"
   },
   {
@@ -9092,8 +9092,8 @@
     "op": "over",
     "linea": 2.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-1 · 3",
    "origen": "En vivo"
   },
   {
@@ -9118,7 +9118,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -9139,8 +9139,8 @@
     "tipo": "resultado",
     "res": "1X"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-1",
    "origen": "En vivo"
   },
   {
@@ -9165,7 +9165,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -9190,7 +9190,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -9215,7 +9215,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -9239,8 +9239,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "0-0 · 0",
    "origen": "En vivo"
   },
   {
@@ -9265,7 +9265,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -9289,8 +9289,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "0-0 · 0",
    "origen": "En vivo"
   },
   {
@@ -9311,8 +9311,8 @@
     "tipo": "resultado",
     "res": "X2"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "0-0",
    "origen": "En vivo"
   },
   {
@@ -9337,7 +9337,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -9362,7 +9362,7 @@
     "linea": 1.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -9387,7 +9387,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -9584,7 +9584,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -9609,7 +9609,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -9633,8 +9633,8 @@
     "op": "over",
     "linea": 2.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "3-1 · 4",
    "origen": "En vivo"
   },
   {
@@ -9655,8 +9655,8 @@
     "tipo": "resultado",
     "res": "DNB1"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "3-1",
    "origen": "En vivo"
   },
   {
@@ -9681,7 +9681,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -9702,8 +9702,8 @@
     "tipo": "resultado",
     "res": "1X"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "3-1",
    "origen": "En vivo"
   },
   {
@@ -9728,7 +9728,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -9924,8 +9924,8 @@
     "op": "over",
     "linea": 2.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "0-3 · 3",
    "origen": "En vivo"
   },
   {
@@ -9950,7 +9950,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-3 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -9971,8 +9971,8 @@
     "tipo": "btts",
     "si": true
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "0-3",
    "origen": "En vivo"
   },
   {
@@ -9997,7 +9997,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-3 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -10022,7 +10022,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-3 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -10047,7 +10047,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-3 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -10072,7 +10072,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-3 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -10097,7 +10097,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -10122,7 +10122,7 @@
     "linea": 1.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -10146,8 +10146,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "2-2 · 4",
    "origen": "En vivo"
   },
   {
@@ -10171,8 +10171,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-2 · 4",
    "origen": "En vivo"
   },
   {
@@ -10197,7 +10197,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -10222,7 +10222,7 @@
     "linea": 1.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -10247,7 +10247,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -10447,7 +10447,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -10471,8 +10471,8 @@
     "op": "over",
     "linea": 2.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-2 · 3",
    "origen": "En vivo"
   },
   {
@@ -10493,8 +10493,8 @@
     "tipo": "btts",
     "si": true
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-2",
    "origen": "En vivo"
   },
   {
@@ -10519,7 +10519,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -10544,7 +10544,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -10569,7 +10569,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -10769,7 +10769,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -10794,7 +10794,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -10819,7 +10819,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -10844,7 +10844,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -10869,7 +10869,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -10894,7 +10894,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -10915,8 +10915,8 @@
     "tipo": "resultado",
     "res": "2"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "2-1",
    "origen": "En vivo"
   },
   {
@@ -10941,7 +10941,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -10966,7 +10966,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -10991,7 +10991,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -11016,7 +11016,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -11041,7 +11041,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -11066,7 +11066,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -11091,7 +11091,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -11112,8 +11112,8 @@
     "tipo": "resultado",
     "res": "1"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "0-0",
    "origen": "En vivo"
   },
   {
@@ -11138,7 +11138,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -11162,8 +11162,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "0-0 · 0",
    "origen": "En vivo"
   },
   {
@@ -11187,8 +11187,8 @@
     "op": "over",
     "linea": 2.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "0-0 · 0",
    "origen": "En vivo"
   },
   {
@@ -11213,7 +11213,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -11238,7 +11238,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -11263,7 +11263,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -11287,8 +11287,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "0-2 · 2",
    "origen": "En vivo"
   },
   {
@@ -11312,8 +11312,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "0-2 · 2",
    "origen": "En vivo"
   },
   {
@@ -11338,7 +11338,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -11363,7 +11363,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -11512,8 +11512,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "0-1 · 1",
    "origen": "En vivo"
   },
   {
@@ -11538,7 +11538,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -11563,7 +11563,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -11588,7 +11588,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -11613,7 +11613,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -11637,8 +11637,8 @@
     "op": "over",
     "linea": 2.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "0-1 · 1",
    "origen": "En vivo"
   },
   {
@@ -11662,8 +11662,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "0-1 · 1",
    "origen": "En vivo"
   },
   {
@@ -11688,7 +11688,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -11713,7 +11713,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -11734,8 +11734,8 @@
     "tipo": "resultado",
     "res": "X2"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-1",
    "origen": "En vivo"
   },
   {
@@ -11760,7 +11760,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -11785,7 +11785,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -11810,7 +11810,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -11835,7 +11835,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -11859,8 +11859,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "0-0 · 0",
    "origen": "En vivo"
   },
   {
@@ -11885,7 +11885,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -11910,7 +11910,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -11935,7 +11935,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -11960,7 +11960,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -11981,8 +11981,8 @@
     "tipo": "resultado",
     "res": "1X"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "0-0",
    "origen": "En vivo"
   },
   {
@@ -12007,7 +12007,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -12031,8 +12031,8 @@
     "op": "over",
     "linea": 2.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "4-1 · 5",
    "origen": "En vivo"
   },
   {
@@ -12057,7 +12057,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -12082,7 +12082,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -12107,7 +12107,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -12132,7 +12132,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -12157,7 +12157,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -12332,7 +12332,7 @@
     "linea": 1.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -12357,7 +12357,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -12381,8 +12381,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "3-2 · 5",
    "origen": "En vivo"
   },
   {
@@ -12407,7 +12407,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -12431,8 +12431,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "3-2 · 5",
    "origen": "En vivo"
   },
   {
@@ -12457,7 +12457,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -12482,7 +12482,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -12632,7 +12632,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -12657,7 +12657,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -12681,8 +12681,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "3-1 · 4",
    "origen": "En vivo"
   },
   {
@@ -12706,8 +12706,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "3-1 · 4",
    "origen": "En vivo"
   },
   {
@@ -12728,8 +12728,8 @@
     "tipo": "resultado",
     "res": "1X"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "3-1",
    "origen": "En vivo"
   },
   {
@@ -12754,7 +12754,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -12779,7 +12779,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -12804,7 +12804,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -12828,8 +12828,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-1 · 3",
    "origen": "En vivo"
   },
   {
@@ -12854,7 +12854,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -12878,8 +12878,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-1 · 3",
    "origen": "En vivo"
   },
   {
@@ -12904,7 +12904,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -12929,7 +12929,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -13278,8 +13278,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "6-1 · 7",
    "origen": "En vivo"
   },
   {
@@ -13304,7 +13304,7 @@
     "linea": 1.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "6-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -13329,7 +13329,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "6-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -13354,7 +13354,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "6-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -13379,7 +13379,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "6-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -13403,8 +13403,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "6-1 · 7",
    "origen": "En vivo"
   },
   {
@@ -13429,7 +13429,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "6-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -13804,7 +13804,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -13829,7 +13829,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -13850,8 +13850,8 @@
     "tipo": "resultado",
     "res": "DNB1"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-1",
    "origen": "En vivo"
   },
   {
@@ -13875,8 +13875,8 @@
     "op": "over",
     "linea": 2.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-1 · 3",
    "origen": "En vivo"
   },
   {
@@ -13897,8 +13897,8 @@
     "tipo": "btts",
     "si": true
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-1",
    "origen": "En vivo"
   },
   {
@@ -13923,7 +13923,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -13948,7 +13948,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -13972,8 +13972,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "2-2 · 4",
    "origen": "En vivo"
   },
   {
@@ -13998,7 +13998,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -14023,7 +14023,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -14044,8 +14044,8 @@
     "tipo": "resultado",
     "res": "1X"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-2",
    "origen": "En vivo"
   },
   {
@@ -14069,8 +14069,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-2 · 4",
    "origen": "En vivo"
   },
   {
@@ -14095,7 +14095,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -14119,8 +14119,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-1 · 2",
    "origen": "En vivo"
   },
   {
@@ -14145,7 +14145,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -14170,7 +14170,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -14195,7 +14195,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -14220,7 +14220,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -14245,7 +14245,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -14270,7 +14270,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -14967,7 +14967,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -14991,8 +14991,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-0 · 2",
    "origen": "En vivo"
   },
   {
@@ -15017,7 +15017,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -15042,7 +15042,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -15067,7 +15067,7 @@
     "linea": 1.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -15091,8 +15091,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-0 · 2",
    "origen": "En vivo"
   },
   {
@@ -15117,7 +15117,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -15636,7 +15636,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -15657,8 +15657,8 @@
     "tipo": "resultado",
     "res": "1"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "4-0",
    "origen": "En vivo"
   },
   {
@@ -15682,8 +15682,8 @@
     "op": "over",
     "linea": 2.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "4-0 · 4",
    "origen": "En vivo"
   },
   {
@@ -15708,7 +15708,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -15733,7 +15733,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -15758,7 +15758,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -15779,8 +15779,8 @@
     "tipo": "btts",
     "si": true
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "4-0",
    "origen": "En vivo"
   },
   {
@@ -15801,8 +15801,8 @@
     "tipo": "resultado",
     "res": "DNB2"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "3-2",
    "origen": "En vivo"
   },
   {
@@ -15826,8 +15826,8 @@
     "op": "over",
     "linea": 2.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "3-2 · 5",
    "origen": "En vivo"
   },
   {
@@ -15852,7 +15852,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -15877,7 +15877,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -15898,8 +15898,8 @@
     "tipo": "btts",
     "si": true
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "3-2",
    "origen": "En vivo"
   },
   {
@@ -15924,7 +15924,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -15949,7 +15949,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -16124,7 +16124,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -16149,7 +16149,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -16174,7 +16174,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -16195,8 +16195,8 @@
     "tipo": "resultado",
     "res": "1X"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-2",
    "origen": "En vivo"
   },
   {
@@ -16221,7 +16221,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -16592,8 +16592,8 @@
     "tipo": "resultado",
     "res": "DNB2"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 2,
+   "detalle": "1-1",
    "origen": "En vivo"
   },
   {
@@ -16618,7 +16618,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -16643,7 +16643,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -16668,7 +16668,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -16689,8 +16689,8 @@
     "tipo": "resultado",
     "res": "X2"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-1",
    "origen": "En vivo"
   },
   {
@@ -16715,7 +16715,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -16740,7 +16740,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -17108,8 +17108,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-0 · 1",
    "origen": "En vivo"
   },
   {
@@ -17133,8 +17133,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "1-0 · 1",
    "origen": "En vivo"
   },
   {
@@ -17159,7 +17159,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -17184,7 +17184,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -17209,7 +17209,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -17234,7 +17234,7 @@
     "linea": 1.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -17259,7 +17259,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -17283,8 +17283,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "2-2 · 4",
    "origen": "En vivo"
   },
   {
@@ -17309,7 +17309,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -17333,8 +17333,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-2 · 4",
    "origen": "En vivo"
   },
   {
@@ -17359,7 +17359,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -17384,7 +17384,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -17409,7 +17409,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -17434,7 +17434,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-2 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -18105,8 +18105,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "4-0 · 4",
    "origen": "En vivo"
   },
   {
@@ -18131,7 +18131,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -18155,8 +18155,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "4-0 · 4",
    "origen": "En vivo"
   },
   {
@@ -18181,7 +18181,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -18206,7 +18206,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -18231,7 +18231,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -18256,7 +18256,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -18428,7 +18428,7 @@
     "linea": 1.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-3 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -18453,7 +18453,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-3 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -18478,7 +18478,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-3 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -18499,8 +18499,8 @@
     "tipo": "resultado",
     "res": "1X"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "0-3",
    "origen": "En vivo"
   },
   {
@@ -18524,8 +18524,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "0-3 · 3",
    "origen": "En vivo"
   },
   {
@@ -19243,8 +19243,8 @@
     "tipo": "resultado",
     "res": "1"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-0",
    "origen": "En vivo"
   },
   {
@@ -19269,7 +19269,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -19294,7 +19294,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -19319,7 +19319,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -19344,7 +19344,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -19369,7 +19369,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "5-6 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -19390,8 +19390,8 @@
     "tipo": "resultado",
     "res": "DNB1"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "5-6",
    "origen": "En vivo"
   },
   {
@@ -19416,7 +19416,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "5-6 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -19441,7 +19441,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "5-6 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -19462,8 +19462,8 @@
     "tipo": "resultado",
     "res": "1X"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "5-6",
    "origen": "En vivo"
   },
   {
@@ -19488,7 +19488,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "5-6 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -19513,7 +19513,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "5-6 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -19712,8 +19712,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "3-1 · 4",
    "origen": "En vivo"
   },
   {
@@ -19738,7 +19738,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -19763,7 +19763,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -19787,8 +19787,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "3-1 · 4",
    "origen": "En vivo"
   },
   {
@@ -19813,7 +19813,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -19838,7 +19838,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -19863,7 +19863,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "3-1 (esperando estadísticas)",
    "origen": "En vivo"
   },
   {
@@ -94076,6 +94076,1142 @@
    "resultado": null,
    "detalle": "",
    "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "E1_20261208_Swansea_Bolton",
+   "fecha": "2026-12-08",
+   "partido": "Swansea vs Bolton",
+   "local": "Swansea",
+   "visitante": "Bolton",
+   "liga": "Championship",
+   "mercado": "Corners: menos de 10.5 (total)",
+   "familia": "Corners",
+   "nivel": "Media",
+   "prob": 0.662,
+   "cuota_justa": 1.51,
+   "cuota_min": 1.61,
+   "spec": {
+    "tipo": "total",
+    "stat": "corners",
+    "ambito": "total",
+    "op": "under",
+    "linea": 10.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "E1_20261208_Swansea_Bolton",
+   "fecha": "2026-12-08",
+   "partido": "Swansea vs Bolton",
+   "local": "Swansea",
+   "visitante": "Bolton",
+   "liga": "Championship",
+   "mercado": "Más de 2.5 goles",
+   "familia": "Tendencias",
+   "nivel": "Media",
+   "prob": 0.613,
+   "cuota_justa": 1.63,
+   "cuota_min": 1.74,
+   "spec": {
+    "tipo": "total",
+    "stat": "goles",
+    "ambito": "total",
+    "op": "over",
+    "linea": 2.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "E1_20261209_Southampton_Burnley",
+   "fecha": "2026-12-09",
+   "partido": "Southampton vs Burnley",
+   "local": "Southampton",
+   "visitante": "Burnley",
+   "liga": "Championship",
+   "mercado": "Menos de 3.5 goles",
+   "familia": "Tendencias",
+   "nivel": "Media",
+   "prob": 0.631,
+   "cuota_justa": 1.58,
+   "cuota_min": 1.69,
+   "spec": {
+    "tipo": "total",
+    "stat": "goles",
+    "ambito": "total",
+    "op": "under",
+    "linea": 3.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "UEL_20261210_Rennes_GNK Dinamo",
+   "fecha": "2026-12-10",
+   "partido": "Rennes vs GNK Dinamo",
+   "local": "Rennes",
+   "visitante": "GNK Dinamo",
+   "liga": "Europa League",
+   "mercado": "Más de 2.5 goles",
+   "familia": "Goles",
+   "nivel": "Media",
+   "prob": 0.612,
+   "cuota_justa": 1.64,
+   "cuota_min": 1.75,
+   "spec": {
+    "tipo": "total",
+    "stat": "goles",
+    "ambito": "total",
+    "op": "over",
+    "linea": 2.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "UEL_20261210_Anderlecht_Hoffenheim",
+   "fecha": "2026-12-10",
+   "partido": "Anderlecht vs Hoffenheim",
+   "local": "Anderlecht",
+   "visitante": "Hoffenheim",
+   "liga": "Europa League",
+   "mercado": "Anderlecht: más de 4.5 corners",
+   "familia": "Corners",
+   "nivel": "Alta",
+   "prob": 0.682,
+   "cuota_justa": 1.47,
+   "cuota_min": 1.56,
+   "spec": {
+    "tipo": "total",
+    "stat": "corners",
+    "ambito": "local",
+    "op": "over",
+    "linea": 4.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "UEL_20261210_Benfica_OFI Crete",
+   "fecha": "2026-12-10",
+   "partido": "Benfica vs OFI Crete",
+   "local": "Benfica",
+   "visitante": "OFI Crete",
+   "liga": "Europa League",
+   "mercado": "Tarjetas: menos de 5.5 (total)",
+   "familia": "Tarjetas",
+   "nivel": "Alta",
+   "prob": 0.692,
+   "cuota_justa": 1.45,
+   "cuota_min": 1.53,
+   "spec": {
+    "tipo": "total",
+    "stat": "tarjetas",
+    "ambito": "total",
+    "op": "under",
+    "linea": 5.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "E1_20261211_Bolton_Wrexham",
+   "fecha": "2026-12-11",
+   "partido": "Bolton vs Wrexham",
+   "local": "Bolton",
+   "visitante": "Wrexham",
+   "liga": "Championship",
+   "mercado": "Tiros a puerta: menos de 9.5 (total)",
+   "familia": "Tendencias",
+   "nivel": "Media",
+   "prob": 0.607,
+   "cuota_justa": 1.65,
+   "cuota_min": 1.76,
+   "spec": {
+    "tipo": "total",
+    "stat": "sot",
+    "ambito": "total",
+    "op": "under",
+    "linea": 9.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "D1_20261212_Paderborn_Elversberg",
+   "fecha": "2026-12-12",
+   "partido": "Paderborn vs Elversberg",
+   "local": "Paderborn",
+   "visitante": "Elversberg",
+   "liga": "Bundesliga",
+   "mercado": "Ambos marcan",
+   "familia": "Tendencias",
+   "nivel": "Media",
+   "prob": 0.64,
+   "cuota_justa": 1.56,
+   "cuota_min": 1.67,
+   "spec": {
+    "tipo": "btts",
+    "si": true
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "D1_20261212_FC Koln_RB Leipzig",
+   "fecha": "2026-12-12",
+   "partido": "FC Koln vs RB Leipzig",
+   "local": "FC Koln",
+   "visitante": "RB Leipzig",
+   "liga": "Bundesliga",
+   "mercado": "Ambos marcan",
+   "familia": "Tendencias",
+   "nivel": "Media",
+   "prob": 0.646,
+   "cuota_justa": 1.55,
+   "cuota_min": 1.65,
+   "spec": {
+    "tipo": "btts",
+    "si": true
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "D1_20261212_Hoffenheim_Bayern Munich",
+   "fecha": "2026-12-12",
+   "partido": "Hoffenheim vs Bayern Munich",
+   "local": "Hoffenheim",
+   "visitante": "Bayern Munich",
+   "liga": "Bundesliga",
+   "mercado": "Bayern Munich (empate no apuesta)",
+   "familia": "Resultado",
+   "nivel": "Alta",
+   "prob": 0.778,
+   "cuota_justa": 1.29,
+   "cuota_min": 1.36,
+   "spec": {
+    "tipo": "resultado",
+    "res": "DNB2"
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "F1_20261212_Paris SG_Paris FC",
+   "fecha": "2026-12-12",
+   "partido": "Paris SG vs Paris FC",
+   "local": "Paris SG",
+   "visitante": "Paris FC",
+   "liga": "Ligue 1",
+   "mercado": "Más de 1.5 goles",
+   "familia": "Goles",
+   "nivel": "Media",
+   "prob": 0.81,
+   "cuota_justa": 1.24,
+   "cuota_min": 1.3,
+   "spec": {
+    "tipo": "total",
+    "stat": "goles",
+    "ambito": "total",
+    "op": "over",
+    "linea": 1.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "F1_20261212_Auxerre_Toulouse",
+   "fecha": "2026-12-12",
+   "partido": "Auxerre vs Toulouse",
+   "local": "Auxerre",
+   "visitante": "Toulouse",
+   "liga": "Ligue 1",
+   "mercado": "Auxerre o empate",
+   "familia": "Resultado",
+   "nivel": "Media",
+   "prob": 0.642,
+   "cuota_justa": 1.56,
+   "cuota_min": 1.66,
+   "spec": {
+    "tipo": "resultado",
+    "res": "1X"
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "E1_20261212_Preston_Middlesbrough",
+   "fecha": "2026-12-12",
+   "partido": "Preston vs Middlesbrough",
+   "local": "Preston",
+   "visitante": "Middlesbrough",
+   "liga": "Championship",
+   "mercado": "Corners: menos de 11.5 (total)",
+   "familia": "Tendencias",
+   "nivel": "Media",
+   "prob": 0.605,
+   "cuota_justa": 1.65,
+   "cuota_min": 1.77,
+   "spec": {
+    "tipo": "total",
+    "stat": "corners",
+    "ambito": "total",
+    "op": "under",
+    "linea": 11.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "E0_20261212_Sunderland_Nott'm Forest",
+   "fecha": "2026-12-12",
+   "partido": "Sunderland vs Nott'm Forest",
+   "local": "Sunderland",
+   "visitante": "Nott'm Forest",
+   "liga": "Premier League",
+   "mercado": "Menos de 2.5 goles",
+   "familia": "Goles",
+   "nivel": "Media",
+   "prob": 0.642,
+   "cuota_justa": 1.56,
+   "cuota_min": 1.66,
+   "spec": {
+    "tipo": "total",
+    "stat": "goles",
+    "ambito": "total",
+    "op": "under",
+    "linea": 2.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "E0_20261212_Brighton_Everton",
+   "fecha": "2026-12-12",
+   "partido": "Brighton vs Everton",
+   "local": "Brighton",
+   "visitante": "Everton",
+   "liga": "Premier League",
+   "mercado": "Brighton o empate",
+   "familia": "Resultado",
+   "nivel": "Media",
+   "prob": 0.782,
+   "cuota_justa": 1.28,
+   "cuota_min": 1.35,
+   "spec": {
+    "tipo": "resultado",
+    "res": "1X"
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "E0_20261212_Ipswich_Newcastle",
+   "fecha": "2026-12-12",
+   "partido": "Ipswich vs Newcastle",
+   "local": "Ipswich",
+   "visitante": "Newcastle",
+   "liga": "Premier League",
+   "mercado": "Menos de 3.5 goles",
+   "familia": "Tendencias",
+   "nivel": "Media",
+   "prob": 0.603,
+   "cuota_justa": 1.66,
+   "cuota_min": 1.77,
+   "spec": {
+    "tipo": "total",
+    "stat": "goles",
+    "ambito": "total",
+    "op": "under",
+    "linea": 3.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "E0_20261212_Man City_Chelsea",
+   "fecha": "2026-12-12",
+   "partido": "Man City vs Chelsea",
+   "local": "Man City",
+   "visitante": "Chelsea",
+   "liga": "Premier League",
+   "mercado": "Tarjetas: más de 3.5 (total)",
+   "familia": "Tendencias",
+   "nivel": "Media",
+   "prob": 0.621,
+   "cuota_justa": 1.61,
+   "cuota_min": 1.72,
+   "spec": {
+    "tipo": "total",
+    "stat": "tarjetas",
+    "ambito": "total",
+    "op": "over",
+    "linea": 3.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "E0_20261212_Man City_Chelsea",
+   "fecha": "2026-12-12",
+   "partido": "Man City vs Chelsea",
+   "local": "Man City",
+   "visitante": "Chelsea",
+   "liga": "Premier League",
+   "mercado": "Ambos marcan",
+   "familia": "Tendencias",
+   "nivel": "Media",
+   "prob": 0.616,
+   "cuota_justa": 1.62,
+   "cuota_min": 1.74,
+   "spec": {
+    "tipo": "btts",
+    "si": true
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "E1_20261212_Lincoln_Norwich",
+   "fecha": "2026-12-12",
+   "partido": "Lincoln vs Norwich",
+   "local": "Lincoln",
+   "visitante": "Norwich",
+   "liga": "Championship",
+   "mercado": "Corners: más de 8.5 (total)",
+   "familia": "Tendencias",
+   "nivel": "Media",
+   "prob": 0.657,
+   "cuota_justa": 1.52,
+   "cuota_min": 1.62,
+   "spec": {
+    "tipo": "total",
+    "stat": "corners",
+    "ambito": "total",
+    "op": "over",
+    "linea": 8.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "I1_20261213_Udinese_Frosinone",
+   "fecha": "2026-12-13",
+   "partido": "Udinese vs Frosinone",
+   "local": "Udinese",
+   "visitante": "Frosinone",
+   "liga": "Serie A",
+   "mercado": "Más de 2.5 goles",
+   "familia": "Goles",
+   "nivel": "Media",
+   "prob": 0.707,
+   "cuota_justa": 1.42,
+   "cuota_min": 1.5,
+   "spec": {
+    "tipo": "total",
+    "stat": "goles",
+    "ambito": "total",
+    "op": "over",
+    "linea": 2.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "I1_20261213_Lazio_Roma",
+   "fecha": "2026-12-13",
+   "partido": "Lazio vs Roma",
+   "local": "Lazio",
+   "visitante": "Roma",
+   "liga": "Serie A",
+   "mercado": "Corners: menos de 10.5 (total)",
+   "familia": "Tendencias",
+   "nivel": "Media",
+   "prob": 0.734,
+   "cuota_justa": 1.36,
+   "cuota_min": 1.44,
+   "spec": {
+    "tipo": "total",
+    "stat": "corners",
+    "ambito": "total",
+    "op": "under",
+    "linea": 10.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "I1_20261213_Lazio_Roma",
+   "fecha": "2026-12-13",
+   "partido": "Lazio vs Roma",
+   "local": "Lazio",
+   "visitante": "Roma",
+   "liga": "Serie A",
+   "mercado": "Tiros a puerta: menos de 10.5 (total)",
+   "familia": "Tiros a puerta",
+   "nivel": "Media",
+   "prob": 0.675,
+   "cuota_justa": 1.48,
+   "cuota_min": 1.57,
+   "spec": {
+    "tipo": "total",
+    "stat": "sot",
+    "ambito": "total",
+    "op": "under",
+    "linea": 10.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "P1_20261213_Gil Vicente_Sp Lisbon",
+   "fecha": "2026-12-13",
+   "partido": "Gil Vicente vs Sp Lisbon",
+   "local": "Gil Vicente",
+   "visitante": "Sp Lisbon",
+   "liga": "Primeira Liga",
+   "mercado": "Tarjetas: menos de 5.5 (total)",
+   "familia": "Tendencias",
+   "nivel": "Media",
+   "prob": 0.66,
+   "cuota_justa": 1.52,
+   "cuota_min": 1.61,
+   "spec": {
+    "tipo": "total",
+    "stat": "tarjetas",
+    "ambito": "total",
+    "op": "under",
+    "linea": 5.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "P1_20261213_Porto_Estrela",
+   "fecha": "2026-12-13",
+   "partido": "Porto vs Estrela",
+   "local": "Porto",
+   "visitante": "Estrela",
+   "liga": "Primeira Liga",
+   "mercado": "Gana Porto",
+   "familia": "Resultado",
+   "nivel": "Alta",
+   "prob": 0.751,
+   "cuota_justa": 1.33,
+   "cuota_min": 1.41,
+   "spec": {
+    "tipo": "resultado",
+    "res": "1"
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "SP1_20261213_Real Madrid_Osasuna",
+   "fecha": "2026-12-13",
+   "partido": "Real Madrid vs Osasuna",
+   "local": "Real Madrid",
+   "visitante": "Osasuna",
+   "liga": "La Liga",
+   "mercado": "Más de 1.5 goles",
+   "familia": "Tendencias",
+   "nivel": "Alta",
+   "prob": 0.821,
+   "cuota_justa": 1.22,
+   "cuota_min": 1.28,
+   "spec": {
+    "tipo": "total",
+    "stat": "goles",
+    "ambito": "total",
+    "op": "over",
+    "linea": 1.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "SP1_20261213_Villarreal_Vallecano",
+   "fecha": "2026-12-13",
+   "partido": "Villarreal vs Vallecano",
+   "local": "Villarreal",
+   "visitante": "Vallecano",
+   "liga": "La Liga",
+   "mercado": "Villarreal (empate no apuesta)",
+   "familia": "Resultado",
+   "nivel": "Alta",
+   "prob": 0.715,
+   "cuota_justa": 1.4,
+   "cuota_min": 1.48,
+   "spec": {
+    "tipo": "resultado",
+    "res": "DNB1"
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "N1_20261213_Groningen_Feyenoord",
+   "fecha": "2026-12-13",
+   "partido": "Groningen vs Feyenoord",
+   "local": "Groningen",
+   "visitante": "Feyenoord",
+   "liga": "Eredivisie",
+   "mercado": "Corners: más de 8.5 (total)",
+   "familia": "Tendencias",
+   "nivel": "Media",
+   "prob": 0.603,
+   "cuota_justa": 1.66,
+   "cuota_min": 1.78,
+   "spec": {
+    "tipo": "total",
+    "stat": "corners",
+    "ambito": "total",
+    "op": "over",
+    "linea": 8.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "N1_20261213_AZ Alkmaar_Nijmegen",
+   "fecha": "2026-12-13",
+   "partido": "AZ Alkmaar vs Nijmegen",
+   "local": "AZ Alkmaar",
+   "visitante": "Nijmegen",
+   "liga": "Eredivisie",
+   "mercado": "Ambos marcan",
+   "familia": "Tendencias",
+   "nivel": "Media",
+   "prob": 0.613,
+   "cuota_justa": 1.63,
+   "cuota_min": 1.74,
+   "spec": {
+    "tipo": "btts",
+    "si": true
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "F1_20261213_Lyon_Marseille",
+   "fecha": "2026-12-13",
+   "partido": "Lyon vs Marseille",
+   "local": "Lyon",
+   "visitante": "Marseille",
+   "liga": "Ligue 1",
+   "mercado": "Marseille: más de 1.5 tarjetas",
+   "familia": "Tarjetas",
+   "nivel": "Media",
+   "prob": 0.644,
+   "cuota_justa": 1.55,
+   "cuota_min": 1.66,
+   "spec": {
+    "tipo": "total",
+    "stat": "tarjetas",
+    "ambito": "visita",
+    "op": "over",
+    "linea": 1.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "E1_20261204_Sheffield United_West Ham",
+   "fecha": "2026-12-04",
+   "partido": "Sheffield United vs West Ham",
+   "local": "Sheffield United",
+   "visitante": "West Ham",
+   "liga": "Championship",
+   "mercado": "Corners: más de 8.5 (total)",
+   "familia": "Tendencias",
+   "nivel": "Alta",
+   "prob": 0.749,
+   "cuota_justa": 1.33,
+   "cuota_min": 1.41,
+   "spec": {
+    "tipo": "total",
+    "stat": "corners",
+    "ambito": "total",
+    "op": "over",
+    "linea": 8.5
+   },
+   "resultado": null,
+   "detalle": "1-1 (esperando estadísticas)",
+   "origen": "Reconstruido"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "E1_20261204_Sheffield United_West Ham",
+   "fecha": "2026-12-04",
+   "partido": "Sheffield United vs West Ham",
+   "local": "Sheffield United",
+   "visitante": "West Ham",
+   "liga": "Championship",
+   "mercado": "West Ham: más de 3.5 tiros a puerta",
+   "familia": "Tiros a puerta",
+   "nivel": "Alta",
+   "prob": 0.708,
+   "cuota_justa": 1.41,
+   "cuota_min": 1.5,
+   "spec": {
+    "tipo": "total",
+    "stat": "sot",
+    "ambito": "visita",
+    "op": "over",
+    "linea": 3.5
+   },
+   "resultado": null,
+   "detalle": "1-1 (esperando estadísticas)",
+   "origen": "Reconstruido"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "E1_20261204_Sheffield United_West Ham",
+   "fecha": "2026-12-04",
+   "partido": "Sheffield United vs West Ham",
+   "local": "Sheffield United",
+   "visitante": "West Ham",
+   "liga": "Championship",
+   "mercado": "West Ham: más de 1.5 tarjetas",
+   "familia": "Tarjetas",
+   "nivel": "Alta",
+   "prob": 0.686,
+   "cuota_justa": 1.46,
+   "cuota_min": 1.55,
+   "spec": {
+    "tipo": "total",
+    "stat": "tarjetas",
+    "ambito": "visita",
+    "op": "over",
+    "linea": 1.5
+   },
+   "resultado": null,
+   "detalle": "1-1 (esperando estadísticas)",
+   "origen": "Reconstruido"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "E1_20261204_Sheffield United_West Ham",
+   "fecha": "2026-12-04",
+   "partido": "Sheffield United vs West Ham",
+   "local": "Sheffield United",
+   "visitante": "West Ham",
+   "liga": "Championship",
+   "mercado": "Tiros a puerta: menos de 10.5 (total)",
+   "familia": "Tiros a puerta",
+   "nivel": "Alta",
+   "prob": 0.684,
+   "cuota_justa": 1.46,
+   "cuota_min": 1.55,
+   "spec": {
+    "tipo": "total",
+    "stat": "sot",
+    "ambito": "total",
+    "op": "under",
+    "linea": 10.5
+   },
+   "resultado": null,
+   "detalle": "1-1 (esperando estadísticas)",
+   "origen": "Reconstruido"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "E1_20261204_Sheffield United_West Ham",
+   "fecha": "2026-12-04",
+   "partido": "Sheffield United vs West Ham",
+   "local": "Sheffield United",
+   "visitante": "West Ham",
+   "liga": "Championship",
+   "mercado": "West Ham: más de 4.5 corners",
+   "familia": "Corners",
+   "nivel": "Alta",
+   "prob": 0.68,
+   "cuota_justa": 1.47,
+   "cuota_min": 1.56,
+   "spec": {
+    "tipo": "total",
+    "stat": "corners",
+    "ambito": "visita",
+    "op": "over",
+    "linea": 4.5
+   },
+   "resultado": null,
+   "detalle": "1-1 (esperando estadísticas)",
+   "origen": "Reconstruido"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "E1_20261204_Sheffield United_West Ham",
+   "fecha": "2026-12-04",
+   "partido": "Sheffield United vs West Ham",
+   "local": "Sheffield United",
+   "visitante": "West Ham",
+   "liga": "Championship",
+   "mercado": "Tiros a puerta: más de 7.5 (total)",
+   "familia": "Tendencias",
+   "nivel": "Media",
+   "prob": 0.68,
+   "cuota_justa": 1.47,
+   "cuota_min": 1.56,
+   "spec": {
+    "tipo": "total",
+    "stat": "sot",
+    "ambito": "total",
+    "op": "over",
+    "linea": 7.5
+   },
+   "resultado": null,
+   "detalle": "1-1 (esperando estadísticas)",
+   "origen": "Reconstruido"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "E1_20261204_Sheffield United_West Ham",
+   "fecha": "2026-12-04",
+   "partido": "Sheffield United vs West Ham",
+   "local": "Sheffield United",
+   "visitante": "West Ham",
+   "liga": "Championship",
+   "mercado": "Ambos marcan",
+   "familia": "Tendencias",
+   "nivel": "Media",
+   "prob": 0.648,
+   "cuota_justa": 1.54,
+   "cuota_min": 1.65,
+   "spec": {
+    "tipo": "btts",
+    "si": true
+   },
+   "resultado": 1,
+   "detalle": "1-1",
+   "origen": "Reconstruido"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "N1_20261204_Telstar_Groningen",
+   "fecha": "2026-12-04",
+   "partido": "Telstar vs Groningen",
+   "local": "Telstar",
+   "visitante": "Groningen",
+   "liga": "Eredivisie",
+   "mercado": "Corners: más de 8.5 (total)",
+   "familia": "Corners",
+   "nivel": "Alta",
+   "prob": 0.709,
+   "cuota_justa": 1.41,
+   "cuota_min": 1.5,
+   "spec": {
+    "tipo": "total",
+    "stat": "corners",
+    "ambito": "total",
+    "op": "over",
+    "linea": 8.5
+   },
+   "resultado": null,
+   "detalle": "1-1 (esperando estadísticas)",
+   "origen": "Reconstruido"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "N1_20261204_Telstar_Groningen",
+   "fecha": "2026-12-04",
+   "partido": "Telstar vs Groningen",
+   "local": "Telstar",
+   "visitante": "Groningen",
+   "liga": "Eredivisie",
+   "mercado": "Telstar: más de 3.5 tiros a puerta",
+   "familia": "Tiros a puerta",
+   "nivel": "Alta",
+   "prob": 0.698,
+   "cuota_justa": 1.43,
+   "cuota_min": 1.52,
+   "spec": {
+    "tipo": "total",
+    "stat": "sot",
+    "ambito": "local",
+    "op": "over",
+    "linea": 3.5
+   },
+   "resultado": null,
+   "detalle": "1-1 (esperando estadísticas)",
+   "origen": "Reconstruido"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "N1_20261204_Telstar_Groningen",
+   "fecha": "2026-12-04",
+   "partido": "Telstar vs Groningen",
+   "local": "Telstar",
+   "visitante": "Groningen",
+   "liga": "Eredivisie",
+   "mercado": "Groningen: más de 4.5 tiros a puerta",
+   "familia": "Tiros a puerta",
+   "nivel": "Alta",
+   "prob": 0.691,
+   "cuota_justa": 1.45,
+   "cuota_min": 1.54,
+   "spec": {
+    "tipo": "total",
+    "stat": "sot",
+    "ambito": "visita",
+    "op": "over",
+    "linea": 4.5
+   },
+   "resultado": null,
+   "detalle": "1-1 (esperando estadísticas)",
+   "origen": "Reconstruido"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "N1_20261204_Telstar_Groningen",
+   "fecha": "2026-12-04",
+   "partido": "Telstar vs Groningen",
+   "local": "Telstar",
+   "visitante": "Groningen",
+   "liga": "Eredivisie",
+   "mercado": "Tiros a puerta: más de 8.5 (total)",
+   "familia": "Tendencias",
+   "nivel": "Media",
+   "prob": 0.734,
+   "cuota_justa": 1.36,
+   "cuota_min": 1.44,
+   "spec": {
+    "tipo": "total",
+    "stat": "sot",
+    "ambito": "total",
+    "op": "over",
+    "linea": 8.5
+   },
+   "resultado": null,
+   "detalle": "1-1 (esperando estadísticas)",
+   "origen": "Reconstruido"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "N1_20261204_Telstar_Groningen",
+   "fecha": "2026-12-04",
+   "partido": "Telstar vs Groningen",
+   "local": "Telstar",
+   "visitante": "Groningen",
+   "liga": "Eredivisie",
+   "mercado": "Ambos marcan",
+   "familia": "Goles",
+   "nivel": "Media",
+   "prob": 0.661,
+   "cuota_justa": 1.51,
+   "cuota_min": 1.61,
+   "spec": {
+    "tipo": "btts",
+    "si": true
+   },
+   "resultado": 1,
+   "detalle": "1-1",
+   "origen": "Reconstruido"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "N1_20261204_Telstar_Groningen",
+   "fecha": "2026-12-04",
+   "partido": "Telstar vs Groningen",
+   "local": "Telstar",
+   "visitante": "Groningen",
+   "liga": "Eredivisie",
+   "mercado": "Más de 2.5 goles",
+   "familia": "Tendencias",
+   "nivel": "Media",
+   "prob": 0.643,
+   "cuota_justa": 1.55,
+   "cuota_min": 1.66,
+   "spec": {
+    "tipo": "total",
+    "stat": "goles",
+    "ambito": "total",
+    "op": "over",
+    "linea": 2.5
+   },
+   "resultado": 0,
+   "detalle": "1-1 · 2",
+   "origen": "Reconstruido"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "N1_20261204_Telstar_Groningen",
+   "fecha": "2026-12-04",
+   "partido": "Telstar vs Groningen",
+   "local": "Telstar",
+   "visitante": "Groningen",
+   "liga": "Eredivisie",
+   "mercado": "Tarjetas: menos de 3.5 (total)",
+   "familia": "Tendencias",
+   "nivel": "Media",
+   "prob": 0.633,
+   "cuota_justa": 1.58,
+   "cuota_min": 1.69,
+   "spec": {
+    "tipo": "total",
+    "stat": "tarjetas",
+    "ambito": "total",
+    "op": "under",
+    "linea": 3.5
+   },
+   "resultado": null,
+   "detalle": "1-1 (esperando estadísticas)",
+   "origen": "Reconstruido"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "F1_20261206_Marseille_Nice",
+   "fecha": "2026-12-06",
+   "partido": "Marseille vs Nice",
+   "local": "Marseille",
+   "visitante": "Nice",
+   "liga": "Ligue 1",
+   "mercado": "Tarjetas: menos de 4.5 (total)",
+   "familia": "Tendencias",
+   "nivel": "Media",
+   "prob": 0.609,
+   "cuota_justa": 1.64,
+   "cuota_min": 1.76,
+   "spec": {
+    "tipo": "total",
+    "stat": "tarjetas",
+    "ambito": "total",
+    "op": "under",
+    "linea": 4.5
+   },
+   "resultado": null,
+   "detalle": "1-0 (esperando estadísticas)",
+   "origen": "Reconstruido"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "F1_20261206_Rennes_Brest",
+   "fecha": "2026-12-06",
+   "partido": "Rennes vs Brest",
+   "local": "Rennes",
+   "visitante": "Brest",
+   "liga": "Ligue 1",
+   "mercado": "Corners: menos de 11.5 (total)",
+   "familia": "Tendencias",
+   "nivel": "Media",
+   "prob": 0.626,
+   "cuota_justa": 1.6,
+   "cuota_min": 1.71,
+   "spec": {
+    "tipo": "total",
+    "stat": "corners",
+    "ambito": "total",
+    "op": "under",
+    "linea": 11.5
+   },
+   "resultado": null,
+   "detalle": "4-3 (esperando estadísticas)",
+   "origen": "Reconstruido"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "E0_20261206_Everton_Fulham",
+   "fecha": "2026-12-06",
+   "partido": "Everton vs Fulham",
+   "local": "Everton",
+   "visitante": "Fulham",
+   "liga": "Premier League",
+   "mercado": "Everton o empate",
+   "familia": "Resultado",
+   "nivel": "Media",
+   "prob": 0.695,
+   "cuota_justa": 1.44,
+   "cuota_min": 1.53,
+   "spec": {
+    "tipo": "resultado",
+    "res": "1X"
+   },
+   "resultado": 1,
+   "detalle": "2-2",
+   "origen": "Reconstruido"
+  },
+  {
+   "creado": "2026-12-07 22:12",
+   "match_id": "F1_20261206_Troyes_Lyon",
+   "fecha": "2026-12-06",
+   "partido": "Troyes vs Lyon",
+   "local": "Troyes",
+   "visitante": "Lyon",
+   "liga": "Ligue 1",
+   "mercado": "Lyon (empate no apuesta)",
+   "familia": "Resultado",
+   "nivel": "Media",
+   "prob": 0.677,
+   "cuota_justa": 1.48,
+   "cuota_min": 1.57,
+   "spec": {
+    "tipo": "resultado",
+    "res": "DNB2"
+   },
+   "resultado": 1,
+   "detalle": "1-2",
+   "origen": "Reconstruido"
   }
  ],
  "recon_hecho": [
@@ -94408,7 +95544,22 @@
   "SP1_20261202_Barcelona_Ath Madrid",
   "E0_20261202_Bournemouth_Brighton",
   "SP1_20261202_Sociedad_Real Madrid",
-  "E0_20261203_Tottenham_Fulham"
+  "E0_20261203_Tottenham_Fulham",
+  "SP1_20261204_Alaves_Espanol",
+  "I1_20261204_Bologna_Roma",
+  "F1_20261204_Toulouse_Paris SG",
+  "E1_20261204_Sheffield United_West Ham",
+  "N1_20261204_Telstar_Groningen",
+  "D1_20261204_Bayern Munich_Paderborn",
+  "P1_20261204_Sp Lisbon_Maritimo",
+  "F1_20261206_Marseille_Nice",
+  "E0_20261206_Newcastle_Sunderland",
+  "F1_20261206_Rennes_Brest",
+  "E0_20261206_Everton_Fulham",
+  "D1_20261206_Schalke 04_Dortmund",
+  "D1_20261206_Elversberg_Stuttgart",
+  "F1_20261206_Troyes_Lyon",
+  "E0_20261206_Tottenham_Arsenal"
  ],
  "roi_mercado": {
   "n_total": 105,
