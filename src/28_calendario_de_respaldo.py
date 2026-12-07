@@ -123,6 +123,49 @@ def _conocidos_registrados():
         return {}
     return {k: list(v) for k, v in out.items()}
 
+
+FD_COMP = {"E0": "PL", "E1": "ELC", "SP1": "PD", "D1": "BL1", "I1": "SA", "F1": "FL1", "N1": "DED", "P1": "PPL"}
+
+def completar_historico(history: pd.DataFrame, dias=25, codes=None) -> pd.DataFrame:
+    """football-data.co.uk sube los resultados con 2-5 días de retraso (y openfootball, semanas). football-data.org (tu API_KEY_FD) sí trae los marcadores de ayer:
+    se agregan los partidos ya jugados que el histórico todavía no tiene (solo goles; corners/tarjetas llegan cuando football-data.co.uk los publique).
+    Así 'últimos 5 partidos', la forma y el modelo incluyen lo más reciente."""
+    if not API_KEY_FD:
+        print(" 🕒 Sin API_KEY_FD: no se completan resultados recientes"); return history
+    codes = codes or list(FDUK_LEAGUES); hoy = pd.Timestamp.now().normalize(); desde = hoy - pd.Timedelta(days=dias)
+    tz = getattr(history["date"].dt, "tz", None); nuevas = []
+    for code in codes:
+        comp = FD_COMP.get(code)
+        if not comp:
+            continue
+        data = _fd_get(f"https://api.football-data.org/v4/competitions/{comp}/matches",
+                       params={"status": "FINISHED", "dateFrom": desde.strftime("%Y-%m-%d"), "dateTo": (hoy + pd.Timedelta(days=1)).strftime("%Y-%m-%d")})
+        ms = (data or {}).get("matches", [])
+        if not ms:
+            continue
+        hl = history[history["league_code"] == code]
+        known = hl[["home", "away"]].stack().unique()
+        mapa = _map_league({m[k]["name"] for m in ms for k in ("homeTeam", "awayTeam")}, known)
+        jug = {}
+        for (h, a), g in hl.groupby(["home", "away"])["date"]:
+            jug[(h, a)] = [pd.Timestamp(x).tz_localize(None) if getattr(x, "tzinfo", None) else pd.Timestamp(x) for x in g]
+        for m in ms:
+            sc = (m.get("score") or {}).get("fullTime") or {}
+            if sc.get("home") is None or sc.get("away") is None:
+                continue
+            d = pd.to_datetime(m["utcDate"], utc=True).tz_localize(None).normalize()
+            h, a = mapa.get(m["homeTeam"]["name"]), mapa.get(m["awayTeam"]["name"])
+            if h is None or a is None or any(abs((d - x.normalize()).days) <= 3 for x in jug.get((h, a), [])):
+                continue
+            nuevas.append({"date": d.tz_localize("UTC") if tz is not None else d, "home": h, "away": a, "goals_h": int(sc["home"]), "goals_a": int(sc["away"]),
+                           "league_code": code, "league": FDUK_LEAGUES.get(code, code), "season": history["season"].iloc[-1] if "season" in history else None,
+                           "match_id": f"{code}_{d.strftime('%Y%m%d')}_{h}_{a}"})
+    if not nuevas:
+        print(" 🕒 Histórico al día (sin resultados recientes por completar)"); return history
+    out = pd.concat([history, pd.DataFrame(nuevas)], ignore_index=True).sort_values("date").reset_index(drop=True)
+    print(f" 🕒 {len(nuevas)} resultados recientes completados desde football-data.org (football-data.co.uk aún no los publica)")
+    return out
+
 def fetch_fixtures_completos(history: pd.DataFrame, codes=None) -> list:
     """fixtures.csv (con cuotas) + calendario de respaldo (sin cuotas) para lo que falte. Sin duplicados ni partidos ya jugados."""
     base = fetch_fduk_fixtures(codes)

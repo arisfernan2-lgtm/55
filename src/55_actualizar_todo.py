@@ -23,6 +23,8 @@ def _paso(nombre, fn, critico=False):
 
 _paso("Drive", montar_drive)                       # sin Drive los boletos/CLV no persisten entre sesiones
 hist = _paso("Datos históricos", fetch_fduk_history, critico=True)
+_hc = _paso("Resultados recientes", lambda: completar_historico(hist))      # lo de ayer, que football-data publica tarde
+if _hc is not None: hist = _hc
 if SELECCIONES:
     _paso("Datos de selecciones", cargar_selecciones)          # resultados + estadísticas (corners, tarjetas…) con caché en Drive
 hist_liq = hist if (not SELECCIONES or SEL_DF is None) else pd.concat([hist, SEL_DF], ignore_index=True)   # para liquidar también partidos de selecciones

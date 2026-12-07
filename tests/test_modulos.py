@@ -170,3 +170,15 @@ def test_roi_mercado_con_cuota_de_cierre_e_intervalo():
     o = ns["roi_mercado"]({"consejos": cs}, None)
     g = o["global"]; assert o["n_total"] == 60 and abs(g["roi"] - (0.5 * 1.2 - 0.5)) < 1e-9
     assert g["ic_lo"] < g["roi"] < g["ic_hi"] and 0 <= g["p_perdida"] <= 1
+
+
+def test_completar_historico_agrega_lo_que_football_data_aun_no_tiene():
+    hoy = pd.Timestamp.now().normalize(); f = lambda d: d.strftime("%Y-%m-%dT20:00:00Z")
+    mk = lambda d, h, a, s: {"utcDate": f(d), "homeTeam": {"name": h}, "awayTeam": {"name": a}, "score": {"fullTime": {"home": s[0], "away": s[1]}}}
+    ms = [mk(hoy - pd.Timedelta(days=1), "FC Internazionale Milano", "AS Roma", (2, 1)), mk(hoy - pd.Timedelta(days=10), "AS Roma", "FC Internazionale Milano", (0, 0))]
+    ns = modulo("calendario_de_respaldo", FDUK_LEAGUES={"I1": "Serie A"}, re=__import__("re"), API_KEY_FD="x", _fd_get=lambda *a, **k: {"matches": ms})
+    h = pd.DataFrame({"date": [pd.Timestamp(hoy - pd.Timedelta(days=10), tz="UTC"), pd.Timestamp(hoy - pd.Timedelta(days=30), tz="UTC")], "home": ["Roma", "Inter"], "away": ["Inter", "Roma"],
+                      "goals_h": [0, 1], "goals_a": [0, 1], "league_code": ["I1", "I1"], "season": ["2627", "2627"], "match_id": ["I1_x", "I1_y"]})
+    o = ns["completar_historico"](h)
+    assert len(o) == 3 and o.iloc[-1]["home"] == "Inter" and o.iloc[-1]["goals_h"] == 2     # solo el de ayer; el de hace 10 días ya estaba
+    ns["API_KEY_FD"] = ""; assert len(ns["completar_historico"](h)) == 2
