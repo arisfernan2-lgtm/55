@@ -28,7 +28,9 @@ def analizar_ucl(history: pd.DataFrame, days_ahead=None) -> list:
             return {"ataque": None, "defensa": None}
         tb = base.assign(HC=np.nan, AC=np.nan, HY=np.nan, AY=np.nan, HR=np.nan, AR=np.nan)
         try:
-            tl, tv = team_trends(tb, r.home), team_trends(tb, r.away)
+            tl, tv = team_trends(history, r.home), team_trends(history, r.away)       # con su liga doméstica: trae corners y tarjetas
+            if not tl.get('n') and not tv.get('n'):
+                tl, tv = team_trends(tb, r.home), team_trends(tb, r.away)
         except Exception:
             tl, tv = {"n": 0}, {"n": 0}
         pk = lambda k: round(float(P[k][i]), 4)

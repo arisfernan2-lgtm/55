@@ -181,17 +181,21 @@ def agregar_tendencias(analisis, history):
             sale.append({"liga": FDUK_LEAGUES.get(c, c), "codigo": c, "n": r["n"], "temporadas": r["temporadas"], "medias": r["medias"],
                          "items": [{k: v for k, v in it.items() if k != "clave"} for it in r["items"][:8]]})
     cache_eq = {}; n_c = n_m = 0
+    _lg_eq = {}      # equipo -> su liga doméstica (para Champions/Europa League, que no tienen liga propia)
+    for (c, h_, a_) in H[H["league_code"].isin(list(ligas))][["league_code", "home", "away"]].itertuples(index=False):
+        _lg_eq[h_] = c; _lg_eq[a_] = c
     for m in analisis.get("matches", []):
-        c = inv.get(m["liga"]); r = ligas.get(c)
-        if not r:
+        ucl = m["liga"] in ("Champions League", "Europa League")
+        cH, cA = ((_lg_eq.get(m["local"]), _lg_eq.get(m["visitante"])) if ucl else (inv.get(m["liga"]),) * 2)
+        if cH not in ligas or cA not in ligas:
             continue
-        d = tablas[c]; seas = sorted(d["season"].unique(), reverse=True)[:TEND_CFG["temporadas"]]; dd = d[d["season"].isin(seas)]
-        eq = {}
-        for lado, t in (("local", m["local"]), ("visitante", m["visitante"])):
-            if (c, t) not in cache_eq:
-                cache_eq[(c, t)] = _tend_equipo(dd, t, r)
-            eq[lado] = cache_eq[(c, t)]
-        flag = {(it["clave"], it["linea"], it["op"]): it for it in r["items"]}
+        r = ligas[cH]; eq = {}
+        for lado, t, cc in (("local", m["local"], cH), ("visitante", m["visitante"], cA)):
+            if (cc, t) not in cache_eq:
+                d_ = tablas[cc]; sz = sorted(d_["season"].unique(), reverse=True)[:TEND_CFG["temporadas"]]
+                cache_eq[(cc, t)] = _tend_equipo(d_[d_["season"].isin(sz)], t, ligas[cc])
+            eq[lado] = cache_eq[(cc, t)]
+        flag = {} if ucl else {(it["clave"], it["linea"], it["op"]): it for it in r["items"]}
         cand = []
         for key, stat, nom, lines in _TEND_SERIES:
             pn = ((m.get("perfil") or {}).get(_PERFIL_KEY.get(key, "")) or {}).get("nombre") or nom
@@ -260,7 +264,7 @@ def agregar_tendencias(analisis, history):
                                       "p": round(max(v["p"], 1 - v["p"]), 3), "h": v["h"] if v["p"] >= 0.5 else v["n"] - v["h"], "n": v["n"]}
                                      for k, v in e["lineas"].items() if max(v["p"], 1 - v["p"]) >= 0.62], key=lambda x: -x["p"])[:5],
                     "perfil": {k: v for k, v in e["perfil"].items()}}
-        m["tend"] = {"liga": [{k: v for k, v in it.items() if k != "clave"} for it in r["items"][:6]], "local": _eqv(eq["local"]), "visitante": _eqv(eq["visitante"])}
+        m["tend"] = {"liga": ([] if ucl else [{k: v for k, v in it.items() if k != "clave"} for it in r["items"][:6]]), "local": _eqv(eq["local"]), "visitante": _eqv(eq["visitante"])}
         n_m += 1
     dest = []
     for mm in analisis.get("matches", []):

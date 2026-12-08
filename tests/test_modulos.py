@@ -182,3 +182,16 @@ def test_completar_historico_agrega_lo_que_football_data_aun_no_tiene():
     o = ns["completar_historico"](h)
     assert len(o) == 3 and o.iloc[-1]["home"] == "Inter" and o.iloc[-1]["goals_h"] == 2     # solo el de ayer; el de hace 10 días ya estaba
     ns["API_KEY_FD"] = ""; assert len(ns["completar_historico"](h)) == 2
+
+
+def test_tendencias_champions_usa_la_liga_de_cada_equipo():
+    ns = modulo("tendencias_de_liga", CONSEJO_CFG={"p_min": .6, "fair_min": 1.2, "buffer": .04, "max_por_partido": 4})
+    ns["FDUK_LEAGUES"] = {"X1": "Serie A", "X2": "Premier League"}
+    h1 = liga_con_stats(efecto=.2, serie_a=True, seed=4); h2 = liga_con_stats(efecto=.2, seed=5)
+    h1["league_code"] = "X1"; h2["league_code"] = "X2"
+    for c in ("home", "away"):
+        h2[c] = h2[c].str.replace("T", "U")
+    h = pd.concat([h1, h2], ignore_index=True)
+    m = _partido(liga="Champions League", local="T0", visitante="U1", partido="T0 vs U1", perfil={})
+    an = {"matches": [m]}; ns["agregar_tendencias"](an, h)
+    assert m["tend"]["liga"] == [] and m["tend"]["local"]["n"] > 0 and m["tend"]["visitante"]["n"] > 0
