@@ -267,6 +267,19 @@ input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2px 
 .hmw{overflow-x:auto}.hm{border-collapse:separate;border-spacing:3px;font-size:12px;width:100%}.hm th{font-weight:600;color:var(--muted);padding:4px 6px;text-align:center;white-space:nowrap}.hm th.l,.hm td.l{text-align:left}.hm td{border-radius:7px;text-align:center;padding:6px 4px;min-width:62px;color:#fff}.hm td.l{background:none;color:var(--fg);min-width:130px;cursor:pointer;font-weight:600;padding:6px 8px;border-radius:7px}.hm tr.sel td.l{background:var(--accent);color:#04120d}.hm td small{display:block;font-weight:400;opacity:.85;font-size:10px}.hm td.v{background:var(--surface2);color:var(--muted)}
 .lmbar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--surface2)}.lmbar i{display:block;height:100%}.lmrow{display:grid;grid-template-columns:120px 1fr 130px;gap:8px;align-items:center;margin:6px 0;font-size:12.5px}@media(max-width:560px){.lmrow{grid-template-columns:90px 1fr 100px}}.lmstar{display:inline-block;background:rgba(46,158,91,.18);color:var(--good);border-radius:999px;padding:1px 8px;font-weight:700;font-size:11px;margin-left:4px}
 .dsw{background:var(--card2,rgba(255,255,255,.05));border:1px solid var(--line,rgba(255,255,255,.12));color:var(--muted);border-radius:999px;padding:3px 12px;font:600 12px inherit;cursor:pointer}.dsw.on{background:var(--accent);color:#04120d;border-color:transparent}
+.pkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.pkcard{background:var(--glass),var(--surface);border:1px solid rgba(120,150,210,.14);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pkhead{display:flex;justify-content:space-between;gap:8px;align-items:center;font:12px var(--f-data);color:var(--muted)}
+.pkteams{font:600 18px/1.2 var(--f-display);overflow-wrap:anywhere}.pkteams i{font:normal 12px var(--f-body);color:var(--muted)}
+.pkmain{display:flex;align-items:center;gap:12px}
+.pkring{--c:var(--good);flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--surface2) 0)}
+.pkring b{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--surface);font:700 18px var(--f-data)}
+.pkpick{font:700 17px/1.2 var(--f-display);overflow-wrap:anywhere}.pkpick small{display:block;font:12px var(--f-body);color:var(--muted);margin-top:2px}
+.pkodds{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}.pkodds b{color:var(--fg);font-family:var(--f-data)}
+.pkev{font:600 12px var(--f-data);border-radius:99px;padding:2px 9px;border:1px solid var(--line)}.pkev.pos{color:var(--good);border-color:var(--good)}.pkev.neg{color:var(--bad);border-color:var(--bad)}.pkev.na{color:var(--muted);font-weight:400}
+.pkchips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.pkc{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11.5px;color:var(--muted)}
+.pkc b{font:700 13px var(--f-data);color:var(--fg);border-radius:99px;padding:1px 8px}.pkc b.g{background:rgba(39,225,160,.16);color:var(--good)}.pkc b.a{background:rgba(245,185,76,.16);color:var(--warn)}.pkc b.r{background:rgba(255,107,122,.16);color:var(--bad)}
 .fab,[data-act=chip],[data-act=adv],[data-act=bdia]{display:none!important}
 </style>
 
@@ -291,7 +304,7 @@ var SAMPLE = __DATA__;
 var DATA = SAMPLE, IS_SAMPLE = true, IS_V4 = !!(SAMPLE.meta&&SAMPLE.meta.version>=4), TAB = "hoy";
 var CF = {nivel:"",liga:""}, OF = {thr:"3"}, CMP = {a:"",b:"",sede:"a",modo:"clubes"};
 var F = {liga:"", q:""}, TSORT = {key:"over25", dir:-1}, TFILT = {liga:"", q:""};
-var TABS = [["hoy","Hoy"],["partidos","Partidos"],["oportunidades","Oportunidades"],["tendencias","Tendencias"],["consejos","Consejos"],["banca","Banca"],["registro","Registro"]];
+var TABS = [["hoy","Hoy"],["picks","Picks"],["partidos","Partidos"],["oportunidades","Oportunidades"],["tendencias","Tendencias"],["consejos","Consejos"],["banca","Banca"],["registro","Registro"]];
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function pct(x){return x==null||isNaN(x)?"—":Math.round(x*100)+"%"}
@@ -947,6 +960,73 @@ function perfilHTML(m){
   });
   return h+'</section>';
 }
+
+/* ───────── PICKS: tarjetas de consejos con puntaje, rachas L8 y chips (estilo app de picks) ───────── */
+var PK={liga:"",mer:"",dia:"",min:65,n:24};
+var PK_PERF={sot:"sot",corners:"corners",tarjetas:"cards"};
+var PK_MER={goles:"Goles",corners:"Corners",tarjetas:"Tarjetas",sot:"Tiros a puerta",resultado:"Resultado",btts:"Ambos marcan"};
+function pkMer(x){var t=x.spec||{};return t.tipo==="resultado"?"resultado":t.tipo==="btts"?"btts":t.stat}
+function pkHits(a,L,op){if(!a||!a.length)return null;var h=0;a.forEach(function(v){if(v!=null&&(op==="over"?v>L:v<L))h++});return {h:h,n:a.length}}
+function pkChip(l,v,r){var c=r==null?"":r>=.8?"g":r>=.6?"a":"r";return '<div class="pkc"><span>'+l+'</span><b class="'+c+'">'+v+'</b></div>'}
+function pkHitChip(l,H){return H?pkChip(l,H.h+"/"+H.n,H.h/H.n):pkChip(l,"—",null)}
+function pkChips(m,x){
+  var t=x.spec||{},o=[],P=m.perfil||{},k=PK_PERF[t.stat],pf=k&&P[k],U=m.ult5||{};
+  if(t.tipo==="total"&&pf){
+    var e=t.ambito==="total"?pf.esperado_total:t.ambito==="local"?pf.esperado_local:pf.esperado_visit;
+    o.push(pkChip("Esperado",num(e,1),null));
+    var lc=pf.local_casa||{},vf=pf.visita_fuera||{};
+    if(t.ambito==="total"){o.push(pkHitChip("Local L8",pkHits(lc.ult_total,t.linea,t.op)));o.push(pkHitChip("Visita L8",pkHits(vf.ult_total,t.linea,t.op)))}
+    else if(t.ambito==="local"){o.push(pkHitChip("Local L8",pkHits(lc.ult_favor,t.linea,t.op)));o.push(pkHitChip("Rival permite",pkHits(vf.ult_contra,t.linea,t.op)))}
+    else{o.push(pkHitChip("Visita L8",pkHits(vf.ult_favor,t.linea,t.op)));o.push(pkHitChip("Rival permite",pkHits(lc.ult_contra,t.linea,t.op)))}
+  }else if(t.tipo==="total"&&t.stat==="goles"){
+    var tot=function(e){return e&&e.filas?e.filas.map(function(f){return f.gf+f.gc}):null};
+    o.push(pkChip("Esperado",num((m.lambda_local||0)+(m.lambda_visit||0),1),null));
+    o.push(pkHitChip("Local L5",pkHits(tot(U.local),t.linea,t.op)));o.push(pkHitChip("Visita L5",pkHits(tot(U.visitante),t.linea,t.op)))
+  }else if(t.tipo==="btts"){
+    var bt=function(e){return e&&e.filas?e.filas.map(function(f){return (f.gf>0&&f.gc>0)?1:0}):null};
+    var op=t.si?"over":"under";
+    o.push(pkHitChip("Local L5",pkHits(bt(U.local),.5,op)));o.push(pkHitChip("Visita L5",pkHits(bt(U.visitante),.5,op)))
+  }else if(t.tipo==="resultado"&&(t.res==="1"||t.res==="2")){
+    var w=function(e,r){return e&&e.filas?e.filas.map(function(f){return f.res===r?1:0}):null};
+    o.push(pkHitChip("Local gana L5",pkHits(w(U.local,"G"),.5,"over")));o.push(pkHitChip("Visita pierde L5",pkHits(w(U.visitante,"P"),.5,"over")))
+    if(t.res==="2"){o[0]=pkHitChip("Local pierde L5",pkHits(w(U.local,"P"),.5,"over"));o[1]=pkHitChip("Visita gana L5",pkHits(w(U.visitante,"G"),.5,"over"))}
+  }
+  o.push(pkChip("Cuota justa",x.cuota_justa!=null?num(x.cuota_justa,2):"—",null));
+  return o.join("");
+}
+function pkEV(m,x){
+  var t=x.spec||{},n=t.tipo==="resultado"?{"1":"1X2 Local","X":"1X2 Empate","2":"1X2 Visitante"}[t.res]:(t.tipo==="total"&&t.stat==="goles"&&t.ambito==="total"&&t.linea===2.5)?(t.op==="over"?"Over 2.5":"Under 2.5"):null;
+  var a=null;if(n)(m.apuestas||[]).some(function(r){if(r.mercado===n){a=r;return true}});
+  if(!a)return '<span class="pkev na">sin cuota de mercado</span>';
+  return '<span class="pkev '+(a.ev_pct>0?"pos":"neg")+'">cuota '+num(a.cuota,2)+" · "+(a.ev_pct>0?"+":"")+num(a.ev_pct,1)+"% EV</span>"
+}
+function pkAll(){
+  var L=[];(DATA.matches||[]).forEach(function(m){var k=0;(m.consejos||[]).slice().sort(function(a,b){return b.prob-a.prob}).forEach(function(x){if(k>=3)return;k++;L.push({m:m,x:x})})});
+  return L;
+}
+function viewPicks(){
+  var A=pkAll();if(!A.length)return '<div class="empty">No hay consejos en este archivo todavía.</div>';
+  var ligas=uniq(A.map(function(r){return r.m.liga})),dias=uniq(A.map(function(r){return r.m.fecha})),mers=uniq(A.map(function(r){return pkMer(r.x)}));
+  var list=A.filter(function(r){return r.x.prob*100>=PK.min&&(!PK.liga||r.m.liga===PK.liga)&&(!PK.dia||r.m.fecha===PK.dia)&&(!PK.mer||pkMer(r.x)===PK.mer)});
+  list.sort(function(a,b){return b.x.prob-a.x.prob});
+  var sel=function(id,val,ops,all){return '<select data-pk="'+id+'" aria-label="'+all+'"><option value="">'+all+'</option>'+ops.map(function(o){return '<option value="'+esc(o[0])+'"'+(String(o[0])===String(val)?" selected":"")+'>'+esc(o[1])+'</option>'}).join("")+'</select>'};
+  var h='<div class="filters">'+sel("dia",PK.dia,dias.map(function(d){return [d,d]}),"Todos los días")+sel("liga",PK.liga,ligas.map(function(d){return [d,d]}),"Todas las ligas")+
+    sel("mer",PK.mer,mers.map(function(d){return [d,PK_MER[d]||d]}),"Todos los mercados")+
+    '<select data-pk="min" aria-label="Puntaje mínimo">'+[60,65,70,75,80,85].map(function(v){return '<option value="'+v+'"'+(v===PK.min?" selected":"")+'>Puntaje ≥ '+v+'</option>'}).join("")+'</select></div>';
+  h+='<p style="color:var(--muted);font-size:12.5px;max-width:78ch;margin:8px 0">El <b>puntaje</b> es la probabilidad que le da el modelo. Los chips muestran cuántos de los últimos partidos pasaron la línea (L8 = últimos 8 en esa sede; L5 = últimos 5) y lo que el rival permite. El EV solo aparece donde hay cuota de mercado real (1X2 y Over/Under 2.5).</p>';
+  if(!list.length)return h+'<div class="empty">Nada con esos filtros. Baja el puntaje mínimo.</div>';
+  h+='<div class="pkgrid">'+list.slice(0,PK.n).map(function(r){var m=r.m,x=r.x,p=Math.round(x.prob*100);
+    return '<article class="pkcard"><div class="pkhead"><span>'+esc(m.hora||"")+(m.hora?" · ":"")+esc(m.fecha)+' · '+esc(m.liga)+'</span><span class="pill '+(x.nivel==="Alta"||x.nivel==="Valor"?"good":"warn")+'">'+esc(x.nivel)+'</span></div>'+
+      '<div class="pkteams">'+esc(m.local)+' <i>vs</i> '+esc(m.visitante)+'</div>'+
+      '<div class="pkmain"><div class="pkring" style="--p:'+p+'"><b>'+p+'</b></div><div class="pkpick">'+esc(x.mercado)+'<small>'+esc(x.familia||"")+'</small></div></div>'+
+      '<div class="pkodds"><span>Cuota mínima <b>'+(x.cuota_min!=null?num(x.cuota_min,2):"—")+'</b></span>'+pkEV(m,x)+'</div>'+
+      '<div class="pkchips">'+pkChips(m,x)+'</div></article>'}).join("")+'</div>';
+  if(list.length>PK.n)h+='<div style="text-align:center;margin:14px"><button class="btn ghost" data-pkmas="1">Ver más ('+(list.length-PK.n)+')</button></div>';
+  return h;
+}
+document.addEventListener("change",function(ev){var t=ev.target;if(t&&t.dataset&&t.dataset.pk){var k=t.dataset.pk;PK[k]=k==="min"?+t.value:t.value;PK.n=24;render()}});
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-pkmas]");if(b){PK.n+=24;render()}});
+
 function viewConsejos(){
   var L=(DATA.consejos||[]);
   if(!L.length)return '<div class="empty">Esta versión del archivo no trae consejos. Corre el cuaderno V4.4 (celda 45) y vuelve a cargar el JSON.</div>';
@@ -1654,7 +1734,7 @@ function render(){
   var v=document.getElementById("view");
   v.setAttribute("role","tabpanel");v.setAttribute("aria-labelledby","tab-"+TAB);
   if(!TABS.some(function(t){return t[0]===TAB}))TAB="hoy";
-  v.innerHTML=TAB==="hoy"?viewHoy():TAB==="banca"?viewBanca():TAB==="partidos"?viewPartidos():TAB==="oportunidades"?viewOport():TAB==="tendencias"?viewTend():TAB==="consejos"?viewConsejos():TAB==="registro"?viewRegistro():viewHoy();
+  v.innerHTML=TAB==="hoy"?viewHoy():TAB==="picks"?viewPicks():TAB==="banca"?viewBanca():TAB==="partidos"?viewPartidos():TAB==="oportunidades"?viewOport():TAB==="tendencias"?viewTend():TAB==="consejos"?viewConsejos():TAB==="registro"?viewRegistro():viewHoy();
   var e;
   if(e=document.getElementById("hf"))e.onchange=function(){HOYF.fecha=this.value;render()};
   if(e=document.getElementById("bk_ini"))e.onchange=function(){BANCA.inicial=this.value;saveBanca();render()};
