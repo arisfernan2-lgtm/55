@@ -195,3 +195,9 @@ def test_tendencias_champions_usa_la_liga_de_cada_equipo():
     m = _partido(liga="Champions League", local="T0", visitante="U1", partido="T0 vs U1", perfil={})
     an = {"matches": [m]}; ns["agregar_tendencias"](an, h)
     assert m["tend"]["liga"] == [] and m["tend"]["local"]["n"] > 0 and m["tend"]["visitante"]["n"] > 0
+
+
+def test_consejos_incluyen_remates_y_faltas():
+    import inspect
+    src = open("src/34_consejos_por_partido.py", encoding="utf-8").read()
+    assert 'in ("fouls", "shots")' not in src and '"shots": "tiros"' in src and '"fouls": "faltas"' in src

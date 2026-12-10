@@ -1,6 +1,7 @@
 # ══════════════════════════════════════════════════════════════════════════
 # CELDA 45 — CONSEJOS POR PARTIDO (escenarios probables y consistentes + cuota mínima)
 # ══════════════════════════════════════════════════════════════════════════
+_STAT_SPEC = {"cards": "tarjetas", "shots": "tiros", "fouls": "faltas"}      # nombre en el perfil -> nombre en la línea (como lo evalúa el registro)
 CONSEJO_CFG = {"p_min": 0.60, "fair_min": 1.20, "buffer": 0.04, "max_por_partido": 4, "max_por_familia": 2, "n_min_sede": 6}
 
 def _hits(vals, line, over=True):
@@ -61,8 +62,6 @@ def consejos_partido(mm: dict, perfil: dict) -> list:
     # Tiros, corners, tarjetas por sede
     ns_min = CONSEJO_CFG["n_min_sede"]
     for s, o in (perfil or {}).items():
-        if s in ("fouls", "shots"):
-            continue
         a, b = o["local_casa"], o["visita_fuera"]; n_ok = min(a.get("n", 0), b.get("n", 0)) >= ns_min
         for L, pv in o["lineas"].items():
             L = float(L)
@@ -73,7 +72,7 @@ def consejos_partido(mm: dict, perfil: dict) -> list:
                 if na and nb:
                     txt.append(f"en sus últimos {na} partidos en esa sede: {loc} {ha}/{na}, {vis} {hb}/{nb}")
                 add(_consejo(f"{o['nombre']}: {'más' if over else 'menos'} de {L:g} (total)", o["nombre"], pp, txt, hr, n_ok, True,
-                             {"tipo": "total", "stat": "tarjetas" if s == "cards" else s, "ambito": "total", "op": "over" if over else "under", "linea": L}))
+                             {"tipo": "total", "stat": _STAT_SPEC.get(s, s), "ambito": "total", "op": "over" if over else "under", "linea": L}))
         if "lineas_local" in o:
             for lado, nombre_eq, key_l, det, vals in (("local", loc, "lineas_local", a, a.get("ult_favor", [])), ("visita", vis, "lineas_visit", b, b.get("ult_favor", []))):
                 for L, pv in o[key_l].items():
@@ -81,7 +80,7 @@ def consejos_partido(mm: dict, perfil: dict) -> list:
                     hr = None if not n_ else h_ / n_
                     add(_consejo(f"{nombre_eq}: más de {L:g} {o['nombre'].lower()}", o["nombre"], pv,
                                  [f"Modelo {pv*100:.0f}%" + (f"; {nombre_eq} lo superó {h_}/{n_} veces en esa sede" if n_ else "")], hr, n_ok, True,
-                                 {"tipo": "total", "stat": "tarjetas" if s == "cards" else s, "ambito": lado, "op": "over", "linea": L}))
+                                 {"tipo": "total", "stat": _STAT_SPEC.get(s, s), "ambito": lado, "op": "over", "linea": L}))
     # Valor de precio (solo donde sí hay cuotas reales: 1X2 y Over/Under 2.5)
     for b in mm.get("apuestas", []):
         if b.get("valor"):

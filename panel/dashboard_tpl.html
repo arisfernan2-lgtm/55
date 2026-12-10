@@ -963,8 +963,8 @@ function perfilHTML(m){
 
 /* ───────── PICKS: tarjetas de consejos con puntaje, rachas L8 y chips (estilo app de picks) ───────── */
 var PK={liga:"",mer:"",dia:"",min:65,n:24};
-var PK_PERF={sot:"sot",corners:"corners",tarjetas:"cards"};
-var PK_MER={goles:"Goles",corners:"Corners",tarjetas:"Tarjetas",sot:"Tiros a puerta",resultado:"Resultado",btts:"Ambos marcan"};
+var PK_PERF={sot:"sot",corners:"corners",tarjetas:"cards",tiros:"shots",faltas:"fouls"};
+var PK_MER={goles:"Goles",corners:"Corners",tarjetas:"Tarjetas",sot:"Tiros a puerta",tiros:"Remates (tiros)",faltas:"Faltas",resultado:"Resultado",btts:"Ambos marcan"};
 function pkMer(x){var t=x.spec||{};return t.tipo==="resultado"?"resultado":t.tipo==="btts"?"btts":t.stat}
 function pkHits(a,L,op){if(!a||!a.length)return null;var h=0;a.forEach(function(v){if(v!=null&&(op==="over"?v>L:v<L))h++});return {h:h,n:a.length}}
 function pkChip(l,v,r){var c=r==null?"":r>=.8?"g":r>=.6?"a":"r";return '<div class="pkc"><span>'+l+'</span><b class="'+c+'">'+v+'</b></div>'}

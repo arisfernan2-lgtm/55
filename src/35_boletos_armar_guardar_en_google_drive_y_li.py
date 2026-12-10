@@ -144,6 +144,7 @@ def prob_modelo_linea(spec: dict, mm: dict):
         else:
             po = _poisson_over(mu, L)
         return po if spec["op"] == "over" else 1 - po
+    s = {"tarjetas": "cards", "tiros": "shots", "faltas": "fouls"}.get(s, s)
     o = (mm.get("perfil") or {}).get(s)
     if not o:
         return None
