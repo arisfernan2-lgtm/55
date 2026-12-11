@@ -25,6 +25,9 @@
 ## Auditoría automática
 - Cada corrida deja `data/auditoria.json` (generado por `src/54_zzzz_auditoria_de_datos.py`): partidos con fechas distintas, jugados sin liquidar, pendientes vencidos, muestras pequeñas con acierto extremo, cambios bruscos de acierto por liga, cuotas fuera de rango. **Léelo primero** en tu auditoría diaria; no recalcules lo que ya está ahí. Estado `todo normal` = sin alertas.
 
+## Picks de hoy ya filtrados
+- `data/picks_hoy.json` (lo genera `src/54_zzzzz_picks_de_hoy_para_el_agente.py` en cada corrida): máximo 3 picks, prob ≥70 %, nivel Alta/Valor, sin Champions/Europa League, mercados con ≥20 cerrados, EV entre 3 y 25 % donde hay cuota de mercado (más de 25 % se descarta por sospechoso), uno por partido. Trae el campo `mensaje` listo para mandar por Telegram tal cual. **No cambies estos criterios ni los reemplaces por los tuyos**; si no hay picks, el mensaje es "Hoy no hay picks buenos" y eso es válido.
+
 ## Panel (pestañas actuales)
 Hoy, Picks (tarjetas con puntaje = probabilidad del modelo, chips de rachas, EV solo donde hay cuota), Partidos, Oportunidades, Tendencias, Consejos, Banca, Registro (incluye ROI real con intervalo). Se quitaron Comparar, Backtest y Boletos a petición del dueño.
 

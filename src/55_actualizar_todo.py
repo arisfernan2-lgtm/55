@@ -68,6 +68,7 @@ elif "comparacion" not in globals():
     comparacion = None
 _paso("Exportar JSON", lambda: export_dashboard_v4(analisis, comparacion), critico=True)   # descarga dashboard_v4_data.json
 _paso("Auditoría de datos", lambda: auditar(hist))   # deja data/auditoria.json (errores del propio sistema)
+_paso("Picks de hoy", lambda: picks_de_hoy(analisis))   # data/picks_hoy.json: ya filtrado, para Hermes/Telegram
 _paso("Excel de registro", exportar_excel)   # después del JSON: así el panel nunca depende del Excel (Chrome pide permiso para la 2.ª descarga)
 
 # 5) resumen

@@ -232,3 +232,20 @@ def test_completar_ucl_con_fd_rellena_resultados_faltantes():
     ns = modulo("champions_league_datos", re=__import__("re"), requests=None, API_KEY_FD="x", _fd_get=lambda *a, **k: {"matches": ms}, _norm_team=lambda s: s.lower().replace("as ", "").replace(" clube de portugal", " lisbon").replace("sp lisbon", "sporting lisbon"), difflib=__import__("difflib"))
     o = ns["completar_ucl_con_fd"](ucl)
     assert int(o.loc[0, "goals_h"]) == 3 and int(o.loc[0, "goals_a"]) == 1 and o.loc[1, "goals_h"] == 2.0
+
+
+def test_picks_de_hoy_filtra_ev_sospechoso_excluye_champions_y_arma_mensaje(tmp_path):
+    import json
+    ns = modulo("picks_de_hoy_para_el_agente", BOLETOS_CFG={"ruta": str(tmp_path / "b.json")}, datetime=__import__("datetime").datetime)
+    json.dump({"consejos": [{"familia": "Goles", "resultado": 1}] * 25}, open(tmp_path / "b.json", "w"))
+    ahora = pd.Timestamp("2026-12-11 15:00", tz="UTC")
+    c = lambda m, p, fam="Goles", sp=None, n="Alta": {"mercado": m, "familia": fam, "nivel": n, "prob": p, "cuota_min": 1.4, "cuota_justa": 1.35, "spec": sp}
+    o25 = {"tipo": "total", "stat": "goles", "ambito": "total", "op": "over", "linea": 2.5}
+    ms = [{"fecha": "2026-12-11", "hora": "20:00", "liga": "Serie A", "partido": "A vs B", "consejos": [c("Más de 2.5 goles", .74, sp=o25), c("Más de 1.5 goles", .72, sp={"tipo": "total"})], "apuestas": [{"mercado": "Over 2.5", "cuota": 2.1, "ev_pct": 40.0}]},
+          {"fecha": "2026-12-11", "hora": "20:00", "liga": "Premier League", "partido": "C vs D", "consejos": [c("Más de 1.5 goles", .78, sp={"tipo": "total"})], "apuestas": []},
+          {"fecha": "2026-12-11", "hora": "20:00", "liga": "Champions League", "partido": "E vs F", "consejos": [c("Más de 1.5 goles", .9, sp={"tipo": "total"})], "apuestas": []},
+          {"fecha": "2026-12-12", "hora": "02:00", "liga": "Liga", "partido": "G vs H", "consejos": [c("Más de 1.5 goles", .71, sp={"tipo": "total"})], "apuestas": []},
+          {"fecha": "2026-12-12", "hora": "17:00", "liga": "Liga", "partido": "I vs J", "consejos": [c("Más de 1.5 goles", .95, sp={"tipo": "total"})], "apuestas": []}]
+    o = ns["picks_de_hoy"]({"matches": ms}, ahora=ahora)
+    assert [p["partido"] for p in o["picks"]] == ["C vs D", "A vs B", "G vs H"]          # A vs B cae a su otro consejo (el EV +40% es sospechoso); Champions y mañana tarde fuera
+    assert o["picks"][1]["mercado"] == "Más de 1.5 goles" and "Máx. 5%" in o["mensaje"] and (tmp_path / "picks_hoy.json").exists()
