@@ -19,9 +19,23 @@ def _depurar_consejos(db, tol=3):
         del db["consejos"][i]
     return len(quitar)
 
+def _purgar_fechas_viejas(db, analisis, tol=3):
+    """Si el calendario de HOY trae un partido (liga + local-visitante) con una fecha, los consejos PENDIENTES del mismo partido guardados con otra fecha (a ≤tol días)
+    son de un calendario viejo o equivocado: se eliminan para que la fecha actual mande (y no bloqueen a los consejos nuevos)."""
+    act = {(m["liga"], m["partido"]): (pd.Timestamp(m["fecha"]), m["id"]) for m in analisis.get("matches", [])}
+    quitar = [i for i, c in enumerate(db.get("consejos", []))
+              if c.get("resultado") is None and (c["liga"], c["partido"]) in act
+              and act[(c["liga"], c["partido"])][1] != c["match_id"] and abs((pd.Timestamp(c["fecha"]) - act[(c["liga"], c["partido"])][0]).days) <= tol]
+    for i in reversed(quitar):
+        del db["consejos"][i]
+    return len(quitar)
+
 def registrar_consejos(analisis: dict, niveles=("Alta", "Valor", "Media"), desde=None, origen="En vivo"):
     """Guarda los consejos del análisis actual (solo partidos de hoy en adelante, para no registrar con el resultado ya conocido)."""
     db = _cargar(); db.setdefault("consejos", [])
+    nv = _purgar_fechas_viejas(db, analisis)
+    if nv:
+        print(f"   🧹 {nv} consejos pendientes con fecha vieja del mismo partido eliminados (manda la fecha del calendario actual)")
     nd = _depurar_consejos(db)
     if nd:
         print(f"   🧹 {nd} consejos duplicados (mismo partido con otra fecha) eliminados")

@@ -201,3 +201,12 @@ def test_consejos_incluyen_remates_y_faltas():
     import inspect
     src = open("src/34_consejos_por_partido.py", encoding="utf-8").read()
     assert 'in ("fouls", "shots")' not in src and '"shots": "tiros"' in src and '"fouls": "faltas"' in src
+
+
+def test_purgar_fechas_viejas_manda_el_calendario_actual():
+    ns = modulo("registro_automatico_de_consejos")
+    db = {"consejos": [{"liga": "Serie A", "partido": "Udinese vs Frosinone", "match_id": "I1_20261213_U_F", "fecha": "2026-12-13", "resultado": None},
+                       {"liga": "Serie A", "partido": "Udinese vs Frosinone", "match_id": "I1_20261213_U_F", "fecha": "2026-12-13", "resultado": 1},
+                       {"liga": "Serie A", "partido": "Otro vs Otro2", "match_id": "x", "fecha": "2026-12-13", "resultado": None}]}
+    an = {"matches": [{"liga": "Serie A", "partido": "Udinese vs Frosinone", "fecha": "2026-12-11", "id": "I1_20261211_U_F"}]}
+    assert ns["_purgar_fechas_viejas"](db, an) == 1 and len(db["consejos"]) == 2      # solo el pendiente viejo; el cerrado y el otro partido se quedan
