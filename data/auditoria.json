@@ -1,25 +1,9 @@
 {
- "generado": "2026-12-11 15:52",
- "n_consejos": 4684,
- "n_alertas": 3,
- "estado": "3 tipos de alerta",
+ "generado": "2026-12-11 15:54",
+ "n_consejos": 4670,
+ "n_alertas": 2,
+ "estado": "2 tipos de alerta",
  "alertas": [
-  {
-   "tipo": "partido_con_fechas_distintas",
-   "gravedad": "alta",
-   "detalle": "El mismo partido está guardado con fechas diferentes (calendarios que no coinciden).",
-   "n": 12,
-   "ejemplos": [
-    "Troyes vs Lyon (Ligue 1): 2026-12-05, 2026-12-06",
-    "Marseille vs Nice (Ligue 1): 2026-12-05, 2026-12-06",
-    "Rennes vs Brest (Ligue 1): 2026-12-05, 2026-12-06",
-    "Everton vs Fulham (Premier League): 2026-12-05, 2026-12-06",
-    "Fiorentina vs Cagliari (Serie A): 2026-12-06, 2026-12-07",
-    "Werder Bremen vs Leverkusen (Bundesliga): 2026-12-12, 2026-12-13",
-    "Rennes vs Monaco (Ligue 1): 2026-12-12, 2026-12-13",
-    "Lorient vs Lille (Ligue 1): 2026-12-12, 2026-12-13"
-   ]
-  },
   {
    "tipo": "pendiente_sin_resultado",
    "gravedad": "media",
@@ -42,7 +26,7 @@
    "detalle": "Grupos con menos de 20 cerrados y acierto extremo: no son conclusiones.",
    "n": 12,
    "ejemplos": [
-    "Ligue 1 · Resultado: 12/14",
+    "Ligue 1 · Resultado: 11/13",
     "Süper Lig (Turquía) · Resultado: 11/12",
     "2. Bundesliga · Tarjetas: 14/16",
     "Ligue 2 · Resultado: 4/5",

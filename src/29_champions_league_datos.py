@@ -257,6 +257,36 @@ def _clave(n):
     k = _norm_team(n); al = _ALIAS.get(k)
     return al[0].lower() if al else k
 
+
+def completar_ucl_con_fd(ucl: pd.DataFrame, dias=25) -> pd.DataFrame:
+    """La tabla de Champions (openfootball + tabla manual) no se actualiza a tiempo, así que los consejos de Champions nunca se cerraban.
+    football-data.org (API_KEY_FD) trae los marcadores finales: se rellenan los partidos de esa tabla que aún no tienen resultado (se casan por fecha ±1 día y nombre parecido)."""
+    if ucl is None or not len(ucl) or not API_KEY_FD:
+        return ucl
+    hoy = pd.Timestamp.now().normalize()
+    data = _fd_get("https://api.football-data.org/v4/competitions/CL/matches",
+                   params={"status": "FINISHED", "dateFrom": (hoy - pd.Timedelta(days=dias)).strftime("%Y-%m-%d"), "dateTo": (hoy + pd.Timedelta(days=1)).strftime("%Y-%m-%d")})
+    ms = (data or {}).get("matches", [])
+    if not ms:
+        return ucl
+    u = ucl.copy(); n = 0
+    nh, na = u["home"].map(_norm_team), u["away"].map(_norm_team)
+    for m in ms:
+        sc = (m.get("score") or {}).get("fullTime") or {}
+        if sc.get("home") is None or sc.get("away") is None:
+            continue
+        d = pd.to_datetime(m["utcDate"], utc=True).tz_localize(None).normalize()
+        cerca = (u["date"].dt.tz_localize(None).dt.normalize() - d).abs() <= pd.Timedelta(days=1)
+        h, a = _norm_team(m["homeTeam"]["name"]), _norm_team(m["awayTeam"]["name"])
+        ok = cerca & nh.map(lambda x: difflib.SequenceMatcher(None, x, h).ratio() >= 0.75 or x in h or h in x) & na.map(lambda x: difflib.SequenceMatcher(None, x, a).ratio() >= 0.75 or x in a or a in x)
+        if ok.any():
+            i = u.index[ok][0]
+            if pd.isna(u.at[i, "goals_h"]) or pd.isna(u.at[i, "goals_a"]):
+                u.at[i, "goals_h"], u.at[i, "goals_a"] = int(sc["home"]), int(sc["away"]); n += 1
+    if n:
+        print(f" 🕒 {n} resultados de Champions completados desde football-data.org")
+    return u
+
 def alinear_nombres_ucl(raw: pd.DataFrame, history: pd.DataFrame) -> pd.DataFrame:
     """Pasa los nombres de Champions a los de football-data (misma entidad = misma fila de rating). Equipos de ligas fuera de las 8
     (Galatasaray, Brujas, Shakhtar…) conservan su nombre y forman el grupo 'OTROS'."""

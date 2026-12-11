@@ -56,7 +56,7 @@ def liquidar_boletos(hist: pd.DataFrame, usar_champions=True):
     db = _cargar(); ucl = None
     if usar_champions:
         try:
-            ucl = alinear_nombres_ucl(fetch_ucl_raw(), hist)
+            ucl = completar_ucl_con_fd(alinear_nombres_ucl(fetch_ucl_raw(), hist))
         except Exception as e:
             print(f"  ⚠️ Champions no disponible: {e}")
     cambios = 0

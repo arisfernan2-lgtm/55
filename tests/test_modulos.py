@@ -223,3 +223,12 @@ def test_auditoria_detecta_fechas_distintas_pendientes_y_cuotas_raras(tmp_path):
     tipos = {a["tipo"] for a in o["alertas"]}
     assert {"partido_con_fechas_distintas", "pendiente_sin_resultado", "cuotas_raras"} <= tipos
     assert (tmp_path / "auditoria.json").exists()
+
+
+def test_completar_ucl_con_fd_rellena_resultados_faltantes():
+    hoy = pd.Timestamp.now().normalize()
+    ucl = pd.DataFrame({"date": [pd.Timestamp(hoy - pd.Timedelta(days=3), tz="UTC")] * 2, "home": ["Roma", "Napoli"], "away": ["Sp Lisbon", "Club Brugge"], "goals_h": [None, 2.0], "goals_a": [None, 0.0]})
+    ms = [{"utcDate": (hoy - pd.Timedelta(days=3)).strftime("%Y-%m-%dT20:00:00Z"), "homeTeam": {"name": "AS Roma"}, "awayTeam": {"name": "Sporting Clube de Portugal"}, "score": {"fullTime": {"home": 3, "away": 1}}}]
+    ns = modulo("champions_league_datos", re=__import__("re"), requests=None, API_KEY_FD="x", _fd_get=lambda *a, **k: {"matches": ms}, _norm_team=lambda s: s.lower().replace("as ", "").replace(" clube de portugal", " lisbon").replace("sp lisbon", "sporting lisbon"), difflib=__import__("difflib"))
+    o = ns["completar_ucl_con_fd"](ucl)
+    assert int(o.loc[0, "goals_h"]) == 3 and int(o.loc[0, "goals_a"]) == 1 and o.loc[1, "goals_h"] == 2.0

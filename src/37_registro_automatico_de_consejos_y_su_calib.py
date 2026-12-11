@@ -6,18 +6,27 @@
 # Usa el mismo archivo de Drive que los boletos (BOLETOS_CFG["ruta"]).
 
 def _depurar_consejos(db, tol=3):
-    """Quita consejos PENDIENTES de un mismo partido (liga + local-visitante) repetido con otra fecha a ≤`tol` días: se queda el más temprano."""
-    vistos, quitar = {}, []
-    for i, c in sorted(enumerate(db.get("consejos", [])), key=lambda x: x[1]["fecha"]):
-        k = (c["liga"], c["partido"]); d = pd.Timestamp(c["fecha"])
-        if any(abs((d - x[0]).days) <= tol and x[1] != c["match_id"] for x in vistos.get(k, [])):
-            if c.get("resultado") is None:
-                quitar.append(i)
+    """Un mismo partido (liga + local-visitante) guardado con dos fechas a ≤`tol` días es el mismo partido contado dos veces (calendarios distintos o reconstrucción).
+    Se queda UNA versión: la que tiene más consejos (la 'En vivo' suele ser la completa); si empatan, la más temprana. Se borran todas las filas de la otra, cerradas o no,
+    para que no cuenten doble en aciertos, ROI y calibración."""
+    grupos = {}
+    for i, c in enumerate(db.get("consejos", [])):
+        grupos.setdefault((c["liga"], c["partido"]), {}).setdefault(c["match_id"], []).append(i)
+    quitar = []
+    for k, ms in grupos.items():
+        if len(ms) < 2:
             continue
-        vistos.setdefault(k, []).append((d, c["match_id"]))
-    for i in sorted(quitar, reverse=True):
+        fecha = {m: pd.Timestamp(db["consejos"][ix[0]]["fecha"]) for m, ix in ms.items()}
+        pend = sorted(ms, key=lambda m: (-len(ms[m]), fecha[m]))
+        elegidos = []
+        for m in pend:
+            if any(abs((fecha[m] - fecha[e]).days) <= tol for e in elegidos):
+                quitar.extend(ms[m])
+            else:
+                elegidos.append(m)
+    for i in sorted(set(quitar), reverse=True):
         del db["consejos"][i]
-    return len(quitar)
+    return len(set(quitar))
 
 def _purgar_fechas_viejas(db, analisis, tol=3):
     """Si el calendario de HOY trae un partido (liga + local-visitante) con una fecha, los consejos PENDIENTES del mismo partido guardados con otra fecha (a ≤tol días)
@@ -42,13 +51,13 @@ def registrar_consejos(analisis: dict, niveles=("Alta", "Valor", "Media"), desde
     ya = {(c["match_id"], c["mercado"]) for c in db["consejos"]}
     cerca = {}
     for c in db["consejos"]:
-        cerca.setdefault((c["liga"], c["partido"], c["mercado"]), []).append((pd.Timestamp(c["fecha"]), c["match_id"]))
+        cerca.setdefault((c["liga"], c["partido"]), []).append((pd.Timestamp(c["fecha"]), c["match_id"]))
     hoy = desde or (pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=1)).strftime("%Y-%m-%d"); n = 0
     for mm in analisis.get("matches", []):
         if mm["fecha"] < hoy:
             continue
         for x in mm.get("consejos", []):
-            gemelo = any(abs((pd.Timestamp(mm["fecha"]) - d0).days) <= 3 and mid != mm["id"] for d0, mid in cerca.get((mm["liga"], mm["partido"], x["mercado"]), []))
+            gemelo = any(abs((pd.Timestamp(mm["fecha"]) - d0).days) <= 3 and mid != mm["id"] for d0, mid in cerca.get((mm["liga"], mm["partido"]), []))
             if x["nivel"] in niveles and x.get("spec") and (mm["id"], x["mercado"]) not in ya and not gemelo:
                 db["consejos"].append({"creado": datetime.now().strftime("%Y-%m-%d %H:%M"), "match_id": mm["id"], "fecha": mm["fecha"], "partido": mm["partido"],
                                        "local": mm["local"], "visitante": mm["visitante"], "liga": mm["liga"], "mercado": x["mercado"], "familia": x["familia"],
@@ -109,7 +118,7 @@ def liquidar_consejos(hist: pd.DataFrame, usar_champions=True):
     db = _cargar(); db.setdefault("consejos", []); ucl = None
     if usar_champions:
         try:
-            ucl = alinear_nombres_ucl(fetch_ucl_raw(), hist)
+            ucl = completar_ucl_con_fd(alinear_nombres_ucl(fetch_ucl_raw(), hist))
         except Exception:
             ucl = None
     n = 0
@@ -181,7 +190,7 @@ def armar_resultados(hist: pd.DataFrame, dias=30) -> list:
             v = r.get(c, np.nan); row[k] = None if pd.isna(v) else int(v)
         out.append(row)
     try:
-        u = alinear_nombres_ucl(fetch_ucl_raw(), hist)
+        u = completar_ucl_con_fd(alinear_nombres_ucl(fetch_ucl_raw(), hist))
         u = u[(u["date"] >= ahora.normalize() - pd.Timedelta(days=dias))].dropna(subset=["goals_h", "goals_a"])
         for _, r in u.iterrows():
             row = {"fecha": r["date"].strftime("%Y-%m-%d"), "local": r["home"], "visitante": r["away"], "gh": int(r["goals_h"]), "ga": int(r["goals_a"])}
