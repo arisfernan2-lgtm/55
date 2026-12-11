@@ -210,3 +210,16 @@ def test_purgar_fechas_viejas_manda_el_calendario_actual():
                        {"liga": "Serie A", "partido": "Otro vs Otro2", "match_id": "x", "fecha": "2026-12-13", "resultado": None}]}
     an = {"matches": [{"liga": "Serie A", "partido": "Udinese vs Frosinone", "fecha": "2026-12-11", "id": "I1_20261211_U_F"}]}
     assert ns["_purgar_fechas_viejas"](db, an) == 1 and len(db["consejos"]) == 2      # solo el pendiente viejo; el cerrado y el otro partido se quedan
+
+
+def test_auditoria_detecta_fechas_distintas_pendientes_y_cuotas_raras(tmp_path):
+    import json
+    ns = modulo("auditoria_de_datos", BOLETOS_CFG={"ruta": str(tmp_path / "boletos.json")}, datetime=__import__("datetime").datetime)
+    hoy = pd.Timestamp.now().normalize(); f = lambda d: (hoy + pd.Timedelta(days=d)).strftime("%Y-%m-%d")
+    mk = lambda mid, d, res, fam="Goles": {"liga": "Serie A", "partido": "A vs B", "match_id": mid, "fecha": f(d), "resultado": res, "familia": fam}
+    json.dump({"consejos": [mk("I1_x_A_B", 2, None), mk("I1_y_A_B", 4, None), {**mk("I1_z_C_D", -6, None), "partido": "C vs D"}]}, open(tmp_path / "boletos.json", "w"))
+    json.dump({"I1_x_A_B": {"snaps": [{"a": [2.0, 3.0, 4.0], "ou": [1.9, 1.9]}, {"a": [2.0, 3.0, 9.0], "ou": [1.9, 1.9]}]}, "I1_q": {"snaps": [{"a": [0.5, 3, 4]}]}}, open(tmp_path / "odds_hist.json", "w"))
+    o = ns["auditar"](None)
+    tipos = {a["tipo"] for a in o["alertas"]}
+    assert {"partido_con_fechas_distintas", "pendiente_sin_resultado", "cuotas_raras"} <= tipos
+    assert (tmp_path / "auditoria.json").exists()

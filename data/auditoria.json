@@ -1,0 +1,56 @@
+{
+ "generado": "2026-12-11 15:52",
+ "n_consejos": 4684,
+ "n_alertas": 3,
+ "estado": "3 tipos de alerta",
+ "alertas": [
+  {
+   "tipo": "partido_con_fechas_distintas",
+   "gravedad": "alta",
+   "detalle": "El mismo partido está guardado con fechas diferentes (calendarios que no coinciden).",
+   "n": 12,
+   "ejemplos": [
+    "Troyes vs Lyon (Ligue 1): 2026-12-05, 2026-12-06",
+    "Marseille vs Nice (Ligue 1): 2026-12-05, 2026-12-06",
+    "Rennes vs Brest (Ligue 1): 2026-12-05, 2026-12-06",
+    "Everton vs Fulham (Premier League): 2026-12-05, 2026-12-06",
+    "Fiorentina vs Cagliari (Serie A): 2026-12-06, 2026-12-07",
+    "Werder Bremen vs Leverkusen (Bundesliga): 2026-12-12, 2026-12-13",
+    "Rennes vs Monaco (Ligue 1): 2026-12-12, 2026-12-13",
+    "Lorient vs Lille (Ligue 1): 2026-12-12, 2026-12-13"
+   ]
+  },
+  {
+   "tipo": "pendiente_sin_resultado",
+   "gravedad": "media",
+   "detalle": "Consejos pendientes con fecha pasada y el partido no aparece en el histórico (¿aplazado o fecha equivocada?).",
+   "n": 13,
+   "ejemplos": [
+    "I1_20261206_Bologna_Roma (2026-12-06)",
+    "P1_20261206_Sp Lisbon_Maritimo (2026-12-06)",
+    "SP1_20261206_Alaves_Espanol (2026-12-06)",
+    "N1_20261206_Den Haag_Excelsior (2026-12-06)",
+    "UCL_20261208_Viking_Feyenoord (2026-12-08)",
+    "UCL_20261208_Villarreal_Sabah (2026-12-08)",
+    "UCL_20261208_Roma_Sp Lisbon (2026-12-08)",
+    "UCL_20261208_Napoli_Club Brugge (2026-12-08)"
+   ]
+  },
+  {
+   "tipo": "muestra_pequena",
+   "gravedad": "baja",
+   "detalle": "Grupos con menos de 20 cerrados y acierto extremo: no son conclusiones.",
+   "n": 12,
+   "ejemplos": [
+    "Ligue 1 · Resultado: 12/14",
+    "Süper Lig (Turquía) · Resultado: 11/12",
+    "2. Bundesliga · Tarjetas: 14/16",
+    "Ligue 2 · Resultado: 4/5",
+    "Serie A · Tarjetas: 13/15",
+    "Serie A · Resultado: 17/19",
+    "Scottish Premiership · Goles: 16/17",
+    "Scottish Premiership · Resultado: 13/16"
+   ]
+  }
+ ]
+}

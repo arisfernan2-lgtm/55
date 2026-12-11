@@ -22,6 +22,9 @@
 - `.github/workflows/actualizar.yml`: corre **dos veces al día** (11:00 UTC = 6 am Colombia: modelo completo con cuotas; 03:00 UTC = 10 pm: resultados, liquidación y CLV). Publica en Pages si la variable `PUBLICAR_PAGES=true`. `tests.yml` corre las pruebas (pytest, 23 pruebas).
 - `docs/NOTAS_DE_MEJORAS.md` auditoría y mejoras; `README.md`.
 
+## Auditoría automática
+- Cada corrida deja `data/auditoria.json` (generado por `src/54_zzzz_auditoria_de_datos.py`): partidos con fechas distintas, jugados sin liquidar, pendientes vencidos, muestras pequeñas con acierto extremo, cambios bruscos de acierto por liga, cuotas fuera de rango. **Léelo primero** en tu auditoría diaria; no recalcules lo que ya está ahí. Estado `todo normal` = sin alertas.
+
 ## Panel (pestañas actuales)
 Hoy, Picks (tarjetas con puntaje = probabilidad del modelo, chips de rachas, EV solo donde hay cuota), Partidos, Oportunidades, Tendencias, Consejos, Banca, Registro (incluye ROI real con intervalo). Se quitaron Comparar, Backtest y Boletos a petición del dueño.
 
