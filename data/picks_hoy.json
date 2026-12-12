@@ -1,0 +1,24 @@
+{
+ "generado": "2026-12-12 02:25",
+ "fecha_colombia": "2026-12-11",
+ "n_picks": 0,
+ "picks": [],
+ "descartados": {},
+ "criterios": {
+  "max": 3,
+  "prob_min": 0.7,
+  "niveles": [
+   "Alta",
+   "Valor"
+  ],
+  "min_cerrados": 20,
+  "ev_min": 3.0,
+  "ev_max": 25.0,
+  "excluir_ligas": [
+   "Champions League",
+   "Europa League"
+  ],
+  "utc_madrugada": 5
+ },
+ "mensaje": "Hoy no hay picks buenos. No apostar también es una decisión."
+}
