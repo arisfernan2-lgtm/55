@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-12 17:50",
- "n_consejos": 4870,
+ "generado": "2026-12-12 20:02",
+ "n_consejos": 4871,
  "n_alertas": 3,
  "estado": "3 tipos de alerta",
  "alertas": [
@@ -38,7 +38,7 @@
    "detalle": "Grupos con menos de 20 cerrados y acierto extremo: no son conclusiones.",
    "n": 13,
    "ejemplos": [
-    "Ligue 1 · Resultado: 11/13",
+    "Ligue 1 · Resultado: 12/14",
     "Süper Lig (Turquía) · Resultado: 11/12",
     "2. Bundesliga · Tarjetas: 14/16",
     "Ligue 2 · Resultado: 4/5",

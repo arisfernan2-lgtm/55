@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-12 17:50",
+ "generado": "2026-12-12 20:02",
  "fecha_colombia": "2026-12-12",
  "n_picks": 3,
  "picks": [
@@ -50,8 +50,8 @@
   }
  ],
  "descartados": {
-  "menos de 20 cerrados en ese mercado": 30,
-  "prob o nivel insuficiente": 158
+  "menos de 20 cerrados en ese mercado": 25,
+  "prob o nivel insuficiente": 132
  },
  "criterios": {
   "max": 3,
