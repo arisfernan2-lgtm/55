@@ -1,9 +1,58 @@
 {
- "generado": "2026-12-12 03:54",
- "fecha_colombia": "2026-12-11",
- "n_picks": 0,
- "picks": [],
- "descartados": {},
+ "generado": "2026-12-12 17:50",
+ "fecha_colombia": "2026-12-12",
+ "n_picks": 3,
+ "picks": [
+  {
+   "partido": "Braunschweig vs Karlsruhe",
+   "liga": "2. Bundesliga",
+   "fecha": "2026-12-12",
+   "hora_utc": "12:00",
+   "mercado": "Más de 1.5 goles",
+   "familia": "Goles",
+   "nivel": "Alta",
+   "prob": 0.822,
+   "cuota_min": 1.28,
+   "cuota_justa": 1.22,
+   "cuota_mercado": null,
+   "ev_pct": null,
+   "tipo_cuota": "solo cuota mínima: compárala con tu casa"
+  },
+  {
+   "partido": "Nice vs Lens",
+   "liga": "Ligue 1",
+   "fecha": "2026-12-12",
+   "hora_utc": "19:45",
+   "mercado": "Más de 1.5 goles",
+   "familia": "Goles",
+   "nivel": "Alta",
+   "prob": 0.817,
+   "cuota_min": 1.29,
+   "cuota_justa": 1.22,
+   "cuota_mercado": null,
+   "ev_pct": null,
+   "tipo_cuota": "solo cuota mínima: compárala con tu casa"
+  },
+  {
+   "partido": "Kortrijk vs Lommel SK",
+   "liga": "Pro League (Bélgica)",
+   "fecha": "2026-12-12",
+   "hora_utc": "15:00",
+   "mercado": "Más de 1.5 goles",
+   "familia": "Tendencias",
+   "nivel": "Alta",
+   "prob": 0.816,
+   "cuota_min": 1.29,
+   "cuota_justa": 1.23,
+   "cuota_mercado": null,
+   "ev_pct": null,
+   "tipo_cuota": "solo cuota mínima: compárala con tu casa"
+  }
+ ],
+ "descartados": {
+  "menos de 20 cerrados en ese mercado": 30,
+  "prob o nivel insuficiente": 158
+ },
  "criterios": {
   "max": 3,
   "prob_min": 0.7,
@@ -20,5 +69,5 @@
   ],
   "utc_madrugada": 5
  },
- "mensaje": "Hoy no hay picks buenos. No apostar también es una decisión."
+ "mensaje": "Picks de hoy:\n• Braunschweig vs Karlsruhe (2. Bundesliga · 12:00 UTC)\n  Más de 1.5 goles · 82% · cuota mínima 1.28 (compárala con tu casa)\n• Nice vs Lens (Ligue 1 · 19:45 UTC)\n  Más de 1.5 goles · 82% · cuota mínima 1.29 (compárala con tu casa)\n• Kortrijk vs Lommel SK (Pro League (Bélgica) · 15:00 UTC)\n  Más de 1.5 goles · 82% · cuota mínima 1.29 (compárala con tu casa)\nMáx. 5% de tu banca por apuesta. Es una probabilidad, no una garantía."
 }
