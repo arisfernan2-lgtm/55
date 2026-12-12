@@ -304,7 +304,7 @@ var SAMPLE = __DATA__;
 var DATA = SAMPLE, IS_SAMPLE = true, IS_V4 = !!(SAMPLE.meta&&SAMPLE.meta.version>=4), TAB = "hoy";
 var CF = {nivel:"",liga:""}, OF = {thr:"3"}, CMP = {a:"",b:"",sede:"a",modo:"clubes"};
 var F = {liga:"", q:""}, TSORT = {key:"over25", dir:-1}, TFILT = {liga:"", q:""};
-var TABS = [["hoy","Hoy"],["picks","Picks"],["partidos","Partidos"],["oportunidades","Oportunidades"],["tendencias","Tendencias"],["consejos","Consejos"],["banca","Banca"],["registro","Registro"]];
+var TABS = [["hoy","Hoy"],["picks","Picks"],["partidos","Partidos"],["oportunidades","Oportunidades"],["tendencias","Tendencias"],["equipos","Equipos"],["consejos","Consejos"],["banca","Banca"],["registro","Registro"]];
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function pct(x){return x==null||isNaN(x)?"—":Math.round(x*100)+"%"}
@@ -657,11 +657,16 @@ function ult5HTML(m){
     var col={G:"var(--good)",E:"var(--warn)",P:"var(--bad)"};
     var r='<div style="flex:1 1 360px;min-width:300px"><h4 style="margin:6px 0">'+esc(nombre)+' <span style="color:var(--muted);font-weight:400">· últimos '+f.length+'</span> '+
       f.slice().reverse().map(function(x){return '<span class="pill" style="background:'+col[x.res]+';color:#04130e;margin-right:2px">'+x.res+'</span>'}).join("")+'</h4>'+
-      '<div class="tablewrap u5"><table class="cmp"><thead><tr><th>Fecha</th><th>Rival</th><th>Res.</th><th>Córn.</th><th>T. puerta</th><th>Tarj.</th></tr></thead><tbody>'+
-      f.map(function(x){return '<tr><td>'+esc(x.fecha.slice(5))+'</td><td>'+(x.sede==="L"?"vs ":"@ ")+esc(x.rival)+' '+(/Champions|Europa|Selecci/.test(x.comp)?' <span class="pill" style="background:var(--surface2);color:var(--muted);font-size:10px">'+esc(x.comp.replace("Champions","CL").replace("Europa League","EL"))+'</span>':'')+'</td><td style="color:'+col[x.res]+'"><b>'+x.gf+' – '+x.gc+'</b></td><td>'+par(x.corn)+'</td><td>'+par(x.sot)+'</td><td>'+par(x.tarj)+'</td></tr>'}).join("")+
-      '<tr style="font-weight:700;background:rgba(39,225,160,.07)"><td colspan="2">Promedio (a favor – en contra)</td><td>'+num(p.gf,1)+' – '+num(p.gc,1)+'</td><td>'+pr(p.corn)+'</td><td>'+pr(p.sot)+'</td><td>'+pr(p.tarj)+'</td></tr></tbody></table></div>'+
+      '<div class="tablewrap u5"><table class="cmp"><thead><tr><th>Fecha</th><th>Rival</th><th>Res.</th><th>Tiros</th><th>T. puerta</th><th>Córn.</th><th>Tarj.</th><th>Faltas</th></tr></thead><tbody>'+
+      f.map(function(x){return '<tr><td>'+esc(x.fecha.slice(5))+'</td><td>'+(x.sede==="L"?"vs ":"@ ")+esc(x.rival)+' '+(/Champions|Europa|Selecci/.test(x.comp)?' <span class="pill" style="background:var(--surface2);color:var(--muted);font-size:10px">'+esc(x.comp.replace("Champions","CL").replace("Europa League","EL"))+'</span>':'')+'</td><td style="color:'+col[x.res]+'"><b>'+x.gf+' – '+x.gc+'</b></td><td>'+par(x.tiros)+'</td><td>'+par(x.sot)+'</td><td>'+par(x.corn)+'</td><td>'+par(x.tarj)+'</td><td>'+par(x.faltas)+'</td></tr>'}).join("")+
+      '<tr style="font-weight:700;background:rgba(39,225,160,.07)"><td colspan="2">Promedio (a favor – en contra)</td><td>'+num(p.gf,1)+' – '+num(p.gc,1)+'</td><td>'+pr(p.tiros)+'</td><td>'+pr(p.sot)+'</td><td>'+pr(p.corn)+'</td><td>'+pr(p.tarj)+'</td><td>'+pr(p.faltas)+'</td></tr></tbody></table></div>'+
       (p.n_stats<p.n?'<p style="color:var(--muted);font-size:12px;margin:4px 0">Estadísticas disponibles en '+p.n_stats+' de '+p.n+' partidos (Champions/Europa League no traen córners ni tiros en la fuente).</p>':'')+'</div>';
     return r}
+  var pl=(u.local||{}).prom||{},pv=(u.visitante||{}).prom||{},P=m.perfil||{};
+  function comb(k){var a=pl[k],b=pv[k];if(!a||!b||a[0]==null||a[1]==null||b[0]==null||b[1]==null)return null;return (a[0]+b[1]+b[0]+a[1])/2}
+  var ts=[["Remates","tiros","shots"],["T. puerta","sot","sot"],["Córners","corn","corners"],["Tarjetas","tarj","cards"],["Faltas","faltas","fouls"]].map(function(q){var c=comb(q[1]),e=P[q[2]]&&P[q[2]].esperado_total;
+    return c==null&&e==null?"":'<div class="pkc"><span>'+q[0]+'</span><b>'+(c!=null?num(c,1):'—')+(e!=null?' <small style="color:var(--muted);font-weight:400">modelo '+num(e,1)+'</small>':'')+'</b></div>'}).join("");
+  if(ts)h+='<section class="wide"><h3>Tendencia del partido (total esperado)</h3><div class="pkchips" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">'+ts+'</div><p style="color:var(--muted);font-size:12px;margin:6px 0 0">Número grande = promedio de los últimos 5 de cada equipo combinando lo que hacen y lo que permite el rival. "Modelo" = lo que espera el sistema.</p></section>';
   h+='<section class="wide"><h3>Últimos 5 partidos de cada equipo</h3><div style="display:flex;gap:18px;flex-wrap:wrap">'+side(m.local,u.local||{})+side(m.visitante,u.visitante||{})+'</div></section>';
   return h}
 function motor55Nota(){
@@ -1026,6 +1031,25 @@ function viewPicks(){
 }
 document.addEventListener("change",function(ev){var t=ev.target;if(t&&t.dataset&&t.dataset.pk){var k=t.dataset.pk;PK[k]=k==="min"?+t.value:t.value;PK.n=24;render()}});
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-pkmas]");if(b){PK.n+=24;render()}});
+
+/* ───────── EQUIPOS: ranking de quién remata, hace faltas y recibe tarjetas más ───────── */
+var RK={liga:"",met:"tiros",ord:"favor"};
+var RK_M={tiros:"Remates",sot:"Tiros a puerta",corn:"Córners",tarj:"Tarjetas",faltas:"Faltas"};
+function viewEquipos(){
+  var R=DATA.ranking_equipos;if(!R||!Object.keys(R).length)return '<div class="empty">El ranking de equipos aparece cuando corra el sistema con estadísticas (remates, faltas, tarjetas).</div>';
+  var ligas=Object.keys(R).sort();if(!RK.liga||!R[RK.liga])RK.liga=ligas[0];
+  var i=RK.ord==="favor"?0:1,k=RK.met;
+  var rows=R[RK.liga].filter(function(r){return r[k]&&r[k][0]!=null}).slice().sort(function(a,b){return (b[k][i]||0)-(a[k][i]||0)});
+  var mx=Math.max.apply(null,rows.map(function(r){return r[k][i]||0}).concat([1]));
+  var hoy={};(DATA.matches||[]).forEach(function(m){hoy[m.local]=1;hoy[m.visitante]=1});
+  var h='<div class="filters"><select data-rk="liga" aria-label="Liga">'+ligas.map(function(l){return '<option'+(l===RK.liga?' selected':'')+'>'+esc(l)+'</option>'}).join("")+'</select>'+
+    '<select data-rk="met" aria-label="Estadística">'+Object.keys(RK_M).map(function(m){return '<option value="'+m+'"'+(m===k?' selected':'')+'>'+RK_M[m]+'</option>'}).join("")+'</select>'+
+    '<select data-rk="ord" aria-label="Orden"><option value="favor"'+(i===0?' selected':'')+'>Los que más hacen</option><option value="contra"'+(i===1?' selected':'')+'>Los que más permiten</option></select></div>';
+  h+='<p style="color:var(--muted);font-size:12.5px;max-width:78ch;margin:8px 0">Promedio por partido en los últimos '+10+' partidos de cada equipo (local y visitante). <b>A favor</b> = lo que hace el equipo; <b>En contra</b> = lo que le hacen. Los equipos con partido próximo salen marcados con ●.</p>';
+  h+='<div class="tablewrap"><table><thead><tr><th>#</th><th>Equipo</th><th class="n">A favor</th><th class="n">En contra</th><th class="n">Partidos</th><th style="min-width:120px"></th></tr></thead><tbody>'+
+    rows.map(function(r,n){var v=r[k][i]||0;return '<tr><td class="n">'+(n+1)+'</td><td>'+esc(r.e)+(hoy[r.e]?' <span style="color:var(--accent)" title="Tiene partido próximo">●</span>':'')+'</td><td class="n"'+(i===0?' style="font-weight:700"':'')+'>'+num(r[k][0],1)+'</td><td class="n"'+(i===1?' style="font-weight:700"':'')+'>'+num(r[k][1],1)+'</td><td class="n">'+r.n+'</td><td><span class="gauge" style="width:100%"><i style="width:'+Math.round(100*v/mx)+'%"></i></span></td></tr>'}).join("")+'</tbody></table></div>';
+  return h}
+document.addEventListener("change",function(ev){var t=ev.target;if(t&&t.dataset&&t.dataset.rk){RK[t.dataset.rk]=t.value;render()}});
 
 function viewConsejos(){
   var L=(DATA.consejos||[]);
@@ -1734,7 +1758,7 @@ function render(){
   var v=document.getElementById("view");
   v.setAttribute("role","tabpanel");v.setAttribute("aria-labelledby","tab-"+TAB);
   if(!TABS.some(function(t){return t[0]===TAB}))TAB="hoy";
-  v.innerHTML=TAB==="hoy"?viewHoy():TAB==="picks"?viewPicks():TAB==="banca"?viewBanca():TAB==="partidos"?viewPartidos():TAB==="oportunidades"?viewOport():TAB==="tendencias"?viewTend():TAB==="consejos"?viewConsejos():TAB==="registro"?viewRegistro():viewHoy();
+  v.innerHTML=TAB==="hoy"?viewHoy():TAB==="picks"?viewPicks():TAB==="equipos"?viewEquipos():TAB==="banca"?viewBanca():TAB==="partidos"?viewPartidos():TAB==="oportunidades"?viewOport():TAB==="tendencias"?viewTend():TAB==="consejos"?viewConsejos():TAB==="registro"?viewRegistro():viewHoy();
   var e;
   if(e=document.getElementById("hf"))e.onchange=function(){HOYF.fecha=this.value;render()};
   if(e=document.getElementById("bk_ini"))e.onchange=function(){BANCA.inicial=this.value;saveBanca();render()};

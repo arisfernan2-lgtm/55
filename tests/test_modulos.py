@@ -249,3 +249,15 @@ def test_picks_de_hoy_filtra_ev_sospechoso_excluye_champions_y_arma_mensaje(tmp_
     o = ns["picks_de_hoy"]({"matches": ms}, ahora=ahora)
     assert [p["partido"] for p in o["picks"]] == ["C vs D", "A vs B", "G vs H"]          # A vs B cae a su otro consejo (el EV +40% es sospechoso); Champions y mañana tarde fuera
     assert o["picks"][1]["mercado"] == "Más de 1.5 goles" and "Máx. 5%" in o["mensaje"] and (tmp_path / "picks_hoy.json").exists()
+
+
+def test_ranking_equipos_y_ultimos5_con_remates_y_faltas():
+    ns = modulo("motor_55_contexto", FDUK_LEAGUES={"X1": "Liga X"}, M55_LIGA={})
+    h = liga_con_stats(efecto=.2, seed=3)
+    r = ns["ranking_equipos"](h)
+    assert "Liga X" in r and len(r["Liga X"]) >= 4
+    f = r["Liga X"][0]
+    assert f["tiros"][0] > 0 and f["faltas"][0] > 0 and f["tarj"][0] is not None and f["sot"][1] is not None
+    base = h.assign(date=ns["_m55_utc"](h["date"]))
+    u = ns["_m55_ult"](base, f["e"], base["date"].max() + pd.Timedelta(days=1))
+    assert u["filas"][0]["tiros"][0] is not None and u["filas"][0]["faltas"][1] is not None and u["prom"]["faltas"][0] is not None

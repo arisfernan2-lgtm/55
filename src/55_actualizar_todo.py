@@ -42,7 +42,7 @@ if _pm and analisis: analisis["peso_mercado"] = _pm
 _pp = _paso("Parámetros validados", lambda: optimizar_parametros(hist))   # k y umbrales probados fuera de muestra (caché 14 días)
 if _pp and analisis: analisis["parametros"] = _pp
 for _n, _f in [("Champions", agregar_champions), ("Motor 55 (contexto)", agregar_motor55), ("Equipos", agregar_equipos),
-               ("Perfil y consejos", agregar_perfil_y_consejos), ("Tendencias", agregar_tendencias), ("Duelo de fortalezas", agregar_duelo), ("Calibración de consejos", calibrar_consejos), ("AH y 1T", agregar_ah_ht)] + ([("Selecciones", agregar_selecciones)] if SELECCIONES else []) + [("Árbitros", agregar_arbitros), ("Casas y movimiento", agregar_casas), ("Últimos 5 partidos", agregar_ultimos5), ("Atajadas del portero", agregar_portero)]:
+               ("Perfil y consejos", agregar_perfil_y_consejos), ("Tendencias", agregar_tendencias), ("Duelo de fortalezas", agregar_duelo), ("Calibración de consejos", calibrar_consejos), ("AH y 1T", agregar_ah_ht)] + ([("Selecciones", agregar_selecciones)] if SELECCIONES else []) + [("Árbitros", agregar_arbitros), ("Casas y movimiento", agregar_casas), ("Últimos 5 partidos", agregar_ultimos5), ("Ranking de equipos", agregar_ranking_equipos), ("Atajadas del portero", agregar_portero)]:
     _a = _paso(_n, lambda f=_f: f(analisis, hist))
     if _a is not None: analisis = _a
 _a = _paso("Value Engine", lambda: agregar_value_engine_v52(analisis))

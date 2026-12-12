@@ -179,7 +179,7 @@ def agregar_motor55(analisis, hist, refrescar=False):
 # ── ÚLTIMOS 5 PARTIDOS CON ESTADÍSTICAS ──────────────────────────────────────────────────────────────────────────────────
 def _m55_base_stats(hist):
     h = hist.copy(); h["date"] = _m55_utc(h["date"])
-    cols = ["date", "home", "away", "goals_h", "goals_a", "league_code", "HC", "AC", "HST", "AST", "HY", "AY", "HR", "AR", "HS", "AS"]
+    cols = ["date", "home", "away", "goals_h", "goals_a", "league_code", "HC", "AC", "HST", "AST", "HY", "AY", "HR", "AR", "HS", "AS", "HF", "AF"]
     h = h.reindex(columns=cols)
     eu = _m55_europa(h); e = eu[eu["goals_h"].notna()].copy(); e["league_code"] = e["comp"] if "comp" in e else "UCL"; e = e.reindex(columns=cols)
     partes = [h, e]
@@ -196,14 +196,15 @@ def _m55_ult(base, equipo, fecha, n=5):
         loc = r.home == equipo; gf, gc = (r.goals_h, r.goals_a) if loc else (r.goals_a, r.goals_h)
         par = lambda a, b: (f(a if loc else b), f(b if loc else a))
         cf, cc = par(r.HC, r.AC); sf, sc = par(r.HST, r.AST); tf, tc = par(r.HY + r.HR if not (pd.isna(r.HY) or pd.isna(r.HR)) else np.nan, r.AY + r.AR if not (pd.isna(r.AY) or pd.isna(r.AR)) else np.nan)
+        rf, rc = par(r.HS, r.AS); ff, fc = par(r.HF, r.AF)
         filas.append({"fecha": r.date.strftime("%Y-%m-%d"), "sede": "L" if loc else "V", "rival": r.away if loc else r.home, "gf": int(gf), "gc": int(gc),
                       "res": "G" if gf > gc else ("E" if gf == gc else "P"), "comp": M55_LIGA.get(r.league_code, FDUK_LEAGUES.get(r.league_code, str(r.league_code))),
-                      "corn": [cf, cc], "sot": [sf, sc], "tarj": [tf, tc]})
+                      "corn": [cf, cc], "sot": [sf, sc], "tarj": [tf, tc], "tiros": [rf, rc], "faltas": [ff, fc]})
     def prom(k, i):
         v = [x[k][i] for x in filas if x[k][0] is not None and x[k][1] is not None]
         return round(float(np.mean(v)), 1) if len(v) >= 2 else None
     p = {"n": len(filas), "gf": round(float(np.mean([x["gf"] for x in filas])), 1) if filas else None, "gc": round(float(np.mean([x["gc"] for x in filas])), 1) if filas else None,
-         "n_stats": sum(1 for x in filas if x["corn"][0] is not None), "corn": [prom("corn", 0), prom("corn", 1)], "sot": [prom("sot", 0), prom("sot", 1)], "tarj": [prom("tarj", 0), prom("tarj", 1)]}
+         "n_stats": sum(1 for x in filas if x["corn"][0] is not None), "corn": [prom("corn", 0), prom("corn", 1)], "sot": [prom("sot", 0), prom("sot", 1)], "tarj": [prom("tarj", 0), prom("tarj", 1)], "tiros": [prom("tiros", 0), prom("tiros", 1)], "faltas": [prom("faltas", 0), prom("faltas", 1)]}
     return {"filas": filas[::-1], "prom": p}      # más reciente primero
 
 def agregar_ultimos5(analisis, hist, n=5):
@@ -215,6 +216,39 @@ def agregar_ultimos5(analisis, hist, n=5):
         except Exception:
             continue
     print(f" 📋 Últimos {n} partidos con estadísticas: {k} partidos")
+    return analisis
+
+RANK_CFG = {"n": 10, "dias": 75, "min_partidos": 5}
+
+def ranking_equipos(hist, n=None):
+    """Por liga y equipo: promedio (a favor / en contra) de remates, tiros a puerta, corners, tarjetas y faltas en sus últimos `n` partidos (local y visitante)."""
+    n = n or RANK_CFG["n"]; h = hist.copy(); h["date"] = _m55_utc(h["date"]); out = {}
+    corte = h["date"].max() - pd.Timedelta(days=RANK_CFG["dias"])
+    for code, g in h.groupby("league_code"):
+        g = g.sort_values("date"); filas = []
+        for e in sorted(set(g["home"]) | set(g["away"])):
+            d = g[((g["home"] == e) | (g["away"] == e))].tail(n)
+            if len(d) < RANK_CFG["min_partidos"] or d["date"].max() < corte:
+                continue
+            loc = (d["home"] == e).to_numpy()
+            def par(a, b):
+                f = np.where(loc, d[a], d[b]).astype(float); c = np.where(loc, d[b], d[a]).astype(float); return f, c
+            def av(x):
+                x = x[~np.isnan(x)]
+                return round(float(x.mean()), 1) if len(x) >= 3 else None
+            tf = par("HS", "AS"); sf = par("HST", "AST"); cf = par("HC", "AC"); ff = par("HF", "AF")
+            yh = (d["HY"].fillna(np.nan) + d["HR"].fillna(0)).to_numpy(float); ya = (d["AY"] + d["AR"].fillna(0)).to_numpy(float)
+            yf, yc = np.where(loc, yh, ya), np.where(loc, ya, yh)
+            fila = {"e": e, "n": int(len(d)), "tiros": [av(tf[0]), av(tf[1])], "sot": [av(sf[0]), av(sf[1])], "corn": [av(cf[0]), av(cf[1])], "tarj": [av(yf), av(yc)], "faltas": [av(ff[0]), av(ff[1])]}
+            if fila["tiros"][0] is not None:
+                filas.append(fila)
+        if filas:
+            out[M55_LIGA.get(code, FDUK_LEAGUES.get(code, str(code)))] = filas
+    return out
+
+def agregar_ranking_equipos(analisis, hist):
+    analisis["ranking_equipos"] = ranking_equipos(hist)
+    print(f" 📊 Ranking de equipos: {sum(len(v) for v in analisis['ranking_equipos'].values())} equipos en {len(analisis['ranking_equipos'])} ligas")
     return analisis
 
 print("✅ Motor 55 listo")
