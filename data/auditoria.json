@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-13 02:32",
- "n_consejos": 5093,
+ "generado": "2026-12-13 17:08",
+ "n_consejos": 5098,
  "n_alertas": 4,
  "estado": "4 tipos de alerta",
  "alertas": [
@@ -38,14 +38,14 @@
    "detalle": "El acierto de la liga cambió mucho de una semana a otra (puede ser azar con pocos partidos, o un dato malo).",
    "n": 1,
    "ejemplos": [
-    "Bundesliga: 77% → 92% (81 vs 12 cerrados)"
+    "Ligue 1: 69% → 84% (80 vs 19 cerrados)"
    ]
   },
   {
    "tipo": "muestra_pequena",
    "gravedad": "baja",
    "detalle": "Grupos con menos de 20 cerrados y acierto extremo: no son conclusiones.",
-   "n": 14,
+   "n": 13,
    "ejemplos": [
     "Ligue 1 · Resultado: 15/18",
     "Süper Lig (Turquía) · Resultado: 11/12",
