@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-12 20:02",
- "n_consejos": 4871,
- "n_alertas": 3,
- "estado": "3 tipos de alerta",
+ "generado": "2026-12-13 02:32",
+ "n_consejos": 5093,
+ "n_alertas": 4,
+ "estado": "4 tipos de alerta",
  "alertas": [
   {
    "tipo": "jugado_sin_liquidar",
@@ -20,7 +20,7 @@
    "tipo": "pendiente_sin_resultado",
    "gravedad": "media",
    "detalle": "Consejos pendientes con fecha pasada y el partido no aparece en el histórico (¿aplazado o fecha equivocada?).",
-   "n": 14,
+   "n": 32,
    "ejemplos": [
     "N1_20261206_Den Haag_Excelsior (2026-12-06)",
     "UCL_20261208_Roma_Sp Lisbon (2026-12-08)",
@@ -29,22 +29,31 @@
     "UCL_20261208_Aston Villa_Paris SG (2026-12-08)",
     "UCL_20261209_PSV Eindhoven_Ath Madrid (2026-12-09)",
     "SEL_20261209_Peru_Panama (2026-12-09)",
-    "UCL_20261208_Napoli_Club Brugge (2026-12-08)"
+    "UEL_20261210_Omonia_Celtic (2026-12-10)"
+   ]
+  },
+  {
+   "tipo": "cambio_brusco_de_acierto",
+   "gravedad": "media",
+   "detalle": "El acierto de la liga cambió mucho de una semana a otra (puede ser azar con pocos partidos, o un dato malo).",
+   "n": 1,
+   "ejemplos": [
+    "Bundesliga: 77% → 92% (81 vs 12 cerrados)"
    ]
   },
   {
    "tipo": "muestra_pequena",
    "gravedad": "baja",
    "detalle": "Grupos con menos de 20 cerrados y acierto extremo: no son conclusiones.",
-   "n": 13,
+   "n": 14,
    "ejemplos": [
-    "Ligue 1 · Resultado: 12/14",
+    "Ligue 1 · Resultado: 15/18",
     "Süper Lig (Turquía) · Resultado: 11/12",
     "2. Bundesliga · Tarjetas: 14/16",
     "Ligue 2 · Resultado: 4/5",
     "Serie A · Tarjetas: 13/15",
-    "Serie A · Resultado: 17/19",
     "Scottish Premiership · Goles: 16/17",
+    "Primeira Liga · Goles: 12/15",
     "Scottish Premiership · Resultado: 13/16"
    ]
   }
