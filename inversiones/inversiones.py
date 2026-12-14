@@ -45,7 +45,7 @@ PERFILES = {  # pesos de ejemplo, edítalos
 
 def descargar():
     import yfinance as yf
-    datos = yf.download(list(ACTIVOS) + ["COP=X"], period="10y", auto_adjust=True, progress=False)["Close"]
+    datos = yf.download(list(ACTIVOS) + ["COP=X"], period="10y", auto_adjust=True, progress=False, threads=False)["Close"]
     return datos
 
 def retornos_cop(diarios):
