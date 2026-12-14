@@ -51,6 +51,16 @@ jobs:
             git push
           fi
 
+      - name: Página de inversiones (site/inversiones)
+        continue-on-error: true   # si falla Yahoo, el tipster se publica igual
+        timeout-minutes: 10
+        working-directory: inversiones
+        run: |
+          pip install yfinance
+          python inversiones.py
+          mkdir -p ../site/inversiones
+          cp panel.html.out ../site/inversiones/index.html
+
       - name: Guardar el panel como archivo descargable
         uses: actions/upload-artifact@v4
         with:

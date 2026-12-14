@@ -96,10 +96,30 @@ def precios_cop(diarios):
             salida[t] = {"nombre": nombre, "precio": precio, "fecha": f"{s.index[-1]:%Y-%m-%d}"}
     return salida
 
-def panel(texto, precios):
+def datos_web(diarios, ret):
+    """Todo lo que la página necesita para graficar y calcular en el navegador."""
+    ult = ret.tail(MESES)
+    precios = precios_cop(diarios)
+    puntos = ranking(ret)
+    activos = {}
+    for t, p in precios.items():
+        if t not in puntos.index:
+            continue
+        dia = diarios[t].dropna()
+        if ACTIVOS[t][1] == "Internacional":
+            dia = (dia * diarios["COP=X"].ffill().reindex(dia.index)).dropna()
+        anio = dia[dia.index >= dia.index[-1] - pd.DateOffset(years=1)]
+        activos[t] = {**p, "mercado": ACTIVOS[t][1], "accion": ACTIVOS[t][2],
+                      "puntaje": round(float(puntos.puntaje[t])), "anual": float(puntos.anual[t]),
+                      "vol": float(puntos.vol[t]), "caida": float(puntos.caida[t]),
+                      "desde_max": float(anio.iloc[-1] / anio.max() - 1),
+                      "r": [None if pd.isna(x) else round(float(x), 6) for x in ult[t]]}
+    return {"meses": [f"{i:%Y-%m}" for i in ult.index], "activos": activos, "perfiles": PERFILES,
+            "cdt": CDT_EA, "comision": COMISION, "inflacion": INFLACION}
+
+def panel(datos):
     plantilla = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "panel.html"), encoding="utf-8").read()
-    datos = json.dumps({"informe": texto, "precios": precios}, ensure_ascii=False).replace("<", "\\u003c")
-    return plantilla.replace("__DATOS__", datos)
+    return plantilla.replace("__DATOS__", json.dumps(datos, ensure_ascii=False, allow_nan=False).replace("<", "\\u003c"))
 
 def informe(ret):
     if PERFIL not in PERFILES:
@@ -168,7 +188,8 @@ def informe(ret):
 
 if __name__ == "__main__":
     diarios = descargar()
-    texto = informe(retornos_cop(diarios))
+    ret = retornos_cop(diarios)
+    texto = informe(ret)
     open("informe.md", "w", encoding="utf-8").write(texto)
-    open("panel.html.out", "w", encoding="utf-8").write(panel(texto, precios_cop(diarios)))
+    open("panel.html.out", "w", encoding="utf-8").write(panel(datos_web(diarios, ret)))
     print(texto)
