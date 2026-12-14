@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-14 18:40",
+ "generado": "2026-12-14 21:14",
  "fecha_colombia": "2026-12-14",
  "n_picks": 3,
  "picks": [
@@ -19,21 +19,6 @@
    "tipo_cuota": "solo cuota mínima: compárala con tu casa"
   },
   {
-   "partido": "Atalanta vs Genoa",
-   "liga": "Serie A",
-   "fecha": "2026-12-14",
-   "hora_utc": "17:30",
-   "mercado": "Más de 1.5 goles",
-   "familia": "Goles",
-   "nivel": "Alta",
-   "prob": 0.797,
-   "cuota_min": 1.32,
-   "cuota_justa": 1.26,
-   "cuota_mercado": null,
-   "ev_pct": null,
-   "tipo_cuota": "solo cuota mínima: compárala con tu casa"
-  },
-  {
    "partido": "Espanol vs Celta",
    "liga": "La Liga",
    "fecha": "2026-12-14",
@@ -47,11 +32,26 @@
    "cuota_mercado": null,
    "ev_pct": null,
    "tipo_cuota": "solo cuota mínima: compárala con tu casa"
+  },
+  {
+   "partido": "Kifisia vs OFI Crete",
+   "liga": "Super League (Grecia)",
+   "fecha": "2026-12-14",
+   "hora_utc": "17:00",
+   "mercado": "Kifisia: más de 1.5 tarjetas",
+   "familia": "Tarjetas",
+   "nivel": "Alta",
+   "prob": 0.763,
+   "cuota_min": 1.38,
+   "cuota_justa": 1.31,
+   "cuota_mercado": null,
+   "ev_pct": null,
+   "tipo_cuota": "solo cuota mínima: compárala con tu casa"
   }
  ],
  "descartados": {
   "menos de 20 cerrados en ese mercado": 6,
-  "prob o nivel insuficiente": 26
+  "prob o nivel insuficiente": 24
  },
  "criterios": {
   "max": 3,
@@ -69,5 +69,5 @@
   ],
   "utc_madrugada": 5
  },
- "mensaje": "Picks de hoy:\n• Benfica vs Sp Braga (Primeira Liga · 20:15 UTC)\n  Benfica (empate no apuesta) · 83% · cuota mínima 1.26 (compárala con tu casa)\n• Atalanta vs Genoa (Serie A · 17:30 UTC)\n  Más de 1.5 goles · 80% · cuota mínima 1.32 (compárala con tu casa)\n• Espanol vs Celta (La Liga · 20:00 UTC)\n  Menos de 3.5 goles · 77% · cuota mínima 1.37 (compárala con tu casa)\nMáx. 5% de tu banca por apuesta. Es una probabilidad, no una garantía."
+ "mensaje": "Picks de hoy:\n• Benfica vs Sp Braga (Primeira Liga · 20:15 UTC)\n  Benfica (empate no apuesta) · 83% · cuota mínima 1.26 (compárala con tu casa)\n• Espanol vs Celta (La Liga · 20:00 UTC)\n  Menos de 3.5 goles · 77% · cuota mínima 1.37 (compárala con tu casa)\n• Kifisia vs OFI Crete (Super League (Grecia) · 17:00 UTC)\n  Kifisia: más de 1.5 tarjetas · 76% · cuota mínima 1.38 (compárala con tu casa)\nMáx. 5% de tu banca por apuesta. Es una probabilidad, no una garantía."
 }
