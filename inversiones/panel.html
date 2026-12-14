@@ -1,0 +1,43 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel de inversiones</title>
+<style>
+body{font:15px system-ui,sans-serif;background:#0f1115;color:#e8e8e8;max-width:820px;margin:auto;padding:16px}
+h1{font-size:22px}h2{font-size:18px;color:#4ade80;margin-top:28px}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid #2a2f3a;padding:5px;text-align:left}
+.t{overflow-x:auto}input,select,button,label.b{font:inherit;padding:8px;margin:3px 0;background:#1b1f27;color:inherit;border:1px solid #333a47;border-radius:6px}
+</style>
+<h2>Mis compras</h2>
+<p>Se guardan solo en este navegador. Exporta una copia para no perderlas.</p>
+<form id="f"><select id="a"></select> <input id="d" type="date" required>
+<input id="c" type="number" step="any" min="0" placeholder="Cantidad" required>
+<input id="p" type="number" step="any" min="0" placeholder="Total pagado en COP" required> <button>Guardar</button></form>
+<div class="t" id="compras"></div>
+<button id="exp">Exportar</button> <label class="b">Importar<input id="imp" type="file" accept=".json" hidden></label>
+<div id="inf"></div>
+<script>
+const D=__DATOS__,K="inversiones_compras",$=id=>document.getElementById(id);
+const cop=x=>"$"+Math.round(x).toLocaleString("es-CO");
+const el=(n,t)=>{const e=document.createElement(n);if(t!==undefined)e.textContent=t;return e};
+let compras=[];try{compras=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+const guardar=()=>{try{localStorage.setItem(K,JSON.stringify(compras))}catch(e){alert("No se pudo guardar: exporta tus compras")}};
+for(const[t,v]of Object.entries(D.precios)){const o=el("option",v.nombre);o.value=t;$("a").append(o)}
+function fila(tb,celdas,tag){const r=el("tr");celdas.forEach(c=>r.append(el(tag||"td",c)));tb.append(r);return r}
+function pintar(){
+ const tb=el("table");fila(tb,["Activo","Fecha","Cantidad","Pagado","Hoy","Ganancia",""],"th");let pag=0,hoy=0;
+ compras.forEach((c,i)=>{const v=D.precios[c.a],val=v?v.precio*c.c:null;
+  if(v){pag+=c.p;hoy+=val}
+  const r=fila(tb,[v?v.nombre:c.a,c.d,c.c,cop(c.p),v?cop(val):"sin precio",v?cop(val-c.p):"-"]);
+  const b=el("button","✕");b.onclick=()=>{compras.splice(i,1);guardar();pintar()};const td=el("td");td.append(b);r.append(td)});
+ $("compras").replaceChildren(tb,el("p","Total pagado "+cop(pag)+" · Vale hoy "+cop(hoy)+" · Ganancia "+cop(hoy-pag)))}
+$("f").onsubmit=e=>{e.preventDefault();compras.push({a:$("a").value,d:$("d").value,c:+$("c").value,p:+$("p").value});guardar();e.target.reset();pintar()};
+$("exp").onclick=()=>{const a=el("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(compras)],{type:"application/json"}));a.download="mis_compras.json";a.click()};
+$("imp").onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());
+ if(!Array.isArray(x)||!x.every(c=>c&&typeof c.a=="string"&&isFinite(c.c)&&isFinite(c.p)))throw 0;compras=x;guardar();pintar()}catch(err){alert("Archivo no válido")}};
+let tabla=null;
+for(const l of D.informe.split("\n")){
+ if(l.startsWith("|")){if(l.startsWith("|---"))continue;const c=l.split("|").slice(1,-1).map(s=>s.trim());
+  if(!tabla){tabla=el("table");const w=el("div");w.className="t";w.append(tabla);$("inf").append(w);fila(tabla,c,"th")}else fila(tabla,c);continue}
+ tabla=null;const m=l.match(/^(#+) (.*)/);
+ if(l)$("inf").append(el(m?"h"+m[1].length:"p",(m?m[2]:l).replaceAll("**","")))}
+pintar();
+</script></html>

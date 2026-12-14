@@ -1,4 +1,5 @@
 """Simulador de inversión mensual: mercado colombiano e internacional. Todo en COP."""
+import json
 import os
 import numpy as np
 import pandas as pd
@@ -7,6 +8,8 @@ APORTE = int(os.getenv("APORTE") or 200_000)
 PERFIL = os.getenv("PERFIL") or "moderado"
 CDT_EA = float(os.getenv("CDT_EA") or 9) / 100  # supuesto: cámbialo por la tasa que te ofrezcan
 MESES = 60
+COMISION = float(os.getenv("COMISION") or 0.5) / 100    # supuesto por compra
+INFLACION = float(os.getenv("INFLACION") or 5.5) / 100  # supuesto anual
 
 # ticker: (nombre, mercado, es_accion_individual)
 ACTIVOS = {
@@ -17,6 +20,22 @@ ACTIVOS = {
     "VOO": ("ETF S&P 500", "Internacional", False),
     "VXUS": ("ETF mundo sin EE. UU.", "Internacional", False),
     "BND": ("ETF bonos EE. UU.", "Internacional", False),
+    "CIBEST.CL": ("Grupo Cibest (Bancolombia)", "Nacional", True),
+    "GRUPOARGOS.CL": ("Grupo Argos", "Nacional", True),
+    "CEMARGOS.CL": ("Cementos Argos", "Nacional", True),
+    "GRUPOSURA.CL": ("Grupo Sura", "Nacional", True),
+    "CELSIA.CL": ("Celsia", "Nacional", True),
+    "MINEROS.CL": ("Mineros", "Nacional", True),
+    "AAPL": ("Apple", "Internacional", True),
+    "MSFT": ("Microsoft", "Internacional", True),
+    "NVDA": ("Nvidia", "Internacional", True),
+    "AMZN": ("Amazon", "Internacional", True),
+    "GOOGL": ("Google", "Internacional", True),
+    "KO": ("Coca-Cola", "Internacional", True),
+    "QQQ": ("ETF Nasdaq 100", "Internacional", False),
+    "VWO": ("ETF emergentes", "Internacional", False),
+    "GLD": ("ETF oro", "Internacional", False),
+    "BTC-USD": ("Bitcoin (referencia)", "Internacional", True),
 }
 PERFILES = {  # pesos de ejemplo, edítalos
     "conservador": {"CDT": .60, "BND": .15, "VOO": .15, "ICOLCAP.CL": .10},
@@ -45,11 +64,42 @@ def simular(serie, n=10_000, bloque=6, semilla=55):
     caminos = r[inicios[..., None] + np.arange(bloque)].reshape(n, MESES)
     saldo = np.zeros(n)
     for i in range(MESES):
-        saldo = (saldo + APORTE) * (1 + caminos[:, i])
+        saldo = (saldo + APORTE * (1 - COMISION)) * (1 + caminos[:, i])
     return saldo
 
 def cop(x):
     return "$" + f"{x:,.0f}".replace(",", ".")
+
+def ranking(ret):
+    """Puntaje 0-100 comparando los mismos 5 años; excluye activos con menos de 36 meses."""
+    filas = {}
+    for t in ACTIVOS:
+        s = ret[t].tail(MESES).dropna() if t in ret else []
+        if len(s) < 36:
+            continue
+        acum = pd.concat([pd.Series([1.0]), (1 + s).cumprod()])
+        filas[t] = {"anual": acum.iloc[-1] ** (12 / len(s)) - 1, "vol": s.std() * 12 ** .5,
+                    "caida": (acum / acum.cummax() - 1).min()}
+    d = pd.DataFrame.from_dict(filas, orient="index")
+    d["puntaje"] = 100 * (.4 * d.anual.rank(pct=True) + .3 * d.vol.rank(pct=True, ascending=False)
+                          + .3 * d.caida.rank(pct=True))
+    return d.sort_values("puntaje", ascending=False)
+
+def precios_cop(diarios):
+    """Último precio de cada activo, en COP, con su fecha."""
+    dolar = diarios["COP=X"].dropna().iloc[-1]
+    salida = {}
+    for t, (nombre, mercado, _) in ACTIVOS.items():
+        s = diarios[t].dropna() if t in diarios else []
+        if len(s):
+            precio = float(s.iloc[-1] * (dolar if mercado == "Internacional" else 1))
+            salida[t] = {"nombre": nombre, "precio": precio, "fecha": f"{s.index[-1]:%Y-%m-%d}"}
+    return salida
+
+def panel(texto, precios):
+    plantilla = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "panel.html"), encoding="utf-8").read()
+    datos = json.dumps({"informe": texto, "precios": precios}, ensure_ascii=False).replace("<", "\\u003c")
+    return plantilla.replace("__DATOS__", datos)
 
 def informe(ret):
     if PERFIL not in PERFILES:
@@ -76,6 +126,11 @@ def informe(ret):
     total = sum(pesos.values())
     pesos = {t: w / total for t, w in pesos.items()}
 
+    out += ["", "## Ranking (últimos 5 años)", "", "Puntaje relativo: 40% rentabilidad, 30% estabilidad, 30% menor caída.", "",
+            "| # | Activo | Mercado | Puntaje | Rent. anual |", "|---|---|---|---|---|"]
+    for i, (t, f) in enumerate(ranking(ret).iterrows(), 1):
+        out.append(f"| {i} | {ACTIVOS[t][0]} | {ACTIVOS[t][1]} | {f.puntaje:.0f} | {f.anual:.1%} |")
+
     out += ["", "## Cómo repartir el aporte (ejemplo)", "", "| Activo | % | Monto |", "|---|---|---|"]
     for t, w in pesos.items():
         nombre = ACTIVOS[t][0] if t in ACTIVOS else "CDT"
@@ -91,26 +146,29 @@ def informe(ret):
     port = cartera @ pd.Series(pesos)
     p10, p50, p90 = np.percentile(simular(port), [10, 50, 90])
     out += ["", "## Escenarios a 5 años", "", f"Pones en total: **{cop(APORTE*MESES)}**", "",
-            f"- Malo (percentil 10): {cop(p10)}", f"- Medio: {cop(p50)}", f"- Bueno (percentil 90): {cop(p90)}"]
+            f"- Malo (percentil 10): {cop(p10)}", f"- Medio: {cop(p50)}", f"- Bueno (percentil 90): {cop(p90)}",
+            f"- Medio en plata de hoy (inflación {INFLACION:.1%}): {cop(p50 / (1 + INFLACION) ** 5)}"]
 
     ult = port.tail(MESES)
     saldo = 0
     for x in ult:
-        saldo = (saldo + APORTE) * (1 + x)
+        saldo = (saldo + APORTE * (1 - COMISION)) * (1 + x)
     out += ["", f"## Backtest: aportando los últimos {len(ult)} meses", "",
             f"Puesto {cop(APORTE*len(ult))}, terminaría en **{cop(saldo)}**"]
     if "ICOLCAP.CL" in validos:
         ref = 0
         for x in ret["ICOLCAP.CL"].reindex(ult.index).fillna(0):
-            ref = (ref + APORTE) * (1 + x)
+            ref = (ref + APORTE * (1 - COMISION)) * (1 + x)
         out.append(f"Solo en iColcap: {cop(ref)}")
 
     out += ["", "## Avisos", ""] + [f"- {a}" for a in avisos]
-    out += ["- El pasado no garantiza el futuro; no descuenta comisiones, impuestos ni inflación.",
+    out += [f"- El pasado no garantiza el futuro; no descuenta impuestos. Comisión supuesta: {COMISION:.2%} por compra.",
             f"- CDT supuesto a {CDT_EA:.1%} E.A. Esto es para aprender, no es asesoría financiera."]
     return "\n".join(out)
 
 if __name__ == "__main__":
-    texto = informe(retornos_cop(descargar()))
+    diarios = descargar()
+    texto = informe(retornos_cop(diarios))
     open("informe.md", "w", encoding="utf-8").write(texto)
+    open("panel.html.out", "w", encoding="utf-8").write(panel(texto, precios_cop(diarios)))
     print(texto)

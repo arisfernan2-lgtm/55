@@ -1,5 +1,7 @@
 name: Sistema de inversiones
 on:
+  schedule:
+    - cron: "0 12 * * 1"  # lunes 07:00 Colombia
   workflow_dispatch:
     inputs:
       aporte:
@@ -13,6 +15,12 @@ on:
       cdt:
         description: Tasa CDT % E.A.
         default: "9"
+      comision:
+        description: Comisión % por compra
+        default: "0.5"
+      inflacion:
+        description: Inflación % anual
+        default: "5.5"
 permissions:
   contents: read
 jobs:
@@ -30,4 +38,12 @@ jobs:
           APORTE: ${{ inputs.aporte }}
           PERFIL: ${{ inputs.perfil }}
           CDT_EA: ${{ inputs.cdt }}
+          COMISION: ${{ inputs.comision }}
+          INFLACION: ${{ inputs.inflacion }}
       - run: cat inversiones/informe.md >> "$GITHUB_STEP_SUMMARY"
+      - run: mkdir -p site && cp inversiones/panel.html.out site/inversiones.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panel-inversiones
+          path: site/
+          retention-days: 14
