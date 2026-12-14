@@ -2,7 +2,7 @@
 <meta name="theme-color" content="#000000"><title>55 · Inversiones</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2322ff88'/><text x='32' y='45' font-family='Arial' font-weight='900' font-size='34' text-anchor='middle'>55</text></svg>">
 <style>
-*{box-sizing:border-box}body{margin:0 auto;max-width:900px;padding:16px;background:#000;color:#eee;font:15px system-ui,sans-serif}
+a{color:#00c2ff}*{box-sizing:border-box}body{margin:0 auto;max-width:900px;padding:16px;background:#000;color:#eee;font:15px system-ui,sans-serif}
 header{display:flex;gap:14px;align-items:center}.logo{font:900 34px/64px Arial;width:64px;height:64px;text-align:center;border-radius:16px;background:linear-gradient(135deg,#22ff88,#00c2ff);color:#000;box-shadow:0 0 28px #22ff8866}
 h1{margin:0;font-size:24px}h2{font-size:18px;color:#22ff88;margin:0 0 10px}small,.g{color:#8b929e}
 nav{display:flex;gap:8px;overflow-x:auto;position:sticky;top:0;background:#000;padding:10px 0}nav a{color:#eee;text-decoration:none;border:1px solid #262b33;border-radius:99px;padding:6px 12px;white-space:nowrap}
@@ -12,9 +12,16 @@ input,select,button,.b{font:inherit;background:#12161c;color:#eee;border:1px sol
 svg{width:100%;height:auto}.big{font-size:28px;font-weight:800;color:#22ff88}details{border-bottom:1px solid #1c2128;padding:8px 0}
 </style>
 <header><div class="logo">55</div><div><h1>Inversiones</h1><small id="fecha"></small></div></header>
-<nav><a href="#crece">Mi plata</a><a href="#meta">Meta</a><a href="#perf">Perfiles</a><a href="#act">Activos</a><a href="#alert">Alertas</a><a href="#mis">Compras</a><a href="#glos">Glosario</a></nav>
+<nav><a href="#donde">¿Dónde invierto?</a><a href="#crece">Mi plata</a><a href="#meta">Meta</a><a href="#perf">Perfiles</a><a href="#act">Activos</a><a href="#alert">Alertas</a><a href="#mis">Compras</a><a href="#glos">Glosario</a></nav>
+<section id="donde"><h2>¿Dónde invierto?</h2>
+<p><b>Aporte o monto mensual</b> = la plata que guardas cada mes para invertir. <b>CDT</b> = le prestas plata al banco por un tiempo fijo y te la devuelve con intereses.</p>
+<div class="t"><table><tr><th>App</th><th>Sirve para</th><th>Costo</th></tr>
+<tr><td><a href="https://trii.co">trii</a></td><td>Acciones y ETF</td><td>$14.875 por compra o venta (Colombia, hasta $5 M)<br>0,2% en EE. UU. + cambio de dólar</td></tr>
+<tr><td><a href="https://tyba.com.co">tyba</a></td><td>CDT y fondos (otros administran)</td><td>Fondos: aprox. 1,3% a 2% al año*</td></tr></table></div>
+<p>⚠️ En trii, $14.875 sobre una compra de $50.000 es casi el 30%. Con poco dinero, junta y haz menos compras, de una sola cosa cada vez.</p>
+<small>Consultado el 14/12/2026; confirma en la app. *Dato de un comparador, no de tyba. No es publicidad ni recomendación.</small></section>
 <section id="crece"><h2>Cómo crecería tu plata (5 años)</h2>
-<label>Aporte mensual <input id="ap" type="number" min="0" step="50000" value="200000"></label>
+<label>¿Cuánto guardas cada mes? <input id="ap" type="number" min="0" step="50000" value="200000"></label>
 <label>Perfil <select id="pf"></select></label><div id="g1"></div><p id="res"></p></section>
 <section id="meta"><h2>Calculadora de meta</h2><label>Quiero tener <input id="mt" type="number" min="0" step="1000000" value="50000000"></label> en 5 años<p id="rm"></p></section>
 <section id="perf"><h2>Comparador de perfiles</h2><div class="t" id="cmp"></div></section>
