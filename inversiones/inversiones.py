@@ -1,0 +1,116 @@
+"""Simulador de inversión mensual: mercado colombiano e internacional. Todo en COP."""
+import os
+import numpy as np
+import pandas as pd
+
+APORTE = int(os.getenv("APORTE") or 200_000)
+PERFIL = os.getenv("PERFIL") or "moderado"
+CDT_EA = float(os.getenv("CDT_EA") or 9) / 100  # supuesto: cámbialo por la tasa que te ofrezcan
+MESES = 60
+
+# ticker: (nombre, mercado, es_accion_individual)
+ACTIVOS = {
+    "ICOLCAP.CL": ("ETF iColcap", "Nacional", False),
+    "ECOPETROL.CL": ("Ecopetrol", "Nacional", True),
+    "ISA.CL": ("ISA", "Nacional", True),
+    "GEB.CL": ("Grupo Energía Bogotá", "Nacional", True),
+    "VOO": ("ETF S&P 500", "Internacional", False),
+    "VXUS": ("ETF mundo sin EE. UU.", "Internacional", False),
+    "BND": ("ETF bonos EE. UU.", "Internacional", False),
+}
+PERFILES = {  # pesos de ejemplo, edítalos
+    "conservador": {"CDT": .60, "BND": .15, "VOO": .15, "ICOLCAP.CL": .10},
+    "moderado": {"CDT": .25, "BND": .10, "VOO": .35, "VXUS": .10, "ICOLCAP.CL": .20},
+    "arriesgado": {"VOO": .40, "VXUS": .20, "ICOLCAP.CL": .20, "ECOPETROL.CL": .10, "ISA.CL": .10},
+}
+
+def descargar():
+    import yfinance as yf
+    datos = yf.download(list(ACTIVOS) + ["COP=X"], period="10y", auto_adjust=True, progress=False)["Close"]
+    return datos
+
+def retornos_cop(diarios):
+    m = diarios.ffill(limit=5).resample("ME").last()
+    m = m[m.index <= pd.Timestamp.today()]  # quita el mes incompleto
+    for t, (_, mercado, _) in ACTIVOS.items():
+        if t in m and mercado == "Internacional":
+            m[t] = m[t] * m["COP=X"]
+    return m.drop(columns="COP=X").pct_change(fill_method=None)
+
+def simular(serie, n=10_000, bloque=6, semilla=55):
+    """Monte Carlo por bloques sobre retornos históricos del portafolio."""
+    rng = np.random.default_rng(semilla)
+    r = serie.to_numpy()
+    inicios = rng.integers(0, len(r) - bloque + 1, (n, MESES // bloque))
+    caminos = r[inicios[..., None] + np.arange(bloque)].reshape(n, MESES)
+    saldo = np.zeros(n)
+    for i in range(MESES):
+        saldo = (saldo + APORTE) * (1 + caminos[:, i])
+    return saldo
+
+def cop(x):
+    return "$" + f"{x:,.0f}".replace(",", ".")
+
+def informe(ret):
+    if PERFIL not in PERFILES:
+        raise SystemExit(f"Perfil desconocido: {PERFIL}")
+    avisos = []
+    validos = [t for t in ACTIVOS if t in ret and ret[t].count() >= 36]
+    avisos += [f"Sin datos suficientes: {ACTIVOS[t][0]}" for t in ACTIVOS if t not in validos]
+
+    out = [f"# Informe de inversión ({PERFIL}, {cop(APORTE)}/mes)", "",
+           "## Mercados (histórico en COP)", "",
+           "| Activo | Mercado | Rent. anual | Volatilidad | Peor caída | Desde |", "|---|---|---|---|---|---|"]
+    for t in validos:
+        s = ret[t].dropna()
+        acum = pd.concat([pd.Series([1.0]), (1 + s).cumprod()])
+        anual = acum.iloc[-1] ** (12 / len(s)) - 1
+        caida = (acum / acum.cummax() - 1).min()
+        out.append(f"| {ACTIVOS[t][0]} | {ACTIVOS[t][1]} | {anual:.1%} | {s.std()*12**.5:.1%} | {caida:.1%} | {s.index[0]:%Y-%m} |")
+
+    pesos = PERFILES[PERFIL]
+    faltan = [t for t in pesos if t != "CDT" and t not in validos]
+    if faltan:
+        avisos.append("Se repartió el peso de lo que no tiene datos: " + ", ".join(faltan))
+    pesos = {t: w for t, w in pesos.items() if t not in faltan}
+    total = sum(pesos.values())
+    pesos = {t: w / total for t, w in pesos.items()}
+
+    out += ["", "## Cómo repartir el aporte (ejemplo)", "", "| Activo | % | Monto |", "|---|---|---|"]
+    for t, w in pesos.items():
+        nombre = ACTIVOS[t][0] if t in ACTIVOS else "CDT"
+        out.append(f"| {nombre} | {w:.0%} | {cop(w*APORTE)} |")
+        if t in ACTIVOS and ACTIVOS[t][2] and w > .20:
+            avisos.append(f"Concentración alta en {nombre}")
+
+    r = ret.copy()
+    r["CDT"] = (1 + CDT_EA) ** (1/12) - 1
+    cartera = r[list(pesos)].dropna()
+    if len(cartera) < 36:
+        raise SystemExit("Menos de 36 meses en común: no se puede simular.")
+    port = cartera @ pd.Series(pesos)
+    p10, p50, p90 = np.percentile(simular(port), [10, 50, 90])
+    out += ["", "## Escenarios a 5 años", "", f"Pones en total: **{cop(APORTE*MESES)}**", "",
+            f"- Malo (percentil 10): {cop(p10)}", f"- Medio: {cop(p50)}", f"- Bueno (percentil 90): {cop(p90)}"]
+
+    ult = port.tail(MESES)
+    saldo = 0
+    for x in ult:
+        saldo = (saldo + APORTE) * (1 + x)
+    out += ["", f"## Backtest: aportando los últimos {len(ult)} meses", "",
+            f"Puesto {cop(APORTE*len(ult))}, terminaría en **{cop(saldo)}**"]
+    if "ICOLCAP.CL" in validos:
+        ref = 0
+        for x in ret["ICOLCAP.CL"].reindex(ult.index).fillna(0):
+            ref = (ref + APORTE) * (1 + x)
+        out.append(f"Solo en iColcap: {cop(ref)}")
+
+    out += ["", "## Avisos", ""] + [f"- {a}" for a in avisos]
+    out += ["- El pasado no garantiza el futuro; no descuenta comisiones, impuestos ni inflación.",
+            f"- CDT supuesto a {CDT_EA:.1%} E.A. Esto es para aprender, no es asesoría financiera."]
+    return "\n".join(out)
+
+if __name__ == "__main__":
+    texto = informe(retornos_cop(descargar()))
+    open("informe.md", "w", encoding="utf-8").write(texto)
+    print(texto)

@@ -1,0 +1,33 @@
+name: Sistema de inversiones
+on:
+  workflow_dispatch:
+    inputs:
+      aporte:
+        description: Aporte mensual en COP
+        default: "200000"
+      perfil:
+        description: Perfil de riesgo
+        type: choice
+        options: [conservador, moderado, arriesgado]
+        default: moderado
+      cdt:
+        description: Tasa CDT % E.A.
+        default: "9"
+permissions:
+  contents: read
+jobs:
+  informe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas numpy yfinance
+      - run: python inversiones.py
+        working-directory: inversiones
+        env:
+          APORTE: ${{ inputs.aporte }}
+          PERFIL: ${{ inputs.perfil }}
+          CDT_EA: ${{ inputs.cdt }}
+      - run: cat inversiones/informe.md >> "$GITHUB_STEP_SUMMARY"
