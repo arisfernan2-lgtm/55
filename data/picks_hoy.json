@@ -1,58 +1,9 @@
 {
- "generado": "2026-12-13 17:08",
+ "generado": "2026-12-14 02:18",
  "fecha_colombia": "2026-12-13",
- "n_picks": 3,
- "picks": [
-  {
-   "partido": "Club Brugge vs Westerlo",
-   "liga": "Pro League (Bélgica)",
-   "fecha": "2026-12-13",
-   "hora_utc": "15:00",
-   "mercado": "Gana Club Brugge",
-   "familia": "Resultado",
-   "nivel": "Alta",
-   "prob": 0.821,
-   "cuota_min": 1.28,
-   "cuota_justa": 1.22,
-   "cuota_mercado": null,
-   "ev_pct": null,
-   "tipo_cuota": "solo cuota mínima: compárala con tu casa"
-  },
-  {
-   "partido": "Mechelen vs St. Gilloise",
-   "liga": "Pro League (Bélgica)",
-   "fecha": "2026-12-13",
-   "hora_utc": "17:30",
-   "mercado": "Más de 1.5 goles",
-   "familia": "Goles",
-   "nivel": "Alta",
-   "prob": 0.816,
-   "cuota_min": 1.29,
-   "cuota_justa": 1.23,
-   "cuota_mercado": null,
-   "ev_pct": null,
-   "tipo_cuota": "solo cuota mínima: compárala con tu casa"
-  },
-  {
-   "partido": "Rennes vs Monaco",
-   "liga": "Ligue 1",
-   "fecha": "2026-12-13",
-   "hora_utc": "16:15",
-   "mercado": "Más de 1.5 goles",
-   "familia": "Goles",
-   "nivel": "Alta",
-   "prob": 0.815,
-   "cuota_min": 1.29,
-   "cuota_justa": 1.23,
-   "cuota_mercado": null,
-   "ev_pct": null,
-   "tipo_cuota": "solo cuota mínima: compárala con tu casa"
-  }
- ],
- "descartados": {
-  "prob o nivel insuficiente": 149,
-  "menos de 20 cerrados en ese mercado": 29
- },
+ "n_picks": 0,
+ "picks": [],
+ "descartados": {},
  "criterios": {
   "max": 3,
   "prob_min": 0.7,
@@ -69,5 +20,5 @@
   ],
   "utc_madrugada": 5
  },
- "mensaje": "Picks de hoy:\n• Club Brugge vs Westerlo (Pro League (Bélgica) · 15:00 UTC)\n  Gana Club Brugge · 82% · cuota mínima 1.28 (compárala con tu casa)\n• Mechelen vs St. Gilloise (Pro League (Bélgica) · 17:30 UTC)\n  Más de 1.5 goles · 82% · cuota mínima 1.29 (compárala con tu casa)\n• Rennes vs Monaco (Ligue 1 · 16:15 UTC)\n  Más de 1.5 goles · 82% · cuota mínima 1.29 (compárala con tu casa)\nMáx. 5% de tu banca por apuesta. Es una probabilidad, no una garantía."
+ "mensaje": "Hoy no hay picks buenos. No apostar también es una decisión."
 }
