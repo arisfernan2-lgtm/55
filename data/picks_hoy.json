@@ -1,58 +1,9 @@
 {
- "generado": "2026-12-14 21:33",
+ "generado": "2026-12-15 01:02",
  "fecha_colombia": "2026-12-14",
- "n_picks": 3,
- "picks": [
-  {
-   "partido": "Benfica vs Sp Braga",
-   "liga": "Primeira Liga",
-   "fecha": "2026-12-14",
-   "hora_utc": "20:15",
-   "mercado": "Benfica (empate no apuesta)",
-   "familia": "Resultado",
-   "nivel": "Alta",
-   "prob": 0.831,
-   "cuota_min": 1.26,
-   "cuota_justa": 1.2,
-   "cuota_mercado": null,
-   "ev_pct": null,
-   "tipo_cuota": "solo cuota mínima: compárala con tu casa"
-  },
-  {
-   "partido": "Espanol vs Celta",
-   "liga": "La Liga",
-   "fecha": "2026-12-14",
-   "hora_utc": "20:00",
-   "mercado": "Menos de 3.5 goles",
-   "familia": "Tendencias",
-   "nivel": "Alta",
-   "prob": 0.768,
-   "cuota_min": 1.37,
-   "cuota_justa": 1.3,
-   "cuota_mercado": null,
-   "ev_pct": null,
-   "tipo_cuota": "solo cuota mínima: compárala con tu casa"
-  },
-  {
-   "partido": "Kifisia vs OFI Crete",
-   "liga": "Super League (Grecia)",
-   "fecha": "2026-12-14",
-   "hora_utc": "17:00",
-   "mercado": "Kifisia: más de 1.5 tarjetas",
-   "familia": "Tarjetas",
-   "nivel": "Alta",
-   "prob": 0.763,
-   "cuota_min": 1.38,
-   "cuota_justa": 1.31,
-   "cuota_mercado": null,
-   "ev_pct": null,
-   "tipo_cuota": "solo cuota mínima: compárala con tu casa"
-  }
- ],
- "descartados": {
-  "menos de 20 cerrados en ese mercado": 6,
-  "prob o nivel insuficiente": 24
- },
+ "n_picks": 0,
+ "picks": [],
+ "descartados": {},
  "criterios": {
   "max": 3,
   "prob_min": 0.7,
@@ -69,5 +20,5 @@
   ],
   "utc_madrugada": 5
  },
- "mensaje": "Picks de hoy:\n• Benfica vs Sp Braga (Primeira Liga · 20:15 UTC)\n  Benfica (empate no apuesta) · 83% · cuota mínima 1.26 (compárala con tu casa)\n• Espanol vs Celta (La Liga · 20:00 UTC)\n  Menos de 3.5 goles · 77% · cuota mínima 1.37 (compárala con tu casa)\n• Kifisia vs OFI Crete (Super League (Grecia) · 17:00 UTC)\n  Kifisia: más de 1.5 tarjetas · 76% · cuota mínima 1.38 (compárala con tu casa)\nMáx. 5% de tu banca por apuesta. Es una probabilidad, no una garantía."
+ "mensaje": "Hoy no hay picks buenos. No apostar también es una decisión."
 }

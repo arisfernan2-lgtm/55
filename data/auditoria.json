@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-14 21:33",
- "n_consejos": 5105,
+ "generado": "2026-12-15 01:02",
+ "n_consejos": 5154,
  "n_alertas": 3,
  "estado": "3 tipos de alerta",
  "alertas": [
@@ -8,22 +8,19 @@
    "tipo": "jugado_sin_liquidar",
    "gravedad": "alta",
    "detalle": "El partido ya está en el histórico pero sus consejos siguen pendientes (falta el dato del mercado, p. ej. corners/tarjetas).",
-   "n": 7,
+   "n": 4,
    "ejemplos": [
     "I1_20261206_Bologna_Roma (2026-12-06)",
     "P1_20261206_Sp Lisbon_Maritimo (2026-12-06)",
     "SP1_20261206_Alaves_Espanol (2026-12-06)",
-    "E1_20261211_Bolton_Wrexham (2026-12-11)",
-    "SP1_20261209_Vallecano_Ath Bilbao (2026-12-09)",
-    "P1_20261211_Academico Viseu_Arouca (2026-12-11)",
-    "SP1_20261211_Elche_Sevilla (2026-12-11)"
+    "SP1_20261209_Vallecano_Ath Bilbao (2026-12-09)"
    ]
   },
   {
    "tipo": "pendiente_sin_resultado",
    "gravedad": "media",
    "detalle": "Consejos pendientes con fecha pasada y el partido no aparece en el histórico (¿aplazado o fecha equivocada?).",
-   "n": 42,
+   "n": 32,
    "ejemplos": [
     "N1_20261206_Den Haag_Excelsior (2026-12-06)",
     "UCL_20261208_Roma_Sp Lisbon (2026-12-08)",
@@ -39,16 +36,16 @@
    "tipo": "muestra_pequena",
    "gravedad": "baja",
    "detalle": "Grupos con menos de 20 cerrados y acierto extremo: no son conclusiones.",
-   "n": 11,
+   "n": 14,
    "ejemplos": [
-    "Süper Lig (Turquía) · Resultado: 11/12",
-    "2. Bundesliga · Tarjetas: 14/16",
-    "Ligue 2 · Resultado: 4/5",
-    "Serie A · Tarjetas: 13/15",
-    "Scottish Premiership · Goles: 16/17",
-    "Scottish Premiership · Resultado: 13/16",
+    "Süper Lig (Turquía) · Resultado: 13/14",
+    "Scottish Premiership · Goles: 17/19",
+    "Scottish Premiership · Resultado: 14/17",
     "La Liga 2 · Resultado: 13/15",
-    "Super League (Grecia) · Corners: 12/15"
+    "Super League (Grecia) · Tiros a puerta: 14/17",
+    "Super League (Grecia) · Resultado: 11/11",
+    "Primeira Liga · Resultado: 8/8",
+    "Pro League (Bélgica) · Resultado: 8/9"
    ]
   }
  ]
