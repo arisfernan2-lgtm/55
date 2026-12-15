@@ -8,6 +8,4 @@ x = g(limit=2)
 f = next(k for k in x[0] if "fecha" in k)
 u = g(select=f"max({f})")
 d = list(u[0].values())[0]
-for k in x[0]:
-    if any(s in k for s in ("unidad", "subcuenta", "cuenta", "uca")):
-        g(select=f"distinct {k}", where=f"{f}='{d}'", limit=60)
+g(select="uca,subcuenta,descripcion,count(*),avg(tasa)", where=f"{f}='{d}' and nombre_unidad_de_captura='EMISIONES PUNTUALES Y RANGOS DE EMISION DE CDT'", group="uca,subcuenta,descripcion", limit=80)
