@@ -96,6 +96,33 @@ def precios_cop(diarios):
             salida[t] = {"nombre": nombre, "precio": precio, "fecha": f"{s.index[-1]:%Y-%m-%d}"}
     return salida
 
+def fichas():
+    """Datos de cada empresa o ETF según Yahoo. Lo que falte queda en None."""
+    import yfinance as yf
+    salida = {}
+    for t in ACTIVOS:
+        if t == "BTC-USD":
+            continue
+        ficha = {}
+        try:
+            tk = yf.Ticker(t)
+            h = tk.history(period="1y", auto_adjust=False)
+            if len(h) and "Dividends" in h:
+                precio, div = float(h["Close"].dropna().iloc[-1]), float(h["Dividends"].sum())
+                if 0 <= div / precio < .25:  # por encima suele ser error del dato
+                    ficha["dividendo"] = div / precio
+            if ACTIVOS[t][2]:
+                info = tk.info
+                for k, campo in (("margen", "profitMargins"), ("deuda", "debtToEquity"), ("per", "trailingPE")):
+                    x = info.get(campo)
+                    if isinstance(x, (int, float)) and np.isfinite(x):
+                        ficha[k] = float(x)
+        except Exception as e:
+            print(f"Ficha incompleta {t}: {type(e).__name__}")
+        salida[t] = ficha
+        print("ficha", t, {k: round(v, 3) for k, v in ficha.items()})
+    return salida
+
 def datos_web(diarios, ret):
     """Todo lo que la página necesita para graficar y calcular en el navegador."""
     ult = ret.tail(MESES)
@@ -191,5 +218,5 @@ if __name__ == "__main__":
     ret = retornos_cop(diarios)
     texto = informe(ret)
     open("informe.md", "w", encoding="utf-8").write(texto)
-    open("panel.html.out", "w", encoding="utf-8").write(panel(datos_web(diarios, ret)))
+    open("panel.html.out", "w", encoding="utf-8").write(panel({**datos_web(diarios, ret), "fichas": fichas()}))
     print(texto)

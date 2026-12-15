@@ -9,10 +9,10 @@ nav{display:flex;gap:8px;overflow-x:auto;position:sticky;top:0;background:#000;p
 section{background:#0b0d10;border:1px solid #1c2128;border-radius:16px;padding:14px;margin:14px 0;scroll-margin-top:60px}
 .t{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid #1c2128;padding:6px;text-align:left;white-space:nowrap}
 input,select,button,.b{font:inherit;background:#12161c;color:#eee;border:1px solid #2b323d;border-radius:8px;padding:8px;margin:3px 0;max-width:100%}button,.b{cursor:pointer;border-color:#22ff88}
-svg{width:100%;height:auto}.big{font-size:28px;font-weight:800;color:#22ff88}details{border-bottom:1px solid #1c2128;padding:8px 0}
+#fi td{white-space:normal}svg{width:100%;height:auto}.big{font-size:28px;font-weight:800;color:#22ff88}details{border-bottom:1px solid #1c2128;padding:8px 0}
 </style>
 <header><div class="logo">55</div><div><h1>Inversiones</h1><small id="fecha"></small></div></header>
-<nav><a href="#donde">¿Dónde invierto?</a><a href="#crece">Mi plata</a><a href="#meta">Meta</a><a href="#perf">Perfiles</a><a href="#act">Activos</a><a href="#alert">Alertas</a><a href="#mis">Compras</a><a href="#glos">Glosario</a></nav>
+<nav><a href="#donde">¿Dónde invierto?</a><a href="#crece">Mi plata</a><a href="#meta">Meta</a><a href="#perf">Perfiles</a><a href="#act">Activos</a><a href="#emp">Empresas</a><a href="#alert">Alertas</a><a href="#mis">Compras</a><a href="#glos">Glosario</a></nav>
 <section id="donde"><h2>¿Dónde invierto?</h2>
 <p><b>Aporte o monto mensual</b> = la plata que guardas cada mes para invertir. <b>CDT</b> = le prestas plata al banco por un tiempo fijo y te la devuelve con intereses.</p>
 <div class="t"><table><tr><th>App</th><th>Sirve para</th><th>Costo</th></tr>
@@ -22,10 +22,11 @@ svg{width:100%;height:auto}.big{font-size:28px;font-weight:800;color:#22ff88}det
 <small>Consultado el 14/12/2026; confirma en la app. *Dato de un comparador, no de tyba. No es publicidad ni recomendación.</small></section>
 <section id="crece"><h2>Cómo crecería tu plata (5 años)</h2>
 <label>¿Cuánto guardas cada mes? <input id="ap" type="number" min="0" step="50000" value="200000"></label>
-<label>Perfil <select id="pf"></select></label><div id="g1"></div><p id="res"></p></section>
+<label>Perfil <select id="pf"></select></label> <label>¿Con qué inviertes? <select id="ap_app"><option value="trii">trii</option><option value="tyba">tyba (fondos)</option><option value="otro">Otro (0,5%)</option></select></label><div id="g1"></div><p id="res"></p></section>
 <section id="meta"><h2>Calculadora de meta</h2><label>Quiero tener <input id="mt" type="number" min="0" step="1000000" value="50000000"></label> en 5 años<p id="rm"></p></section>
 <section id="perf"><h2>Comparador de perfiles</h2><div class="t" id="cmp"></div></section>
 <section id="act"><h2>Cómo va cada activo</h2><select id="sa"></select><div id="g2"></div><h2>Ranking</h2><div class="t" id="rk"></div></section>
+<section id="emp"><h2>Ficha de empresa</h2><select id="se"></select><div id="fi"></div></section>
 <section id="alert"><h2>Alertas</h2><div id="al"></div></section>
 <section id="mis"><h2>Mis compras</h2><small>Se guardan solo en este navegador. Exporta una copia.</small>
 <form id="f"><select id="a"></select> <input id="d" type="date" required> <input id="c" type="number" step="any" min="0" placeholder="Cantidad" required> <input id="p" type="number" step="any" min="0" placeholder="Total pagado COP" required> <button>Guardar</button></form>
@@ -50,26 +51,33 @@ function cartera(nombre){
  let w=Object.entries(D.perfiles[nombre]).filter(([t])=>t=="CDT"||A[t]);const tot=w.reduce((s,x)=>s+x[1],0),cdt=(1+D.cdt)**(1/12)-1,r=[];
  D.meses.forEach((_,i)=>{let s=0;for(const[t,p]of w){const v=t=="CDT"?cdt:A[t].r[i];if(v===null)return;s+=p/tot*v}r.push(s)});return r}
 const memo={};
+function costo(nombre){ // comisión mensual = fijo + pct * aporte
+ const app=$("ap_app").value;if(app=="otro")return{fijo:0,pct:D.comision};if(app=="tyba")return{fijo:0,pct:0};
+ const a=Math.max(0,+$("ap").value||0),w=Object.entries(D.perfiles[nombre]).filter(([t])=>t=="CDT"||A[t]),tot=w.reduce((s,x)=>s+x[1],0);let fijo=0,pct=0;
+ for(const[t,p]of w){if(t=="CDT")continue;const parte=p/tot;if(A[t].mercado=="Internacional")pct+=.002*parte;else if(a*parte>5e6)pct+=.0025*1.19*parte;else fijo+=14875}
+ return{fijo,pct}}
+const neto=(nombre,a)=>{const c=costo(nombre);return Math.max(0,a*(1-c.pct)-c.fijo)};
 function simular(nombre){ // Monte Carlo por bloques de 6 meses, con aporte de 1 peso
- if(memo[nombre])return memo[nombre];const r=cartera(nombre);if(r.length<36)return null;
+ const anual=$("ap_app").value=="tyba"?.0165:0,llave=nombre+anual;if(memo[llave])return memo[llave];const r=cartera(nombre);if(r.length<36)return null;
  let z=55;const rnd=()=>(z=(z*48271)%2147483647)/2147483647,N=3000,cam=[...Array(61)].map(()=>[]);
- for(let k=0;k<N;k++){let s=0,ini=0;cam[0].push(0);for(let m=0;m<60;m++){if(m%6==0)ini=Math.floor(rnd()*(r.length-5));s=(s+1-D.comision)*(1+r[ini+m%6]);cam[m+1].push(s)}}
+ for(let k=0;k<N;k++){let s=0,ini=0;cam[0].push(0);for(let m=0;m<60;m++){if(m%6==0)ini=Math.floor(rnd()*(r.length-5));s=(s+1)*(1+r[ini+m%6]-anual/12);cam[m+1].push(s)}}
  cam.forEach(c=>c.sort((a,b)=>a-b));let pico=1,v=1,caida=0;for(const x of r){v*=1+x;pico=Math.max(pico,v);caida=Math.min(caida,v/pico-1)}
- const q=p=>cam.map(c=>c[Math.floor(p*(N-1))]);return memo[nombre]={malo:q(.1),medio:q(.5),bueno:q(.9),caida}}
+ const q=p=>cam.map(c=>c[Math.floor(p*(N-1))]);return memo[llave]={malo:q(.1),medio:q(.5),bueno:q(.9),caida}}
 function crecer(){
  const a=Math.max(0,+$("ap").value||0),s=simular($("pf").value);
  if(!s){$("g1").textContent="Faltan datos para este perfil.";$("res").textContent="";$("rm").textContent="";return}
- const e=v=>v.map(x=>x*a);
+ const nom=$("pf").value,an=neto(nom,a),c=costo(nom),com=a-an;
+ const e=v=>v.map(x=>x*an);
  $("g1").innerHTML=grafica([{n:"Bueno",c:"#00c2ff",v:e(s.bueno)},{n:"Medio",c:"#22ff88",v:e(s.medio)},{n:"Malo",c:"#ff5566",v:e(s.malo)},{n:"Lo que pones",c:"#8b929e",v:s.medio.map((_,i)=>i*a)}],["Hoy","Año 5"],v=>"$"+(v/1e6).toFixed(1)+" M");
- $("res").textContent=`Pones ${cop(a*60)}. Malo ${cop(s.malo[60]*a)} · Medio ${cop(s.medio[60]*a)} · Bueno ${cop(s.bueno[60]*a)}. Medio en plata de hoy: ${cop(s.medio[60]*a/(1+D.inflacion)**5)}.`;
+ $("res").textContent=`Pones ${cop(a*60)}. Malo ${cop(s.malo[60]*an)} · Medio ${cop(s.medio[60]*an)} · Bueno ${cop(s.bueno[60]*an)}. Medio en plata de hoy: ${cop(s.medio[60]*an/(1+D.inflacion)**5)}. ${$("ap_app").value=="tyba"?"Se descuenta aprox. 1,65% anual de administración (dato aproximado; los fondos reales de tyba rinden distinto).":`Comisión este mes: ${cop(com)} (${pct(a?com/a:0)}).${com>a*.02?" Es alta: junta varios meses o compra menos cosas a la vez.":""}`}`;
  const m=Math.max(0,+$("mt").value||0);
- $("rm").replaceChildren(el("div",cop(m/s.medio[60])+" al mes"),el("small",`Escenario medio, perfil ${$("pf").value}. Para lograrlo también en el escenario malo: ${cop(m/s.malo[60])} al mes.`));
+ $("rm").replaceChildren(el("div",cop((m/s.medio[60]+c.fijo)/(1-c.pct))+" al mes"),el("small",`Escenario medio, perfil ${$("pf").value}. Para lograrlo también en el escenario malo: ${cop((m/s.malo[60]+c.fijo)/(1-c.pct))} al mes.`));
  $("rm").firstChild.className="big"}
 for(const n in D.perfiles)opt($("pf"),n,n);$("pf").value="moderado";
-["ap","mt","pf"].forEach(i=>$(i).oninput=crecer);
+["ap","mt","pf","ap_app"].forEach(i=>$(i).oninput=crecer);
 {const tb=el("table");fila(tb,["Perfil","Malo","Medio","Bueno","Peor caída"],"th");
- const pintarC=()=>{tb.replaceChildren(tb.firstChild);const m=Math.max(0,+$("ap").value||0);for(const n in D.perfiles){const s=simular(n);fila(tb,s?[n,cop(s.malo[60]*m),cop(s.medio[60]*m),cop(s.bueno[60]*m),pct(s.caida)]:[n,"sin datos","","",""])}};
- $("cmp").append(tb);pintarC();$("ap").addEventListener("input",pintarC)}
+ const pintarC=()=>{tb.replaceChildren(tb.firstChild);const m=Math.max(0,+$("ap").value||0);for(const n in D.perfiles){const s=simular(n);fila(tb,s?[n,cop(s.malo[60]*neto(n,m)),cop(s.medio[60]*neto(n,m)),cop(s.bueno[60]*neto(n,m)),pct(s.caida)]:[n,"sin datos","","",""])}};
+ $("cmp").append(tb);pintarC();$("ap").addEventListener("input",pintarC);$("ap_app").addEventListener("input",pintarC)}
 const orden=Object.keys(A).sort((a,b)=>A[b].puntaje-A[a].puntaje);
 {const tb=el("table");fila(tb,["#","Activo","Mercado","Puntaje","Rent. anual","Volatilidad","Peor caída"],"th");
  orden.forEach((t,i)=>{const v=A[t];fila(tb,[i+1,v.nombre,v.mercado,v.puntaje,pct(v.anual),pct(v.vol),pct(v.caida)]);opt($("sa"),t,v.nombre);opt($("a"),t,v.nombre)});$("rk").append(tb)}
@@ -77,6 +85,18 @@ function activo(){const v=A[$("sa").value];if(!v)return;const i0=v.r.findIndex(x
  v.r.slice(i0).forEach(x=>{s*=1+(x||0);serie.push(s)});
  $("g2").innerHTML=grafica([{n:"$100 invertidos, en pesos",c:"#22ff88",v:serie}],[D.meses[i0],D.meses.at(-1)],x=>"$"+Math.round(x))}
 $("sa").onchange=activo;activo();
+const QUE={"ECOPETROL.CL":"Petróleo y gas","ISA.CL":"Transmisión de energía y vías","GEB.CL":"Energía y gas","CIBEST.CL":"Banco (Bancolombia)","GRUPOARGOS.CL":"Holding de infraestructura","CEMARGOS.CL":"Cemento","GRUPOSURA.CL":"Holding financiero","CELSIA.CL":"Energía","MINEROS.CL":"Minería de oro","AAPL":"iPhone, computadores y servicios","MSFT":"Software y nube","NVDA":"Chips para IA y videojuegos","AMZN":"Comercio en línea y nube","GOOGL":"Buscador, YouTube y nube","KO":"Bebidas"};
+for(const t of orden)if(D.fichas[t])opt($("se"),t,A[t].nombre);
+function ficha(){const t=$("se").value,f=D.fichas[t]||{},v=A[t];if(!v)return;const tb=el("table"),nd="sin dato";
+ fila(tb,["Qué es",QUE[t]||"ETF: canasta de muchas inversiones"]);
+ if(v.accion){fila(tb,["¿Gana plata?",f.margen==null?nd:(f.margen>0?`Sí, le quedan ${(100*f.margen).toFixed(0)} de cada 100 vendidos`:"No, está perdiendo")]);
+  const banco=["CIBEST.CL","GRUPOSURA.CL"].includes(t);
+  fila(tb,["¿Debe mucho?",banco?"No se compara así en empresas financieras":f.deuda==null?nd:`${f.deuda<50?"Poco":f.deuda<150?"Medio":"Mucho"} (deuda = ${f.deuda.toFixed(0)}% de su patrimonio)`]);
+  fila(tb,["¿Está cara?",f.per==null||f.per<=0?nd:`${f.per<12?"Parece barata":f.per<=25?"Precio normal":"Parece cara"} (pagas ${f.per.toFixed(1)} por cada 1 de ganancia anual)`])}
+ fila(tb,["Dividendos, último año",f.dividendo==null?nd:`${pct(f.dividendo)} → unos ${cop(f.dividendo*1e6)} por cada $1.000.000, antes de impuestos`]);
+ fila(tb,["Riesgo",v.vol<.18?"🟢 Bajo":v.vol<.3?"🟡 Medio":"🔴 Alto"]);
+ $("fi").replaceChildren(tb,el("small","Datos de Yahoo, pueden tener errores. Los cortes son reglas simples y cambian según el sector."))}
+$("se").onchange=ficha;ficha();
 let compras=[];try{const x=JSON.parse(localStorage.getItem(K));if(Array.isArray(x))compras=x}catch(e){}
 const guardar=()=>{try{localStorage.setItem(K,JSON.stringify(compras))}catch(e){alert("No se pudo guardar: exporta tus compras")}};
 function alertas(){const l=[];
