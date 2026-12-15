@@ -12,7 +12,7 @@ input,select,button,.b{font:inherit;background:#12161c;color:#eee;border:1px sol
 #fi td{white-space:normal}svg{width:100%;height:auto}.big{font-size:28px;font-weight:800;color:#22ff88}details{border-bottom:1px solid #1c2128;padding:8px 0}
 </style>
 <header><div class="logo">55</div><div><h1>Inversiones</h1><small id="fecha"></small></div></header>
-<nav><a href="#donde">¿Dónde invierto?</a><a href="#crece">Mi plata</a><a href="#meta">Meta</a><a href="#perf">Perfiles</a><a href="#act">Activos</a><a href="#emp">Empresas</a><a href="#alert">Alertas</a><a href="#mis">Compras</a><a href="#glos">Glosario</a></nav>
+<nav><a href="#donde">¿Dónde invierto?</a><a href="#crece">Mi plata</a><a href="#meta">Meta</a><a href="#perf">Perfiles</a><a href="#act">Activos</a><a href="#emp">Empresas</a><a href="#not">Noticias</a><a href="#alert">Alertas</a><a href="#mis">Compras</a><a href="#glos">Glosario</a></nav>
 <section id="donde"><h2>¿Dónde invierto?</h2>
 <p><b>Aporte o monto mensual</b> = la plata que guardas cada mes para invertir. <b>CDT</b> = le prestas plata al banco por un tiempo fijo y te la devuelve con intereses.</p>
 <div class="t"><table><tr><th>App</th><th>Sirve para</th><th>Costo</th></tr>
@@ -22,11 +22,12 @@ input,select,button,.b{font:inherit;background:#12161c;color:#eee;border:1px sol
 <small>Consultado el 14/12/2026; confirma en la app. *Dato de un comparador, no de tyba. No es publicidad ni recomendación.</small></section>
 <section id="crece"><h2>Cómo crecería tu plata (5 años)</h2>
 <label>¿Cuánto guardas cada mes? <input id="ap" type="number" min="0" step="50000" value="200000"></label>
-<label>Perfil <select id="pf"></select></label> <label>¿Con qué inviertes? <select id="ap_app"><option value="trii">trii</option><option value="tyba">tyba (fondos)</option><option value="otro">Otro (0,5%)</option></select></label><div id="g1"></div><p id="res"></p></section>
+<label>Perfil <select id="pf"></select></label> <label>¿Con qué inviertes? <select id="ap_app"><option value="trii">trii</option><option value="tyba">tyba (fondos)</option><option value="otro">Otro (0,5%)</option></select></label><div id="g1"></div><p><small id="cdt"></small></p><p id="res"></p></section>
 <section id="meta"><h2>Calculadora de meta</h2><label>Quiero tener <input id="mt" type="number" min="0" step="1000000" value="50000000"></label> en 5 años<p id="rm"></p></section>
 <section id="perf"><h2>Comparador de perfiles</h2><div class="t" id="cmp"></div></section>
 <section id="act"><h2>Cómo va cada activo</h2><select id="sa"></select><div id="g2"></div><h2>Ranking</h2><div class="t" id="rk"></div></section>
 <section id="emp"><h2>Ficha de empresa</h2><select id="se"></select><div id="fi"></div></section>
+<section id="not"><h2>Noticias</h2><div id="nt"></div></section>
 <section id="alert"><h2>Alertas</h2><div id="al"></div></section>
 <section id="mis"><h2>Mis compras</h2><small>Se guardan solo en este navegador. Exporta una copia.</small>
 <form id="f"><select id="a"></select> <input id="d" type="date" required> <input id="c" type="number" step="any" min="0" placeholder="Cantidad" required> <input id="p" type="number" step="any" min="0" placeholder="Total pagado COP" required> <button>Guardar</button></form>
@@ -96,7 +97,12 @@ function ficha(){const t=$("se").value,f=D.fichas[t]||{},v=A[t];if(!v)return;con
  fila(tb,["Dividendos, último año",f.dividendo==null?nd:`${pct(f.dividendo)} → unos ${cop(f.dividendo*1e6)} por cada $1.000.000, antes de impuestos`]);
  fila(tb,["Riesgo",v.vol<.18?"🟢 Bajo":v.vol<.3?"🟡 Medio":"🔴 Alto"]);
  $("fi").replaceChildren(tb,el("small","Datos de Yahoo, pueden tener errores. Los cortes son reglas simples y cambian según el sector."))}
-$("se").onchange=ficha;ficha();
+function noticias(){const t=$("se").value,N=D.noticias||{},c=$("nt");c.replaceChildren();
+ for(const[titulo,l]of[[(A[t]||{}).nombre,N[t]],["Mercado colombiano",N._mercado]]){if(!titulo)continue;c.append(el("h3",titulo));
+  if(!l||!l.length){c.append(el("p","Sin noticias recientes."));continue}
+  for(const x of l){if(!/^https:/.test(x.url))continue;const p=el("p"),a=el("a",x.titulo);a.href=x.url;a.target="_blank";a.rel="noopener";p.append(a,el("small"," · "+x.fecha));c.append(p)}}
+ c.append(el("small","Titulares automáticos de Google Noticias sobre la empresa escogida en Empresas. No están verificados."))}
+$("se").onchange=()=>{ficha();noticias()};ficha();noticias();
 let compras=[];try{const x=JSON.parse(localStorage.getItem(K));if(Array.isArray(x))compras=x}catch(e){}
 const guardar=()=>{try{localStorage.setItem(K,JSON.stringify(compras))}catch(e){alert("No se pudo guardar: exporta tus compras")}};
 function alertas(){const l=[];
@@ -116,5 +122,6 @@ $("imp").onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text(
  if(!Array.isArray(x)||!x.every(c=>c&&typeof c.a=="string"&&isFinite(c.c)&&isFinite(c.p)))throw 0;compras=x;guardar();pintar()}catch(err){alert("Archivo no válido")}};
 for(const[t,d]of[["ETF","Fondo que se compra como una acción y reúne muchas empresas o bonos."],["Acción","Un pedacito de una empresa."],["CDT","Prestas plata a un banco por un plazo fijo a una tasa pactada."],["Bono","Préstamo a un gobierno o empresa que paga intereses."],["Bróker","El intermediario que compra y vende por ti."],["Volatilidad","Cuánto sube y baja el precio. Más volatilidad, más incertidumbre."],["Caída máxima","La peor bajada desde un punto alto hasta un punto bajo."],["Diversificar","No poner toda la plata en una sola cosa."],["Backtest","Probar una estrategia con datos pasados."],["Percentil 10 (escenario malo)","Solo 1 de cada 10 simulaciones termina peor."]]){const x=el("details");x.append(el("summary",t),el("p",d));$("glos").append(x)}
 $("fecha").textContent="Datos hasta "+Object.values(A).map(v=>v.fecha).sort().at(-1);
+$("cdt").textContent=D.cdt_fecha?`CDT: ${pct(D.cdt)} anual, promedio oficial a 360 días (Superfinanciera, corte ${D.cdt_fecha}). Tu banco puede ofrecer otra tasa.`:`CDT: ${pct(D.cdt)} anual (supuesto, no se pudo consultar la tasa oficial).`;
 crecer();pintar();
 </script></html>

@@ -123,6 +123,48 @@ def fichas():
         print("ficha", t, {k: round(v, 3) for k, v in ficha.items()})
     return salida
 
+def tasa_cdt():
+    """CDT a 360 días: promedio ponderado por monto, últimos 30 días (Superfinanciera, datos.gov.co)."""
+    import requests
+    url = "https://www.datos.gov.co/resource/axk9-g2nh.json"
+    base = "nombre_unidad_de_captura='EMISIONES PUNTUALES Y RANGOS DE EMISION DE CDT' and uca='1' and subcuenta='130'"
+    try:
+        def pedir(**p):
+            r = requests.get(url, params={"$" + k: v for k, v in p.items()}, timeout=90)
+            r.raise_for_status()
+            return r.json()[0]
+        fin = pd.Timestamp(pedir(select="max(fechacorte) as f", where=base)["f"])
+        desde = f"{fin - pd.Timedelta(days=30):%Y-%m-%dT00:00:00}"
+        x = pedir(select="sum(tasa*monto) as a, sum(monto) as b", where=f"{base} and tasa>0 and fechacorte>='{desde}'")
+        tasa = float(x["a"]) / float(x["b"]) / 100
+        if 0 < tasa < .4:
+            return tasa, f"{fin:%Y-%m-%d}"
+    except Exception as e:
+        print(f"Sin tasa de CDT oficial: {type(e).__name__}")
+    return None
+
+def noticias(n=3):
+    """Titulares recientes de Google Noticias: solo título, enlace y fecha."""
+    import requests
+    import xml.etree.ElementTree as ET
+    from email.utils import parsedate_to_datetime
+    salida = {}
+    consultas = {t: v[0].split(" (")[0] + " acción" for t, v in ACTIVOS.items() if v[2] and t != "BTC-USD"}
+    consultas["_mercado"] = "bolsa de valores de Colombia"
+    for t, q in consultas.items():
+        try:
+            r = requests.get("https://news.google.com/rss/search", timeout=30,
+                             params={"q": q + " when:14d", "hl": "es-419", "gl": "CO", "ceid": "CO:es-419"})
+            r.raise_for_status()
+            items = [{"titulo": i.findtext("title"), "url": i.findtext("link"),
+                      "fecha": f"{parsedate_to_datetime(i.findtext('pubDate')):%Y-%m-%d}"}
+                     for i in ET.fromstring(r.content).iter("item")]
+            salida[t] = sorted(items, key=lambda x: x["fecha"], reverse=True)[:n]
+        except Exception as e:
+            print(f"Sin noticias {t}: {type(e).__name__}")
+    print("noticias:", sum(len(v) for v in salida.values()))
+    return salida
+
 def datos_web(diarios, ret):
     """Todo lo que la página necesita para graficar y calcular en el navegador."""
     ult = ret.tail(MESES)
@@ -210,13 +252,17 @@ def informe(ret):
 
     out += ["", "## Avisos", ""] + [f"- {a}" for a in avisos]
     out += [f"- El pasado no garantiza el futuro; no descuenta impuestos. Comisión supuesta: {COMISION:.2%} por compra.",
-            f"- CDT supuesto a {CDT_EA:.1%} E.A. Esto es para aprender, no es asesoría financiera."]
+            f"- CDT a {CDT_EA:.1%} E.A. Esto es para aprender, no es asesoría financiera."]
     return "\n".join(out)
 
 if __name__ == "__main__":
     diarios = descargar()
     ret = retornos_cop(diarios)
+    oficial = None if os.getenv("CDT_EA") else tasa_cdt()
+    if oficial:
+        CDT_EA = oficial[0]
+    print("cdt:", round(CDT_EA, 4), oficial[1] if oficial else "supuesto")
     texto = informe(ret)
     open("informe.md", "w", encoding="utf-8").write(texto)
-    open("panel.html.out", "w", encoding="utf-8").write(panel({**datos_web(diarios, ret), "fichas": fichas()}))
+    open("panel.html.out", "w", encoding="utf-8").write(panel({**datos_web(diarios, ret), "fichas": fichas(), "noticias": noticias(), "cdt_fecha": oficial[1] if oficial else None}))
     print(texto)
