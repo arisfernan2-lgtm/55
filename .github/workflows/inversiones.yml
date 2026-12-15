@@ -7,20 +7,6 @@ on:
       aporte:
         description: Aporte mensual en COP
         default: "200000"
-      perfil:
-        description: Perfil de riesgo
-        type: choice
-        options: [conservador, moderado, arriesgado]
-        default: moderado
-      cdt:
-        description: Tasa CDT % E.A.
-        default: "9"
-      comision:
-        description: Comisión % por compra
-        default: "0.5"
-      inflacion:
-        description: Inflación % anual
-        default: "5.5"
 permissions:
   contents: read
 jobs:
@@ -36,10 +22,6 @@ jobs:
         working-directory: inversiones
         env:
           APORTE: ${{ inputs.aporte }}
-          PERFIL: ${{ inputs.perfil }}
-          CDT_EA: ${{ inputs.cdt }}
-          COMISION: ${{ inputs.comision }}
-          INFLACION: ${{ inputs.inflacion }}
       - run: cat inversiones/informe.md >> "$GITHUB_STEP_SUMMARY"
       - run: mkdir -p site && cp inversiones/panel.html.out site/inversiones.html
       - uses: actions/upload-artifact@v4
