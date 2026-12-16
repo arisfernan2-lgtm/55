@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-15 22:45",
+ "generado": "2026-12-16 04:56",
  "n_consejos": 5161,
- "n_alertas": 3,
- "estado": "3 tipos de alerta",
+ "n_alertas": 4,
+ "estado": "4 tipos de alerta",
  "alertas": [
   {
    "tipo": "jugado_sin_liquidar",
@@ -20,7 +20,7 @@
    "tipo": "pendiente_sin_resultado",
    "gravedad": "media",
    "detalle": "Consejos pendientes con fecha pasada y el partido no aparece en el histórico (¿aplazado o fecha equivocada?).",
-   "n": 32,
+   "n": 33,
    "ejemplos": [
     "N1_20261206_Den Haag_Excelsior (2026-12-06)",
     "UCL_20261208_Roma_Sp Lisbon (2026-12-08)",
@@ -30,6 +30,15 @@
     "UCL_20261209_PSV Eindhoven_Ath Madrid (2026-12-09)",
     "SEL_20261209_Peru_Panama (2026-12-09)",
     "UEL_20261210_Omonia_Celtic (2026-12-10)"
+   ]
+  },
+  {
+   "tipo": "cambio_brusco_de_acierto",
+   "gravedad": "media",
+   "detalle": "El acierto de la liga cambió mucho de una semana a otra (puede ser azar con pocos partidos, o un dato malo).",
+   "n": 1,
+   "ejemplos": [
+    "Champions League: 92% → 52% (12 vs 23 cerrados)"
    ]
   },
   {
