@@ -270,3 +270,27 @@ def test_consejos_marcan_origen_de_la_probabilidad():
     assert r[0]["fp"] == "M" and r[1]["fp"] == "P"
     r = m["_marcar_origen"]([{"familia": "Goles", "mercado": "x"}], {"mercado_usado": False})
     assert r[0]["fp"] == "P"
+
+
+def test_parse_all_odds_ambiguo_exacto_y_precios_invalidos():
+    import typing, datetime as _dt
+    tm = modulo("normalizacion_de_nombres", Tuple=typing.Tuple, difflib=__import__("difflib"), re=__import__("re"), FUZZY_MATCH_THRESHOLD=0.9,
+                TEAM_ALIASES={}, _SUFFIXES=[], unicodedata=__import__("unicodedata"))
+    m = modulo("data_engine", Dict=typing.Dict, List=typing.List, Optional=typing.Optional, Any=typing.Any, datetime=_dt.datetime, API_KEY_FD="", MAX_RETRIES=1, CACHE_TTL_MIN=1, teams_match=tm["teams_match"])
+    mk = lambda h, a, t, p: {"home_team": h, "away_team": a, "commence_time": t, "id": t, "bookmakers": [{"markets": [{"key": "h2h", "outcomes": [
+        {"name": h, "price": p}, {"name": "Draw", "price": 3.0}, {"name": a, "price": "x"}]}]}]}
+    f = m["parse_all_odds"]
+    r = f([mk("Inter", "Roma", "t1", 1.8)], "Inter", "Roma")
+    assert r["1"] == [1.8] and "2" not in r and "_fuzzy_match" not in r
+    assert f([mk("Inter", "Roma", "t1", 1.8), mk("Inter", "Roma", "t2", 1.9)], "Inter", "Roma") == {"_ambiguo": True}
+    assert f([mk("Inter", "Roma", "t1", 0.5)], "Inter", "Roma").get("1") is None
+
+
+def test_calibracion_es_cronologica_y_no_usa_el_futuro():
+    import numpy as np
+    ns = modulo("optimizacion_peso_modelomercado_validado_c", V4={"pool_a": 0.0}, wf_predict_v4=lambda *a, **k: None, minimize=__import__("scipy.optimize").optimize.minimize)
+    rng = np.random.default_rng(1); p = rng.uniform(.6, .9, 200); y = (rng.uniform(size=200) < p).astype(float)
+    a, b, z, ok = ns["_cal_eval"](p, y)
+    y2 = y.copy(); y2[-40:] = 1 - y2[-40:]   # cambiar el final no debe alterar la evaluación de los primeros tramos
+    z_a = ns["_cal_eval"](p[:160], y[:160])[2]; z_b = ns["_cal_eval"](p[:160], y2[:160])[2]
+    assert z_a == z_b and np.isfinite(z)

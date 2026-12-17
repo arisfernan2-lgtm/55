@@ -99,15 +99,20 @@ def _cal_fit(p, y, lam):
         return -np.sum(y * np.log(q) + (1 - y) * np.log(1 - q)) + lam * (t[0] ** 2 + (t[1] - 1) ** 2)
     r = minimize(f, [0.0, 1.0], method="Nelder-Mead", options={"xatol": 1e-4, "fatol": 1e-6, "maxiter": 400}); return float(r.x[0]), float(r.x[1])
 def _cal_eval(p, y):
-    """Validación cruzada: ¿la probabilidad ajustada predice mejor que la original? Devuelve (parámetros, z, aplica)."""
-    p = np.asarray(p, float); y = np.asarray(y, float); n = len(p); f = np.arange(n) % CAL_CFG["folds"]; q = np.zeros(n)
-    for k in range(CAL_CFG["folds"]):
-        tr, te = f != k, f == k
-        a, b = _cal_fit(p[tr], y[tr], CAL_CFG["lam"]); q[te] = _sg(a + b * _lg(p[te]))
+    """Validación CRONOLÓGICA (las filas deben venir ordenadas por fecha): el tramo k se predice con un ajuste hecho solo con tramos
+    anteriores (nunca con datos posteriores). El primer tramo solo entrena. Devuelve (a, b, z, aplica)."""
+    p = np.asarray(p, float); y = np.asarray(y, float); n = len(p); K = CAL_CFG["folds"]
+    f = np.minimum((np.arange(n) * K) // max(n, 1), K - 1); q = p.copy()
+    for k in range(1, K):
+        tr, te = f < k, f == k
+        if te.any() and tr.sum() >= 5:
+            a, b = _cal_fit(p[tr], y[tr], CAL_CFG["lam"]); q[te] = _sg(a + b * _lg(p[te]))
+    ev = f >= 1; ne = int(ev.sum())
     ll = lambda pp: -(y * np.log(np.clip(pp, 1e-6, 1)) + (1 - y) * np.log(np.clip(1 - pp, 1e-6, 1)))
-    d = ll(np.clip(p, 1e-6, 1 - 1e-6)) - ll(q); z = float(d.mean() / (d.std(ddof=1) / np.sqrt(n) + 1e-12))
+    d = (ll(np.clip(p, 1e-6, 1 - 1e-6)) - ll(q))[ev]
+    z = float(d.mean() / (d.std(ddof=1) / np.sqrt(ne) + 1e-12)) if ne > 1 else 0.0
     a, b = _cal_fit(p, y, CAL_CFG["lam"])
-    return a, b, z, bool(d.mean() > 0 and z >= CAL_CFG["z_min"])
+    return a, b, z, bool(ne > 1 and d.mean() > 0 and z >= CAL_CFG["z_min"])
 
 def _reconstruir_destacados(analisis):
     dest = []
@@ -120,7 +125,7 @@ def _reconstruir_destacados(analisis):
     dest.sort(key=lambda x: ({"Valor": 0, "Alta": 1}[x["nivel"]], -x["prob"])); analisis["consejos"] = dest[:40]
 
 def calibrar_consejos(analisis, hist=None):
-    db = _cargar(); C = [c for c in db.get("consejos", []) if c.get("resultado") in (0, 1) and c.get("prob") is not None]
+    db = _cargar(); C = sorted([c for c in db.get("consejos", []) if c.get("resultado") in (0, 1) and c.get("prob") is not None], key=lambda c: (c.get("fecha") or "", c.get("creado") or ""))
     res = {"n_total": len(C), "grupos": {}, "global": None, "ajustados": 0, "retirados": 0}
     if len(C) < CAL_CFG["n_min_global"]:
         res["motivo"] = f"aún hay {len(C)} consejos cerrados (hacen falta {CAL_CFG['n_min_global']}+): no se ajusta nada"; analisis["calibracion"] = res; print(" 🎯 Calibración:", res["motivo"]); return analisis

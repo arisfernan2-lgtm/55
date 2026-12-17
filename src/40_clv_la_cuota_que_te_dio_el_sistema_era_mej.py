@@ -1,7 +1,8 @@
 # ═══════════════════════════════════════════════════════════
 # CELDA 52 — CLV: ¿LA CUOTA QUE TE DIO EL SISTEMA ERA MEJOR QUE LA DE CIERRE?
 # ═══════════════════════════════════════════════════════════
-# CLV = cuota que tomaste ÷ cuota justa de cierre − 1. Si en promedio es positivo, estás comprando más barato que el mercado
+# Dos métricas distintas: CLV de precio (clv_precio_pct) = cuota tomada ÷ cuota de cierre − 1; EV contra cierre (clv_pct, nombre heredado) = cuota tomada × prob. de cierre sin margen − 1.
+# (Antes: CLV = cuota que tomaste ÷ cuota justa de cierre − 1.) Si en promedio es positivo, estás comprando más barato que el mercado
 # final (el mercado más informado). Es la mejor señal de ventaja real y se ve con ~100-200 apuestas, antes que con las ganancias.
 # Flujo: (1) registrar_clv(analisis) al correr la celda 29 · (2) liquidar_clv(hist) cuando terminen los partidos.
 # Usa el mismo archivo de Drive que los boletos y los consejos.

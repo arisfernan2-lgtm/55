@@ -49,6 +49,10 @@ def run_analysis_v2(save_to_db: bool = True, calibration_lookup=None):
             probs = simulate(lh, la)
             odds_lists = parse_all_odds(odds_raw, home, away) if odds_raw else {}
             fuzzy = odds_lists.pop("_fuzzy_match", False)
+            odds_lists.pop("_evento", None)
+            if odds_lists.pop("_ambiguo", False):   # más de un evento plausible: no se usan cuotas para recomendar
+                print(f"   ⚠️ {home} vs {away}: evento ambiguo en la fuente de cuotas, se omiten sus cuotas")
+                odds_lists = {}
             bets = detect_ev_bets_v2(probs, odds_lists)
 
             conf_h = team_confidence(df_hist, home)

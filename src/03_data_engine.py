@@ -144,15 +144,20 @@ def parse_all_odds(raw: list, home: str, away: str) -> Dict[str, List[float]]:
     TODAS las cuotas por casa de apuestas y mercado, para poder calcular
     fair odds (quitando el margen) en el Value Engine.
     """
-    game, fuzzy = None, False
+    # Se evalúan local y visitante en conjunto. Prioridad: exacto > aproximado. Si hay más de un evento plausible
+    # (distinta hora de inicio) en el mejor nivel, es AMBIGUO y no se usan sus cuotas.
+    exactos, aprox = [], []
     for g in raw:
-        ok, is_fuzzy = teams_match(g.get("home_team", ""), home)
-        ok2, _ = teams_match(g.get("away_team", ""), away)
+        ok, f1 = teams_match(g.get("home_team", ""), home)
+        ok2, f2 = teams_match(g.get("away_team", ""), away)
         if ok and ok2:
-            game, fuzzy = g, is_fuzzy
-            break
-    if not game:
+            (aprox if (f1 or f2) else exactos).append(g)
+    cand, fuzzy = (exactos, False) if exactos else (aprox, True)
+    if not cand:
         return {}
+    if len({c.get("commence_time") for c in cand}) > 1:
+        return {"_ambiguo": True}
+    game = cand[0]
     home_api, away_api = game.get("home_team", ""), game.get("away_team", "")
     out: Dict[str, List[float]] = {}
     for bm in game.get("bookmakers", []):
@@ -160,7 +165,12 @@ def parse_all_odds(raw: list, home: str, away: str) -> Dict[str, List[float]]:
             k = mkt["key"]
             for o in mkt.get("outcomes", []):
                 name = o["name"].lower().strip()
-                price = float(o.get("price", 1.0))
+                try:
+                    price = float(o.get("price"))
+                except (TypeError, ValueError):
+                    continue
+                if not (1.01 <= price <= 1000):   # cuota nula, no numérica o fuera de rango: se descarta
+                    continue
                 point = o.get("point", None)
                 if k == "h2h":
                     key_ = "1" if o["name"] == home_api else ("2" if o["name"] == away_api else "X" if "draw" in name else None)
@@ -174,6 +184,8 @@ def parse_all_odds(raw: list, home: str, away: str) -> Dict[str, List[float]]:
                     out.setdefault(key_, []).append(price)
     if fuzzy:
         out["_fuzzy_match"] = True
+    out["_evento"] = {"id": game.get("id"), "inicio": game.get("commence_time"), "local_api": home_api, "visitante_api": away_api,
+                      "actualizado": [bm.get("last_update") for bm in game.get("bookmakers", []) if bm.get("last_update")][:1]}
     return out
 
 print("✅ Data Engine listo")

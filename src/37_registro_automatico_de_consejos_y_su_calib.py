@@ -105,7 +105,7 @@ def roi_mercado(db, hist):
         if cuota is None:
             continue
         filas.append({"mercado": nom, "liga": c.get("liga", ""), "origen": c.get("origen", ""), "profit": (cuota - 1) if c["resultado"] == 1 else -1.0})
-    out = {"n_total": len(filas), "nota": "Cuota de cierre promedio del mercado, stake plano de 1. Solo 1X2 y Over/Under 2.5 (los demás mercados no tienen precio en la fuente)."}
+    out = {"n_total": len(filas), "tipo": "simulacion", "nota": "SIMULACIÓN, no ROI ejecutado: usa la cuota de cierre PROMEDIO de football-data, que quizá nadie pudo tomar (no hay casa, hora ni stake reales). Stake plano de 1 unidad; ganada = cuota-1, perdida = -1; las pendientes, anuladas y pushes no cuentan. Solo 1X2 y Over/Under 2.5."}
     if len(filas) < ROI_MERCADO_CFG["min_n"]:
         out["estado"] = "POCOS DATOS"; return out
     d = pd.DataFrame(filas); out["estado"] = "OK"; out["global"] = _roi_resumen(d["profit"])
