@@ -1024,7 +1024,7 @@ function viewPicks(){
     return '<article class="pkcard"><div class="pkhead"><span>'+esc(m.hora||"")+(m.hora?" · ":"")+esc(m.fecha)+' · '+esc(m.liga)+'</span><span class="pill '+(x.nivel==="Alta"||x.nivel==="Valor"?"good":"warn")+'">'+esc(x.nivel)+'</span></div>'+
       '<div class="pkteams">'+esc(m.local)+' <i>vs</i> '+esc(m.visitante)+'</div>'+
       '<div class="pkmain"><div class="pkring" style="--p:'+p+'"><b>'+p+'</b></div><div class="pkpick">'+esc(x.mercado)+'<small>'+esc(x.familia||"")+'</small></div></div>'+
-      '<div class="pkodds"><span>Cuota mínima <b>'+(x.cuota_min!=null?num(x.cuota_min,2):"—")+'</b></span>'+pkEV(m,x)+'</div>'+
+      '<div class="pkodds" title="'+esc(x.prob_origen||"")+'"><span style="color:var(--muted)">'+(x.fp==="M"?"Prob. de mercado":x.fp==="P"?"Prob. del modelo":"")+'</span><span>Cuota mínima <b>'+(x.cuota_min!=null?num(x.cuota_min,2):"—")+'</b></span>'+pkEV(m,x)+'</div>'+
       '<div class="pkchips">'+pkChips(m,x)+'</div></article>'}).join("")+'</div>';
   if(list.length>PK.n)h+='<div style="text-align:center;margin:14px"><button class="btn ghost" data-pkmas="1">Ver más ('+(list.length-PK.n)+')</button></div>';
   return h;

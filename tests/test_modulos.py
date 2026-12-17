@@ -261,3 +261,12 @@ def test_ranking_equipos_y_ultimos5_con_remates_y_faltas():
     base = h.assign(date=ns["_m55_utc"](h["date"]))
     u = ns["_m55_ult"](base, f["e"], base["date"].max() + pd.Timedelta(days=1))
     assert u["filas"][0]["tiros"][0] is not None and u["filas"][0]["faltas"][1] is not None and u["prom"]["faltas"][0] is not None
+
+
+def test_consejos_marcan_origen_de_la_probabilidad():
+    m = modulo("consejos_por_partido")
+    mm = {"mercado_usado": True}
+    r = m["_marcar_origen"]([{"familia": "Goles", "mercado": "x"}, {"familia": "Corners", "mercado": "y"}], mm)
+    assert r[0]["fp"] == "M" and r[1]["fp"] == "P"
+    r = m["_marcar_origen"]([{"familia": "Goles", "mercado": "x"}], {"mercado_usado": False})
+    assert r[0]["fp"] == "P"

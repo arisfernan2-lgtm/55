@@ -25,6 +25,26 @@ def _consejo(mercado, familia, p, por_que, hr=None, n_ok=True, conf_ok=True, spe
     return {"mercado": mercado, "familia": familia, "prob": round(p, 3), "cuota_justa": round(1 / p, 2), "cuota_min": round(1 / pm, 2),
             "nivel": nivel, "por_que": por_que, "spec": spec}
 
+_FAM_PERFIL = ("corner", "tarjeta", "remate", "tiro", "falta", "puerta")
+
+
+def _marcar_origen(res: list, mm: dict) -> list:
+    """Etiqueta de dónde sale cada probabilidad (solo informativa, no cambia ningún número):
+    'M' = cuota de mercado sin margen (el modelo propio pesa pool_a, hoy 0 %) · 'P' = modelo propio (perfil por sede, sin cuotas)."""
+    pa = (globals().get("V4") or {}).get("pool_a", 0.0)
+    for x in res:
+        fam = (x.get("familia") or "").lower()
+        if any(k in fam for k in _FAM_PERFIL):
+            x["fp"] = "P"; x["prob_origen"] = "modelo propio (sin cuotas)"
+        elif mm.get("mercado_usado") and pa < 1:
+            x["fp"] = "M"; x["prob_origen"] = f"mercado sin margen (modelo propio pesa {pa*100:.0f}%)"
+        else:
+            x["fp"] = "P"; x["prob_origen"] = "modelo propio (sin cuotas)"
+        if mm.get("prob_modelo_puro") is not None and x["fp"] == "M":
+            x["prob_modelo_puro"] = mm["prob_modelo_puro"]
+    return res
+
+
 def consejos_partido(mm: dict, perfil: dict) -> list:
     """
     Arma las ideas del partido a partir de lo que ya calculó el modelo y del perfil por sede. NO hay cuotas reales para casi
@@ -109,7 +129,7 @@ def consejos_partido(mm: dict, perfil: dict) -> list:
         res.append(x); fam[x["familia"]] = fam.get(x["familia"], 0) + 1
         if len(res) >= CONSEJO_CFG["max_por_partido"]:
             break
-    return res
+    return _marcar_origen(res, mm)
 
 def agregar_perfil_y_consejos(analisis: dict, history: pd.DataFrame) -> dict:
     """Añade a cada partido el perfil por sede y los consejos; y arma la lista global de consejos destacados."""

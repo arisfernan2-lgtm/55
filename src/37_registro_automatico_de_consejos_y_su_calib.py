@@ -62,7 +62,7 @@ def registrar_consejos(analisis: dict, niveles=("Alta", "Valor", "Media"), desde
                 db["consejos"].append({"creado": datetime.now().strftime("%Y-%m-%d %H:%M"), "match_id": mm["id"], "fecha": mm["fecha"], "partido": mm["partido"],
                                        "local": mm["local"], "visitante": mm["visitante"], "liga": mm["liga"], "mercado": x["mercado"], "familia": x["familia"],
                                        "nivel": x["nivel"], "prob": x.get("prob_cruda", x["prob"]), "cuota_justa": x["cuota_justa"], "cuota_min": x["cuota_min"], "spec": x["spec"],
-                                       "resultado": None, "detalle": "", "origen": origen})
+                                       "resultado": None, "detalle": "", "origen": origen, "fp": x.get("fp")})
                 ya.add((mm["id"], x["mercado"])); n += 1
     _guardar(db)
     print(f" 📝 {n} consejos nuevos registrados (total guardados: {len(db['consejos'])})")
