@@ -1,27 +1,9 @@
 {
- "generado": "2026-12-16 20:09",
- "fecha_colombia": "2026-12-16",
- "n_picks": 1,
- "picks": [
-  {
-   "partido": "Atromitos vs AEK",
-   "liga": "Super League (Grecia)",
-   "fecha": "2026-12-16",
-   "hora_utc": "17:00",
-   "mercado": "AEK (empate no apuesta)",
-   "familia": "Resultado",
-   "nivel": "Alta",
-   "prob": 0.822,
-   "cuota_min": 1.28,
-   "cuota_justa": 1.22,
-   "cuota_mercado": null,
-   "ev_pct": null,
-   "tipo_cuota": "solo cuota mínima: compárala con tu casa"
-  }
- ],
- "descartados": {
-  "prob o nivel insuficiente": 3
- },
+ "generado": "2026-12-17 09:23",
+ "fecha_colombia": "2026-12-17",
+ "n_picks": 0,
+ "picks": [],
+ "descartados": {},
  "criterios": {
   "max": 3,
   "prob_min": 0.7,
@@ -38,5 +20,5 @@
   ],
   "utc_madrugada": 5
  },
- "mensaje": "Picks de hoy:\n• Atromitos vs AEK (Super League (Grecia) · 17:00 UTC)\n  AEK (empate no apuesta) · 82% · cuota mínima 1.28 (compárala con tu casa)\nMáx. 5% de tu banca por apuesta. Es una probabilidad, no una garantía."
+ "mensaje": "Hoy no hay picks buenos. No apostar también es una decisión."
 }

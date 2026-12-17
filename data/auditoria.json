@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-16 20:09",
+ "generado": "2026-12-17 09:23",
  "n_consejos": 5161,
- "n_alertas": 4,
- "estado": "4 tipos de alerta",
+ "n_alertas": 3,
+ "estado": "3 tipos de alerta",
  "alertas": [
   {
    "tipo": "jugado_sin_liquidar",
@@ -33,15 +33,6 @@
    ]
   },
   {
-   "tipo": "cambio_brusco_de_acierto",
-   "gravedad": "media",
-   "detalle": "El acierto de la liga cambió mucho de una semana a otra (puede ser azar con pocos partidos, o un dato malo).",
-   "n": 1,
-   "ejemplos": [
-    "Champions League: 92% → 52% (12 vs 23 cerrados)"
-   ]
-  },
-  {
    "tipo": "muestra_pequena",
    "gravedad": "baja",
    "detalle": "Grupos con menos de 20 cerrados y acierto extremo: no son conclusiones.",
@@ -52,7 +43,7 @@
     "Scottish Premiership · Resultado: 14/17",
     "La Liga 2 · Resultado: 13/15",
     "Super League (Grecia) · Tiros a puerta: 14/17",
-    "Super League (Grecia) · Resultado: 11/11",
+    "Super League (Grecia) · Resultado: 12/12",
     "Primeira Liga · Resultado: 8/8",
     "Pro League (Bélgica) · Resultado: 8/9"
    ]
