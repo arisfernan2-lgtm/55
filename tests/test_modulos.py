@@ -248,7 +248,7 @@ def test_picks_de_hoy_filtra_ev_sospechoso_excluye_champions_y_arma_mensaje(tmp_
           {"fecha": "2026-12-12", "hora": "17:00", "liga": "Liga", "partido": "I vs J", "consejos": [c("Más de 1.5 goles", .95, sp={"tipo": "total"})], "apuestas": []}]
     o = ns["picks_de_hoy"]({"matches": ms}, ahora=ahora)
     assert [p["partido"] for p in o["picks"]] == ["C vs D", "A vs B", "G vs H"]          # A vs B cae a su otro consejo (el EV +40% es sospechoso); Champions y mañana tarde fuera
-    assert o["picks"][1]["mercado"] == "Más de 1.5 goles" and "Máx. 5%" in o["mensaje"] and (tmp_path / "picks_hoy.json").exists()
+    assert o["picks"][1]["mercado"] == "Más de 1.5 goles" and "Stake sugerido" in o["mensaje"] and all(x["stake_pct"] <= 5 for x in o["picks"]) and sum(x["stake_pct"] for x in o["picks"]) <= 6.001 and (tmp_path / "picks_hoy.json").exists()
 
 
 def test_ranking_equipos_y_ultimos5_con_remates_y_faltas():
@@ -294,3 +294,14 @@ def test_calibracion_es_cronologica_y_no_usa_el_futuro():
     y2 = y.copy(); y2[-40:] = 1 - y2[-40:]   # cambiar el final no debe alterar la evaluación de los primeros tramos
     z_a = ns["_cal_eval"](p[:160], y[:160])[2]; z_b = ns["_cal_eval"](p[:160], y2[:160])[2]
     assert z_a == z_b and np.isfinite(z)
+
+
+def test_stakes_respetan_tope_diario_y_roi_por_bloques():
+    import numpy as np, pandas as pd
+    ns = modulo("picks_de_hoy_para_el_agente")
+    r = ns["asignar_stakes"]([{} for _ in range(5)]); assert abs(sum(x["stake_pct"] for x in r) - 6.0) < 0.05
+    r3 = ns["asignar_stakes"]([{} for _ in range(2)]); assert r3[0]["stake_pct"] == 2.0
+    m = modulo("registro_automatico_de_consejos_y_su_calib", ROI_MERCADO_CFG={"semilla": 1, "boot": 500, "min_n": 5}, pd=pd, np=np)
+    x = [1.0, 1.0, 1.0, -1.0, -1.0, -1.0] * 5
+    a = m["_roi_resumen"](x); b = m["_roi_resumen"](x, [i // 3 for i in range(30)])
+    assert b["n_partidos"] == 10 and (b["ic_hi"] - b["ic_lo"]) >= (a["ic_hi"] - a["ic_lo"]) - 1e-9

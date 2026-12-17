@@ -2,7 +2,8 @@
 # PICKS DE HOY — lista ya filtrada para el agente (Hermes/Telegram): data/picks_hoy.json
 # Los criterios viven AQUÍ (no en el prompt del agente), así quedan auditados y versionados.
 # ════════════════════════════════════════════════════════
-PICKS_CFG = {"max": 3, "prob_min": 0.70, "niveles": ("Alta", "Valor"), "min_cerrados": 20, "ev_min": 3.0, "ev_max": 25.0, "excluir_ligas": ("Champions League", "Europa League"), "utc_madrugada": 5}
+PICKS_CFG = {"max": 3, "prob_min": 0.70, "niveles": ("Alta", "Valor"), "min_cerrados": 20, "ev_min": 3.0, "ev_max": 25.0, "excluir_ligas": ("Champions League", "Europa League"), "utc_madrugada": 5,
+             "stake_base_pct": 2.0, "stake_max_pick_pct": 5.0, "tope_diario_pct": 6.0, "max_por_liga": 2}
 _EV_NOMBRE = {("resultado", "1"): "1X2 Local", ("resultado", "X"): "1X2 Empate", ("resultado", "2"): "1X2 Visitante"}
 
 def _ev_de(mm, x):
@@ -12,6 +13,14 @@ def _ev_de(mm, x):
         if n and a.get("mercado") == n:
             return a
     return None
+
+def asignar_stakes(sel):
+    """Stake sugerido (% de banca) por pick, con tope por pick y tope diario acumulado: si la suma lo supera, se reescala proporcionalmente."""
+    base = min(PICKS_CFG["stake_base_pct"], PICKS_CFG["stake_max_pick_pct"])
+    tot = base * len(sel); f = min(1.0, PICKS_CFG["tope_diario_pct"] / tot) if tot else 1.0
+    for p in sel:
+        p["stake_pct"] = round(base * f, 2)
+    return sel
 
 def picks_de_hoy(analisis, ruta=None, ahora=None):
     import json as _j, os as _o
@@ -56,13 +65,20 @@ def picks_de_hoy(analisis, ruta=None, ahora=None):
                          "prob": round(x["prob"], 3), "cuota_min": x.get("cuota_min"), "cuota_justa": x.get("cuota_justa"),
                          "cuota_mercado": a.get("cuota") if a else None, "ev_pct": round(a["ev_pct"], 1) if a else None,
                          "tipo_cuota": "mercado real (con EV)" if a else "solo cuota mínima: compárala con tu casa"})
-    cand.sort(key=lambda p: -p["prob"]); sel = cand[:PICKS_CFG["max"]]
+    cand.sort(key=lambda p: -p["prob"]); sel, por_liga = [], {}
+    for p in cand:   # un pick por partido (ya) y máximo por liga: evita concentrar el riesgo
+        if len(sel) >= PICKS_CFG["max"]:
+            break
+        if por_liga.get(p["liga"], 0) >= PICKS_CFG["max_por_liga"]:
+            no("tope de picks por liga"); continue
+        por_liga[p["liga"]] = por_liga.get(p["liga"], 0) + 1; sel.append(p)
+    sel = asignar_stakes(sel)
     if sel:
         lin = []
         for p in sel:
             cu = f"cuota mercado {p['cuota_mercado']} · EV {p['ev_pct']:+.1f}%" if p["ev_pct"] is not None else f"cuota mínima {p['cuota_min']} (compárala con tu casa)"
             lin.append(f"• {p['partido']} ({p['liga']}{(' · ' + p['hora_utc'] + ' UTC') if p['hora_utc'] else ''})\n  {p['mercado']} · {p['prob']*100:.0f}% · {cu}")
-        msg = "Picks de hoy:\n" + "\n".join(lin) + "\nMáx. 5% de tu banca por apuesta. Es una probabilidad, no una garantía."
+        msg = "Picks de hoy:\n" + "\n".join(lin) + f"\nStake sugerido {sel[0]['stake_pct']}% de tu banca por pick (tope del día {PICKS_CFG['tope_diario_pct']}% en total). Es una probabilidad, no una garantía."
     else:
         msg = "Hoy no hay picks buenos. No apostar también es una decisión."
     out = {"generado": datetime.now().strftime("%Y-%m-%d %H:%M"), "fecha_colombia": hoy_col, "n_picks": len(sel), "picks": sel, "descartados": desc,

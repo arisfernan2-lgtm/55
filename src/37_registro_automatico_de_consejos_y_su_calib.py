@@ -62,7 +62,7 @@ def registrar_consejos(analisis: dict, niveles=("Alta", "Valor", "Media"), desde
                 db["consejos"].append({"creado": datetime.now().strftime("%Y-%m-%d %H:%M"), "match_id": mm["id"], "fecha": mm["fecha"], "partido": mm["partido"],
                                        "local": mm["local"], "visitante": mm["visitante"], "liga": mm["liga"], "mercado": x["mercado"], "familia": x["familia"],
                                        "nivel": x["nivel"], "prob": x.get("prob_cruda", x["prob"]), "cuota_justa": x["cuota_justa"], "cuota_min": x["cuota_min"], "spec": x["spec"],
-                                       "resultado": None, "detalle": "", "origen": origen, "fp": x.get("fp")})
+                                       "resultado": None, "detalle": "", "origen": origen, "fp": x.get("fp"), "vr": version_reglas()})
                 ya.add((mm["id"], x["mercado"])); n += 1
     _guardar(db)
     print(f" 📝 {n} consejos nuevos registrados (total guardados: {len(db['consejos'])})")
@@ -73,6 +73,13 @@ ROI_MERCADO_CFG = {"boot": 2000, "semilla": 55, "min_n": 20}
 _ROI_COLS = {"1": ("AvgCH", "AvgH", "B365H"), "X": ("AvgCD", "AvgD", "B365D"), "2": ("AvgCA", "AvgA", "B365A"),
              "over": ("AvgC>2.5", "Avg>2.5", "B365>2.5"), "under": ("AvgC<2.5", "Avg<2.5", "B365<2.5")}
 
+def version_reglas():
+    """Hash corto de los parámetros que deciden qué se recomienda: permite medir el rendimiento antes y después de cada cambio de reglas."""
+    import hashlib, json as _js
+    cfg = {"V4": {k: v for k, v in (globals().get("V4") or {}).items() if isinstance(v, (int, float, str, bool))},
+           "CONSEJO": {k: v for k, v in (globals().get("CONSEJO_CFG") or {}).items() if isinstance(v, (int, float, str, bool))}}
+    return hashlib.sha1(_js.dumps(cfg, sort_keys=True).encode()).hexdigest()[:8]
+
 def _mercado_con_cuota(spec):
     """Solo líneas con precio directo en football-data: 1X2 simple y Over/Under 2.5 de goles totales."""
     if spec.get("tipo") == "resultado" and spec.get("res") in ("1", "X", "2"):
@@ -81,10 +88,17 @@ def _mercado_con_cuota(spec):
         return spec["op"], "Más de 2.5 goles" if spec["op"] == "over" else "Menos de 2.5 goles"
     return None, None
 
-def _roi_resumen(profits):
+def _roi_resumen(profits, bloques=None):
+    """ROI medio e intervalo bootstrap 95%. Con `bloques` (id de partido por fila) se remuestrean PARTIDOS completos: las líneas de un mismo
+    partido no son evidencia independiente, y tratarlas así estrecharía el intervalo."""
     x = np.asarray(profits, float); n = len(x)
-    rng = np.random.default_rng(ROI_MERCADO_CFG["semilla"]); m = rng.choice(x, (ROI_MERCADO_CFG["boot"], n)).mean(axis=1)
-    return {"n": int(n), "acierto": round(float((x > 0).mean()), 4), "roi": round(float(x.mean()), 4),
+    rng = np.random.default_rng(ROI_MERCADO_CFG["semilla"])
+    if bloques is None:
+        m = rng.choice(x, (ROI_MERCADO_CFG["boot"], n)).mean(axis=1); nb = n
+    else:
+        g = pd.DataFrame({"b": list(bloques), "x": x}).groupby("b")["x"].agg(["sum", "count"]); S = g["sum"].to_numpy(float); N = g["count"].to_numpy(float); nb = len(g)
+        idx = rng.integers(0, nb, (ROI_MERCADO_CFG["boot"], nb)); m = S[idx].sum(axis=1) / N[idx].sum(axis=1)
+    return {"n": int(n), "n_partidos": int(nb), "acierto": round(float((x > 0).mean()), 4), "roi": round(float(x.mean()), 4),
             "ic_lo": round(float(np.percentile(m, 2.5)), 4), "ic_hi": round(float(np.percentile(m, 97.5)), 4),
             "p_perdida": round(float((m <= 0).mean()), 3)}
 
@@ -104,13 +118,13 @@ def roi_mercado(db, hist):
         cuota = next((float(r[col]) for col in _ROI_COLS[k] if col in r and r[col] is not None and not pd.isna(r[col]) and float(r[col]) > 1), None)
         if cuota is None:
             continue
-        filas.append({"mercado": nom, "liga": c.get("liga", ""), "origen": c.get("origen", ""), "profit": (cuota - 1) if c["resultado"] == 1 else -1.0})
-    out = {"n_total": len(filas), "tipo": "simulacion", "nota": "SIMULACIÓN, no ROI ejecutado: usa la cuota de cierre PROMEDIO de football-data, que quizá nadie pudo tomar (no hay casa, hora ni stake reales). Stake plano de 1 unidad; ganada = cuota-1, perdida = -1; las pendientes, anuladas y pushes no cuentan. Solo 1X2 y Over/Under 2.5."}
+        filas.append({"mid": c.get("match_id") or f"s{len(filas)}", "mercado": nom, "liga": c.get("liga", ""), "origen": c.get("origen", ""), "profit": (cuota - 1) if c["resultado"] == 1 else -1.0})
+    out = {"n_total": len(filas), "tipo": "simulacion", "nota": "SIMULACIÓN, no ROI ejecutado: usa la cuota de cierre PROMEDIO de football-data, que quizá nadie pudo tomar (no hay casa, hora ni stake reales). Intervalo por partidos (no por líneas sueltas). Stake plano de 1 unidad; ganada = cuota-1, perdida = -1; las pendientes, anuladas y pushes no cuentan. Solo 1X2 y Over/Under 2.5."}
     if len(filas) < ROI_MERCADO_CFG["min_n"]:
         out["estado"] = "POCOS DATOS"; return out
-    d = pd.DataFrame(filas); out["estado"] = "OK"; out["global"] = _roi_resumen(d["profit"])
-    out["por_mercado"] = {m: _roi_resumen(g["profit"]) for m, g in d.groupby("mercado") if len(g) >= 8}
-    out["por_liga"] = {l: _roi_resumen(g["profit"]) for l, g in d.groupby("liga") if len(g) >= 15}
+    d = pd.DataFrame(filas); out["estado"] = "OK"; out["global"] = _roi_resumen(d["profit"], d["mid"])
+    out["por_mercado"] = {m: _roi_resumen(g["profit"], g["mid"]) for m, g in d.groupby("mercado") if len(g) >= 8}
+    out["por_liga"] = {l: _roi_resumen(g["profit"], g["mid"]) for l, g in d.groupby("liga") if len(g) >= 15}
     return out
 
 def liquidar_consejos(hist: pd.DataFrame, usar_champions=True):
@@ -206,15 +220,17 @@ def armar_registro(ultimos=60):
                         "por_nivel": [], "por_familia": [], "ultimos": []},
            "boletos": []}
     cer = [c for c in C if c["resultado"] in (0, 1)]; out["consejos"]["cerrados"] = len(cer)
-    def grupos(key):
-        res = []
-        for k in sorted({c[key] for c in cer}):
-            g = [c for c in cer if c[key] == k]; ok = np.mean([c["resultado"] == 1 for c in g]); pr = np.mean([c["prob"] for c in g])
+    def grupos(key, base=None):
+        base = cer if base is None else base; res = []
+        for k in sorted({c[key] for c in base}):
+            g = [c for c in base if c[key] == k]; ok = np.mean([c["resultado"] == 1 for c in g]); pr = np.mean([c["prob"] for c in g])
             rj = np.mean([(c["cuota_justa"] - 1) if c["resultado"] == 1 else -1 for c in g])
             res.append({"grupo": k, "n": len(g), "acierto": round(float(ok), 4), "prob_dicha": round(float(pr), 4), "roi_justa": round(float(rj), 4)})
         return res
     out["consejos"]["roi_mercado"] = db.get("roi_mercado")
     out["consejos"]["por_nivel"] = grupos("nivel"); out["consejos"]["por_familia"] = grupos("familia"); out["consejos"]["por_liga"] = grupos("liga")
+    ext = [{**c, "_mes": str(c.get("fecha", ""))[:7] or "s/f", "_orig": {"M": "mercado sin margen", "P": "modelo propio"}.get(c.get("fp"), "sin etiqueta"), "_vr": c.get("vr") or "antes de versionar"} for c in cer]
+    out["consejos"]["por_mes"] = grupos("_mes", ext); out["consejos"]["por_origen_prob"] = grupos("_orig", ext); out["consejos"]["por_version_reglas"] = grupos("_vr", ext)
     # lista para la sección "Consejos por liga y mercado": cerrados de las últimas 3 semanas + todos los pendientes (compacta, para que el panel no pese)
     lim = (pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=21)).strftime("%Y-%m-%d")
     lis = [c for c in C if c["resultado"] is None or c["fecha"] >= lim]

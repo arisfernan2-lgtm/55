@@ -1672,7 +1672,7 @@ function viewRegistro(){
   h+='<section><h2>Consejos del sistema ('+C.total+')</h2><div class="kv"><span>Cerrados</span><b>'+C.cerrados+'</b></div><div class="kv"><span>Pendientes</span><b>'+C.pendientes+'</b></div><div class="kv"><span>Anulados</span><b>'+C.anulados+'</b></div>';
   if(C.cerrados){h+='<div class="kv"><span>Acierto real vs probabilidad dicha</span><b>'+pct(C.acierto)+' vs '+pct(C.prob_dicha)+'</b></div>'+
     (C.cerrados<100?'<div class="notice">Solo '+C.cerrados+' consejos cerrados: con tan pocos, el porcentaje tiene un error de ±'+Math.round(100/Math.sqrt(C.cerrados))+' puntos. Sigue registrando antes de sacar conclusiones.</div>':'');}
-  h+=grpTable(C.por_nivel,"Por nivel")+grpTable(C.por_familia,"Por tipo de línea")+((C.por_liga||[]).length?grpTable(C.por_liga,"Por liga"):"");
+  h+=grpTable(C.por_nivel,"Por nivel")+grpTable(C.por_familia,"Por tipo de línea")+((C.por_liga||[]).length?grpTable(C.por_liga,"Por liga"):"")+((C.por_mes||[]).length>1?grpTable(C.por_mes,"Por mes (¿mejora o empeora con el tiempo?)"):"")+((C.por_origen_prob||[]).length>1?grpTable(C.por_origen_prob,"Por origen de la probabilidad"):"")+((C.por_version_reglas||[]).length>1?grpTable(C.por_version_reglas,"Por versión de reglas"):"");
   h+='<p style="color:var(--muted);font-size:12.5px;max-width:72ch">ROI a cuota justa: lo que ganarías si te pagaran exactamente la cuota justa (0% = probabilidades bien calibradas). Las casas cobran margen, así que el ROI real será menor.</p></section>';
   h+=roiMercadoHTML(C);h+=seguimientoHTML(C);
   LM_S=C.serie||[];if(LM_S.length){h+='<section id="lmsec">'+lmInner()+'</section>';if((C.lista||[]).length)h+='<section id="clsec">'+clInner()+'</section>'}
