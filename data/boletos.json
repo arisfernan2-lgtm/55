@@ -128243,74 +128243,83 @@
  ],
  "roi_mercado": {
   "n_total": 182,
-  "nota": "Cuota de cierre promedio del mercado, stake plano de 1. Solo 1X2 y Over/Under 2.5 (los demás mercados no tienen precio en la fuente).",
+  "tipo": "simulacion",
+  "nota": "SIMULACIÓN, no ROI ejecutado: usa la cuota de cierre PROMEDIO de football-data, que quizá nadie pudo tomar (no hay casa, hora ni stake reales). Intervalo por partidos (no por líneas sueltas). Stake plano de 1 unidad; ganada = cuota-1, perdida = -1; las pendientes, anuladas y pushes no cuentan. Solo 1X2 y Over/Under 2.5.",
   "estado": "OK",
   "global": {
    "n": 182,
+   "n_partidos": 160,
    "acierto": 0.7363,
    "roi": 0.0041,
-   "ic_lo": -0.0834,
-   "ic_hi": 0.0938,
-   "p_perdida": 0.451
+   "ic_lo": -0.0911,
+   "ic_hi": 0.0987,
+   "p_perdida": 0.452
   },
   "por_mercado": {
    "1X2 Local": {
     "n": 38,
+    "n_partidos": 38,
     "acierto": 0.7632,
     "roi": -0.0089,
-    "ic_lo": -0.1961,
-    "ic_hi": 0.1611,
-    "p_perdida": 0.533
+    "ic_lo": -0.2034,
+    "ic_hi": 0.1587,
+    "p_perdida": 0.543
    },
    "1X2 Visitante": {
     "n": 16,
+    "n_partidos": 16,
     "acierto": 0.625,
     "roi": -0.1512,
-    "ic_lo": -0.4825,
+    "ic_lo": -0.5031,
     "ic_hi": 0.1619,
-    "p_perdida": 0.818
+    "p_perdida": 0.819
    },
    "Más de 2.5 goles": {
     "n": 126,
+    "n_partidos": 126,
     "acierto": 0.746,
     "roi": 0.0312,
-    "ic_lo": -0.0745,
-    "ic_hi": 0.1323,
-    "p_perdida": 0.272
+    "ic_lo": -0.0772,
+    "ic_hi": 0.1318,
+    "p_perdida": 0.29
    }
   },
   "por_liga": {
    "Bundesliga": {
     "n": 31,
+    "n_partidos": 29,
     "acierto": 0.7097,
     "roi": -0.0152,
-    "ic_lo": -0.2358,
-    "ic_hi": 0.2026,
-    "p_perdida": 0.53
+    "ic_lo": -0.2397,
+    "ic_hi": 0.2114,
+    "p_perdida": 0.513
    },
    "Eredivisie": {
     "n": 30,
+    "n_partidos": 28,
     "acierto": 0.7,
     "roi": -0.0743,
-    "ic_lo": -0.299,
-    "ic_hi": 0.128,
-    "p_perdida": 0.731
+    "ic_lo": -0.3137,
+    "ic_hi": 0.1343,
+    "p_perdida": 0.748
    },
    "Scottish Premiership": {
     "n": 16,
+    "n_partidos": 12,
     "acierto": 0.9375,
     "roi": 0.2931,
-    "ic_lo": 0.1025,
-    "ic_hi": 0.4244,
-    "p_perdida": 0.003
+    "ic_lo": 0.0788,
+    "ic_hi": 0.4334,
+    "p_perdida": 0.005
    },
    "Serie A": {
     "n": 16,
+    "n_partidos": 14,
     "acierto": 0.75,
     "roi": 0.01,
-    "ic_lo": -0.2925,
-    "ic_hi": 0.2794,
-    "p_perdida": 0.466
+    "ic_lo": -0.2965,
+    "ic_hi": 0.2567,
+    "p_perdida": 0.457
    }
   }
  }

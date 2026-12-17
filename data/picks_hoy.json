@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-17 17:03",
+ "generado": "2026-12-17 22:23",
  "fecha_colombia": "2026-12-17",
  "n_picks": 0,
  "picks": [],
@@ -18,7 +18,11 @@
    "Champions League",
    "Europa League"
   ],
-  "utc_madrugada": 5
+  "utc_madrugada": 5,
+  "stake_base_pct": 2.0,
+  "stake_max_pick_pct": 5.0,
+  "tope_diario_pct": 6.0,
+  "max_por_liga": 2
  },
  "mensaje": "Hoy no hay picks buenos. No apostar también es una decisión."
 }
