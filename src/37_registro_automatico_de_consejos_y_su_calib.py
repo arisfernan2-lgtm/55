@@ -73,6 +73,24 @@ ROI_MERCADO_CFG = {"boot": 2000, "semilla": 55, "min_n": 20}
 _ROI_COLS = {"1": ("AvgCH", "AvgH", "B365H"), "X": ("AvgCD", "AvgD", "B365D"), "2": ("AvgCA", "AvgA", "B365A"),
              "over": ("AvgC>2.5", "Avg>2.5", "B365>2.5"), "under": ("AvgC<2.5", "Avg<2.5", "B365<2.5")}
 
+def calibracion_familias(cer, tramos=(0.0, 0.65, 0.70, 0.75, 1.01), min_n=30):
+    """Por familia: Brier del modelo frente a un BASE que siempre dice 'la tasa de acierto de la familia' y acierto por tramos de probabilidad.
+    Si el Brier del modelo no es menor que el del base, las probabilidades no distinguen mejor unas líneas de otras (el base es EN muestra: favorece al base)."""
+    out = []
+    for f in sorted({c["familia"] for c in cer}):
+        g = [c for c in cer if c["familia"] == f and c.get("prob") is not None]
+        if len(g) < min_n:
+            continue
+        p = np.array([c["prob"] for c in g], float); y = np.array([c["resultado"] == 1 for c in g], float)
+        br = float(((p - y) ** 2).mean()); b0 = float(((y.mean() - y) ** 2).mean()); tr = []
+        for lo, hi in zip(tramos[:-1], tramos[1:]):
+            m = (p >= lo) & (p < hi)
+            if m.sum() >= 5:
+                tr.append({"tramo": f"{lo*100:.0f}–{min(hi,1)*100:.0f}%", "n": int(m.sum()), "acierto": round(float(y[m].mean()), 3), "prob_dicha": round(float(p[m].mean()), 3)})
+        out.append({"familia": f, "n": len(g), "acierto": round(float(y.mean()), 3), "prob_dicha": round(float(p.mean()), 3), "brier": round(br, 4), "brier_base": round(b0, 4),
+                    "aporta": bool(br < b0 - 0.002), "tramos": tr})
+    return out
+
 def version_reglas():
     """Hash corto de los parámetros que deciden qué se recomienda: permite medir el rendimiento antes y después de cada cambio de reglas."""
     import hashlib, json as _js
@@ -230,6 +248,7 @@ def armar_registro(ultimos=60):
     out["consejos"]["roi_mercado"] = db.get("roi_mercado")
     out["consejos"]["por_nivel"] = grupos("nivel"); out["consejos"]["por_familia"] = grupos("familia"); out["consejos"]["por_liga"] = grupos("liga")
     ext = [{**c, "_mes": str(c.get("fecha", ""))[:7] or "s/f", "_orig": {"M": "mercado sin margen", "P": "modelo propio"}.get(c.get("fp"), "sin etiqueta"), "_vr": c.get("vr") or "antes de versionar"} for c in cer]
+    out["consejos"]["calibracion_familias"] = calibracion_familias(cer)
     out["consejos"]["por_mes"] = grupos("_mes", ext); out["consejos"]["por_origen_prob"] = grupos("_orig", ext); out["consejos"]["por_version_reglas"] = grupos("_vr", ext)
     # lista para la sección "Consejos por liga y mercado": cerrados de las últimas 3 semanas + todos los pendientes (compacta, para que el panel no pese)
     lim = (pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=21)).strftime("%Y-%m-%d")

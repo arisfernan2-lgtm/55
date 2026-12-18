@@ -1,7 +1,7 @@
 # ════════════════════════════════════════════════════════
 # AUDITORÍA DE DATOS — busca errores del propio sistema y deja data/auditoria.json (lo lee el panel de GitHub, tú y tu agente)
 # ════════════════════════════════════════════════════════
-AUDIT_CFG = {"tol_dias": 3, "pendiente_dias": 2, "min_cerrados": 20, "salto_acierto": 0.15, "min_ventana": 10, "cuota_min": 1.01, "cuota_max": 50.0, "salto_cuota": 0.30, "max_ejemplos": 8}
+AUDIT_CFG = {"tol_dias": 3, "pendiente_dias": 2, "min_cerrados": 20, "salto_acierto": 0.15, "min_ventana": 10, "cuota_min": 1.01, "cuota_max": 50.0, "salto_cuota": 0.30, "max_ejemplos": 8, "atipica_vs_media": 0.20}
 
 def _alerta(tipo, gravedad, detalle, ids=None, n=None):
     return {"tipo": tipo, "gravedad": gravedad, "detalle": detalle, "n": n if n is not None else len(ids or []), "ejemplos": (ids or [])[:AUDIT_CFG["max_ejemplos"]]}
@@ -48,9 +48,10 @@ def auditar(hist=None, ruta=None):
             cam.append(f"{liga}: {b*100:.0f}% → {a*100:.0f}% ({nb} vs {na} cerrados)")
     if cam: A.append(_alerta("cambio_brusco_de_acierto", "media", "El acierto de la liga cambió mucho de una semana a otra (puede ser azar con pocos partidos, o un dato malo).", cam))
     # 6) cuotas fuera de rango o con saltos
-    po = _o.path.join(carpeta, "odds_hist.json"); raras = []
+    po = _o.path.join(carpeta, "odds_hist.json"); raras = []; odds = {}
     if _o.path.exists(po):
-        for k, v in _j.load(open(po, encoding="utf-8")).items():
+        odds = _j.load(open(po, encoding="utf-8"))
+        for k, v in odds.items():
             prev = None
             for s in v.get("snaps", []):
                 vals = [x for x in (s.get("a") or []) + (s.get("ou") or []) if x]
@@ -59,6 +60,14 @@ def auditar(hist=None, ruta=None):
                 if prev and len(prev) == len(vals) and any(abs(x / y - 1) > AUDIT_CFG["salto_cuota"] for x, y in zip(vals, prev)):
                     raras.append(f"{k}: salto de más de {int(AUDIT_CFG['salto_cuota']*100)}% entre dos lecturas"); break
                 prev = vals
+    atip = []
+    for k, v in (odds or {}).items():   # mejor cuota muy por encima de la cuota media del mercado: error de la fuente o cuota que no se podrá tomar
+        sn = (v.get("snaps") or [])[-1:] or [{}]; a, m = sn[0].get("a"), sn[0].get("m")
+        if a and m and len(a) == len(m):
+            z = max((y / x - 1 for x, y in zip(a, m) if x and y), default=0)
+            if z > AUDIT_CFG["atipica_vs_media"]:
+                atip.append(f"{k}: mejor cuota {z*100:.0f}% sobre la media")
+    if atip: A.append(_alerta("cuota_atipica_vs_consenso", "media", f"La mejor cuota supera en más de {int(AUDIT_CFG['atipica_vs_media']*100)}% a la media de las casas (en tus datos eso pasa en ~1-2% de las selecciones). No apuestes a esa cuota sin verificarla en tu casa.", atip))
     if raras: A.append(_alerta("cuotas_raras", "media", "Cuotas guardadas fuera de rango o con saltos grandes entre lecturas. Pueden ser errores de la fuente (o movimientos reales por noticias).", raras))
     orden = {"alta": 0, "media": 1, "baja": 2}; A.sort(key=lambda a: orden[a["gravedad"]])
     out = {"generado": datetime.now().strftime("%Y-%m-%d %H:%M"), "n_consejos": len(cs), "n_alertas": len(A), "estado": "todo normal" if not A else f"{len(A)} tipos de alerta", "alertas": A}

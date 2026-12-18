@@ -305,3 +305,17 @@ def test_stakes_respetan_tope_diario_y_roi_por_bloques():
     x = [1.0, 1.0, 1.0, -1.0, -1.0, -1.0] * 5
     a = m["_roi_resumen"](x); b = m["_roi_resumen"](x, [i // 3 for i in range(30)])
     assert b["n_partidos"] == 10 and (b["ic_hi"] - b["ic_lo"]) >= (a["ic_hi"] - a["ic_lo"]) - 1e-9
+
+
+def test_calibracion_por_familia_y_auditoria_cuota_atipica(tmp_path):
+    import numpy as np, pandas as pd, json
+    m = modulo("registro_automatico_de_consejos_y_su_calib", np=np, pd=pd)
+    rng = np.random.default_rng(0); cer = []
+    for i in range(80):
+        p = float(rng.uniform(.6, .85)); cer.append({"familia": "Corners", "prob": p, "resultado": int(rng.uniform() < p)})
+    r = m["calibracion_familias"](cer); assert r[0]["n"] == 80 and r[0]["tramos"] and "brier_base" in r[0]
+    ns = modulo("auditoria_de_datos", BOLETOS_CFG={"ruta": str(tmp_path / "boletos.json")}, pd=pd)
+    json.dump({"consejos": []}, open(tmp_path / "boletos.json", "w"))
+    json.dump({"X_20261201_A_B": {"snaps": [{"a": [2.0, 3.0, 4.0], "m": [2.9, 3.1, 4.1]}]}}, open(tmp_path / "odds_hist.json", "w"))
+    o = ns["auditar"](None, str(tmp_path / "boletos.json"))
+    assert any(a["tipo"] == "cuota_atipica_vs_consenso" for a in o["alertas"])
