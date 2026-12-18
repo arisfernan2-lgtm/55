@@ -319,3 +319,14 @@ def test_calibracion_por_familia_y_auditoria_cuota_atipica(tmp_path):
     json.dump({"X_20261201_A_B": {"snaps": [{"a": [2.0, 3.0, 4.0], "m": [2.9, 3.1, 4.1]}]}}, open(tmp_path / "odds_hist.json", "w"))
     o = ns["auditar"](None, str(tmp_path / "boletos.json"))
     assert any(a["tipo"] == "cuota_atipica_vs_consenso" for a in o["alertas"])
+
+
+def test_prob_conjunta_mismo_partido_no_es_producto():
+    import numpy as np
+    from scipy.special import gammaln; from scipy.stats import poisson; sm = modulo("matriz_de_marcadores_exacta_y_mercados", V4={"max_goals": 10}, np=np, gammaln=gammaln)
+    ns = modulo("boletos_crear_liquidar_ver_y_historial", np=np, score_matrices=sm["score_matrices"])
+    mm = {"lambda_local": 1.8, "lambda_visit": 0.9, "rho": -0.05}
+    a = {"tipo": "resultado", "res": "1"}; b = {"tipo": "total", "stat": "goles", "ambito": "total", "op": "over", "linea": 1.5}
+    pa = ns["prob_conjunta_partido"](mm, [a]); pb = ns["prob_conjunta_partido"](mm, [b]); pj = ns["prob_conjunta_partido"](mm, [a, b])
+    assert abs(pj - pa * pb) > 0.01 and pj <= min(pa, pb) + 1e-9
+    assert ns["prob_conjunta_partido"](mm, [a, {"tipo": "total", "stat": "corners"}]) is None

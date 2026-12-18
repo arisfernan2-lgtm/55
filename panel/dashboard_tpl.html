@@ -624,6 +624,7 @@ function nivelTxt(x){
 function whyHTML(x,liga){
   var b=(x.por_que||[]).map(function(t){return esc(t)});
   b.push(nivelTxt(x));
+  if(x.explicacion){var E=x.explicacion;b.push("<b>Base numérica</b>: "+(E.goles_esp_local!=null?"goles esperados "+num(E.goles_esp_local,2)+" (local) y "+num(E.goles_esp_visita,2)+" (visita); ":"")+(E.confianza_modelo!=null?"confianza del modelo "+E.confianza_modelo+"; ":"")+(E.margen_casas_pct!=null?"margen de las casas "+num(E.margen_casas_pct,1)+"%; ":"")+"probabilidad de: "+esc(E.origen||"—")+".")}
   if(x.nivel!=="Valor"&&x.cuota_min){b.push("<b>Cuota mínima "+num(x.cuota_min)+"</b>: es la cuota justa ("+num(x.cuota_justa)+") con 4 puntos de margen por posible error del modelo. Si tu casa paga menos, la apuesta deja de tener valor.")}
   var g=mktGrupo(x.spec),v=valOf(g,liga);
   if(v)b.push("Validación de este mercado (<i>"+esc(v.nombre)+"</i>): <b>"+esc(v.veredicto.toLowerCase())+"</b>. "+esc(v.motivo));

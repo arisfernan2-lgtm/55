@@ -40,6 +40,8 @@ def _marcar_origen(res: list, mm: dict) -> list:
             x["fp"] = "M"; x["prob_origen"] = f"mercado sin margen (modelo propio pesa {pa*100:.0f}%)"
         else:
             x["fp"] = "P"; x["prob_origen"] = "modelo propio (sin cuotas)"
+        x["explicacion"] = {k: v for k, v in {"goles_esp_local": mm.get("lambda_local"), "goles_esp_visita": mm.get("lambda_visit"), "confianza_modelo": mm.get("confianza"),
+                            "margen_casas_pct": mm.get("margen_1x2_pct"), "origen": x["prob_origen"]}.items() if v is not None}
         if mm.get("prob_modelo_puro") is not None and x["fp"] == "M":
             x["prob_modelo_puro"] = mm["prob_modelo_puro"]
     return res

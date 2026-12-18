@@ -9,6 +9,56 @@ def _buscar_partido(analisis, q):
         raise ValueError(f"'{q}' coincide con varios partidos: {[m['partido'] for m in res]}. Sé más específico.")
     return res[0]
 
+def _cumple_goles(spec, i, j):
+    """¿El marcador local i - visitante j cumple la línea? None si la línea no depende solo de los goles."""
+    t = spec.get("tipo")
+    if t == "resultado":
+        return {"1": i > j, "X": i == j, "2": i < j}.get(spec.get("res"))
+    if t == "btts":
+        return (i > 0 and j > 0) == bool(spec.get("si", True))
+    if t == "total" and spec.get("stat") == "goles":
+        v = {"total": i + j, "local": i, "visitante": j}.get(spec.get("ambito"))
+        if v is None:
+            return None
+        return v > spec["linea"] if spec.get("op") == "over" else v < spec["linea"]
+    return None
+
+def prob_conjunta_partido(mm, specs):
+    """Probabilidad de que se cumplan A LA VEZ varias líneas de goles del MISMO partido, sumando la matriz de marcadores Dixon-Coles
+    (no multiplicando: 'local gana' y 'más de 1.5 goles' no son independientes). None si alguna línea no es de goles."""
+    lh, la, rho = mm.get("lambda_local"), mm.get("lambda_visit"), mm.get("rho", 0.0)
+    if lh is None or la is None:
+        return None
+    M = score_matrices([lh], [la], [rho or 0.0])[0]; tot = 0.0
+    for i in range(M.shape[0]):
+        for j in range(M.shape[1]):
+            r = [_cumple_goles(sp, i, j) for sp in specs]
+            if any(x is None for x in r):
+                return None
+            tot += M[i, j] if all(r) else 0.0
+    return float(tot)
+
+def prob_conjunta_boleto(L, analisis):
+    """Producto entre partidos distintos (independientes) × probabilidad conjunta exacta dentro de cada partido cuando son líneas de goles."""
+    grupos = {}
+    for x in L:
+        grupos.setdefault(x["match_id"], []).append(x)
+    pr = 1.0
+    for g in grupos.values():
+        pj = None
+        if len(g) > 1:
+            try:
+                pj = prob_conjunta_partido(_buscar_partido(analisis, g[0]["partido"]), [x["spec"] for x in g])
+            except Exception:
+                pj = None
+        if pj is None:
+            ps = [x["prob_modelo"] for x in g]
+            if any(v is None for v in ps):
+                return None
+            pj = float(np.prod(ps))
+        pr *= pj
+    return pr
+
 def nuevo_boleto(analisis: dict, lineas: list, nombre="", stake=0.0, tipo="combinada", cuota_total=None, casa=""):
     """
     lineas = [(partido, línea, cuota), ...]   ej: ("Newcastle", "o2.5", 1.85), ("Newcastle", "corners o9.5", 1.90)
@@ -27,10 +77,16 @@ def nuevo_boleto(analisis: dict, lineas: list, nombre="", stake=0.0, tipo="combi
     prod = float(np.prod([x["cuota"] for x in L]))
     b = {"id": db["siguiente_id"], "nombre": nombre or f"Boleto {db['siguiente_id']}", "creado": datetime.now().strftime("%Y-%m-%d %H:%M"), "tipo": tipo,
          "casa": casa, "stake": float(stake), "cuota_total": float(cuota_total) if cuota_total else prod, "lineas": L, "estado": "PENDIENTE", "ganancia": None}
+    try:
+        b["prob_conjunta"] = None if tipo != "combinada" else prob_conjunta_boleto(L, analisis)
+    except Exception:
+        b["prob_conjunta"] = None
     db["boletos"].append(b); db["siguiente_id"] += 1; _guardar(db)
     probs = [x["prob_modelo"] for x in L]
     if tipo == "combinada" and all(p is not None for p in probs):
         pm = float(np.prod(probs))
+        if b.get("prob_conjunta") is not None:
+            pm = float(b["prob_conjunta"])
         print(f"🎫 Boleto #{b['id']} guardado. Cuota total {b['cuota_total']:.2f}. Probabilidad del modelo si las líneas fueran independientes: {pm*100:.1f}% "
               f"(cuota justa {1/pm:.2f}). OJO: líneas del mismo partido están correlacionadas, es solo una referencia.")
     else:
