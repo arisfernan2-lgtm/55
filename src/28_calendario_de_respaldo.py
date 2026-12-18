@@ -166,11 +166,48 @@ def completar_historico(history: pd.DataFrame, dias=25, codes=None) -> pd.DataFr
     print(f" 🕒 {len(nuevas)} resultados recientes completados desde football-data.org (football-data.co.uk aún no los publica)")
     return out
 
+def corregir_fechas_con_fd(fixtures: list, history: pd.DataFrame, dias=14) -> list:
+    """football-data.org (tu API_KEY_FD) trae el calendario OFICIAL con fecha y hora: si el mismo local-visitante aparece en fixtures.csv u openfootball
+    con otra fecha, manda la de football-data.org (los calendarios de respaldo suelen traer fechas viejas o sin reprogramar). Sin API_KEY_FD no hace nada."""
+    if not API_KEY_FD or not fixtures:
+        return fixtures
+    hoy = pd.Timestamp.now().normalize(); n = 0
+    for code in sorted({f["league_code"] for f in fixtures}):
+        comp = FD_COMP.get(code)
+        if not comp:
+            continue
+        data = _fd_get(f"https://api.football-data.org/v4/competitions/{comp}/matches",
+                       params={"status": "SCHEDULED,TIMED,POSTPONED", "dateFrom": (hoy - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), "dateTo": (hoy + pd.Timedelta(days=dias)).strftime("%Y-%m-%d")})
+        ms = (data or {}).get("matches", [])
+        if not ms:
+            continue
+        known = history.loc[history["league_code"] == code, ["home", "away"]].stack().unique()
+        mapa = _map_league({m[k]["name"] for m in ms for k in ("homeTeam", "awayTeam")}, known)
+        oficial = {}
+        for m in ms:
+            h, a = mapa.get(m["homeTeam"]["name"]), mapa.get(m["awayTeam"]["name"])
+            if h and a and m.get("utcDate") and m.get("status") != "POSTPONED":
+                oficial[(h, a)] = pd.to_datetime(m["utcDate"], utc=True)
+        for f in fixtures:
+            if f["league_code"] != code or (f["home"], f["away"]) not in oficial:
+                continue
+            d = oficial[(f["home"], f["away"])]; nd = d.strftime("%Y-%m-%d")
+            if nd != f["date"]:
+                print(f"  📅 {f['home']} vs {f['away']}: fecha {f['date']} → {nd} (calendario oficial de football-data.org)")
+                f["date"] = nd; f["time"] = d.strftime("%H:%M"); f["match_id"] = f"{code}_{d.strftime('%Y%m%d')}_{f['home']}_{f['away']}"; n += 1
+    if n:
+        print(f" 📅 {n} fechas corregidas con el calendario oficial")
+    return fixtures
+
 def fetch_fixtures_completos(history: pd.DataFrame, codes=None) -> list:
     """fixtures.csv (con cuotas) + calendario de respaldo (sin cuotas) para lo que falte. Sin duplicados ni partidos ya jugados."""
     base = fetch_fduk_fixtures(codes)
     resp = fetch_fixtures_respaldo(history, codes)
     allf = sorted(base + resp, key=lambda f: (f["date"], f["time"], f["league_code"]))
+    try:
+        allf = corregir_fechas_con_fd(allf, history)
+    except Exception as e:
+        print(f"  ⚠️ no se pudieron verificar fechas con football-data.org: {e}")
     n0 = len(allf); allf = _depurar_fixtures(allf, history, conocidos=_conocidos_registrados())
     allf = sorted(allf, key=lambda f: (f["date"], f["time"], f["league_code"]))
     print(f" 📅 {len(base)} partidos con cuotas (football-data) + {len(resp)} del calendario de respaldo → {len(allf)} únicos ({n0 - len(allf)} duplicados o ya jugados descartados)")

@@ -330,3 +330,13 @@ def test_prob_conjunta_mismo_partido_no_es_producto():
     pa = ns["prob_conjunta_partido"](mm, [a]); pb = ns["prob_conjunta_partido"](mm, [b]); pj = ns["prob_conjunta_partido"](mm, [a, b])
     assert abs(pj - pa * pb) > 0.01 and pj <= min(pa, pb) + 1e-9
     assert ns["prob_conjunta_partido"](mm, [a, {"tipo": "total", "stat": "corners"}]) is None
+
+
+def test_corregir_fechas_con_football_data_org():
+    import pandas as pd
+    h = pd.DataFrame({"league_code": ["I1"] * 2, "home": ["Frosinone", "Lazio"], "away": ["Lazio", "Frosinone"]})
+    api = {"matches": [{"homeTeam": {"name": "Frosinone"}, "awayTeam": {"name": "Lazio"}, "utcDate": "2026-12-18T19:45:00Z", "status": "TIMED"}]}
+    ns = modulo("calendario_de_respaldo", re=__import__("re"), unicodedata=__import__("unicodedata"), difflib=__import__("difflib"), API_KEY_FD="x", FD_COMP={"I1": "SA"}, _fd_get=lambda *a, **k: api, _map_league=lambda names, known: {n: n for n in names})
+    fx = [{"league_code": "I1", "home": "Frosinone", "away": "Lazio", "date": "2026-12-20", "time": "", "match_id": "I1_20261220_Frosinone_Lazio"}]
+    r = ns["corregir_fechas_con_fd"](fx, h)
+    assert r[0]["date"] == "2026-12-18" and r[0]["match_id"] == "I1_20261218_Frosinone_Lazio" and r[0]["time"] == "19:45"
