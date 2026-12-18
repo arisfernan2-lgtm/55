@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-17 22:23",
- "n_consejos": 5161,
- "n_alertas": 3,
- "estado": "3 tipos de alerta",
+ "generado": "2026-12-18 03:54",
+ "n_consejos": 5137,
+ "n_alertas": 4,
+ "estado": "4 tipos de alerta",
  "alertas": [
   {
    "tipo": "jugado_sin_liquidar",
@@ -30,6 +30,20 @@
     "UCL_20261209_PSV Eindhoven_Ath Madrid (2026-12-09)",
     "SEL_20261209_Peru_Panama (2026-12-09)",
     "UEL_20261210_Omonia_Celtic (2026-12-10)"
+   ]
+  },
+  {
+   "tipo": "cuota_atipica_vs_consenso",
+   "gravedad": "media",
+   "detalle": "La mejor cuota supera en más de 20% a la media de las casas (en tus datos eso pasa en ~1-2% de las selecciones). No apuestes a esa cuota sin verificarla en tu casa.",
+   "n": 6,
+   "ejemplos": [
+    "SP1_20261212_Malaga_Barcelona: mejor cuota 24% sobre la media",
+    "SP1_20261213_Ath Madrid_Valencia: mejor cuota 23% sobre la media",
+    "I1_20261213_Inter_Torino: mejor cuota 24% sobre la media",
+    "G1_20261213_AEK_Volos NFC: mejor cuota 35% sobre la media",
+    "SP1_20261213_Real Madrid_Osasuna: mejor cuota 30% sobre la media",
+    "P1_20261213_Porto_Estrela: mejor cuota 26% sobre la media"
    ]
   },
   {
