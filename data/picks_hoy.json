@@ -1,9 +1,60 @@
 {
- "generado": "2026-12-18 03:54",
- "fecha_colombia": "2026-12-17",
- "n_picks": 0,
- "picks": [],
- "descartados": {},
+ "generado": "2026-12-18 09:15",
+ "fecha_colombia": "2026-12-18",
+ "n_picks": 3,
+ "picks": [
+  {
+   "partido": "Bayern Munich vs Werder Bremen",
+   "liga": "Bundesliga",
+   "fecha": "2026-12-18",
+   "hora_utc": "19:30",
+   "mercado": "Faltas: menos de 22.5 (total)",
+   "familia": "Faltas",
+   "nivel": "Alta",
+   "prob": 0.829,
+   "cuota_min": 1.27,
+   "cuota_justa": 1.21,
+   "cuota_mercado": null,
+   "ev_pct": null,
+   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
+   "stake_pct": 2.0
+  },
+  {
+   "partido": "Telstar vs Willem II",
+   "liga": "Eredivisie",
+   "fecha": "2026-12-18",
+   "hora_utc": "20:00",
+   "mercado": "Telstar: más de 3.5 tiros a puerta",
+   "familia": "Tiros a puerta",
+   "nivel": "Alta",
+   "prob": 0.824,
+   "cuota_min": 1.28,
+   "cuota_justa": 1.21,
+   "cuota_mercado": null,
+   "ev_pct": null,
+   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
+   "stake_pct": 2.0
+  },
+  {
+   "partido": "Frosinone vs Lazio",
+   "liga": "Serie A",
+   "fecha": "2026-12-18",
+   "hora_utc": "17:30",
+   "mercado": "Tiros a puerta: más de 7.5 (total)",
+   "familia": "Tendencias",
+   "nivel": "Alta",
+   "prob": 0.802,
+   "cuota_min": 1.31,
+   "cuota_justa": 1.25,
+   "cuota_mercado": null,
+   "ev_pct": null,
+   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
+   "stake_pct": 2.0
+  }
+ ],
+ "descartados": {
+  "prob o nivel insuficiente": 11
+ },
  "criterios": {
   "max": 3,
   "prob_min": 0.7,
@@ -24,5 +75,5 @@
   "tope_diario_pct": 6.0,
   "max_por_liga": 2
  },
- "mensaje": "Hoy no hay picks buenos. No apostar también es una decisión."
+ "mensaje": "Picks de hoy:\n• Bayern Munich vs Werder Bremen (Bundesliga · 19:30 UTC)\n  Faltas: menos de 22.5 (total) · 83% · cuota mínima 1.27 (compárala con tu casa)\n• Telstar vs Willem II (Eredivisie · 20:00 UTC)\n  Telstar: más de 3.5 tiros a puerta · 82% · cuota mínima 1.28 (compárala con tu casa)\n• Frosinone vs Lazio (Serie A · 17:30 UTC)\n  Tiros a puerta: más de 7.5 (total) · 80% · cuota mínima 1.31 (compárala con tu casa)\nStake sugerido 2.0% de tu banca por pick (tope del día 6.0% en total). Es una probabilidad, no una garantía."
 }
