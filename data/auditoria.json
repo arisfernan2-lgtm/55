@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-18 09:15",
- "n_consejos": 5137,
+ "generado": "2026-12-18 16:36",
+ "n_consejos": 5593,
  "n_alertas": 4,
  "estado": "4 tipos de alerta",
  "alertas": [
@@ -36,14 +36,16 @@
    "tipo": "cuota_atipica_vs_consenso",
    "gravedad": "media",
    "detalle": "La mejor cuota supera en más de 20% a la media de las casas (en tus datos eso pasa en ~1-2% de las selecciones). No apuestes a esa cuota sin verificarla en tu casa.",
-   "n": 6,
+   "n": 14,
    "ejemplos": [
     "SP1_20261212_Malaga_Barcelona: mejor cuota 24% sobre la media",
     "SP1_20261213_Ath Madrid_Valencia: mejor cuota 23% sobre la media",
     "I1_20261213_Inter_Torino: mejor cuota 24% sobre la media",
     "G1_20261213_AEK_Volos NFC: mejor cuota 35% sobre la media",
     "SP1_20261213_Real Madrid_Osasuna: mejor cuota 30% sobre la media",
-    "P1_20261213_Porto_Estrela: mejor cuota 26% sobre la media"
+    "P1_20261213_Porto_Estrela: mejor cuota 26% sobre la media",
+    "T1_20261218_Amedspor_Goztep: mejor cuota 38% sobre la media",
+    "T1_20261219_Konyaspor_Eyupspor: mejor cuota 20% sobre la media"
    ]
   },
   {

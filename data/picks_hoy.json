@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-18 09:15",
+ "generado": "2026-12-18 16:36",
  "fecha_colombia": "2026-12-18",
  "n_picks": 3,
  "picks": [
@@ -23,7 +23,7 @@
    "partido": "Telstar vs Willem II",
    "liga": "Eredivisie",
    "fecha": "2026-12-18",
-   "hora_utc": "20:00",
+   "hora_utc": "19:00",
    "mercado": "Telstar: más de 3.5 tiros a puerta",
    "familia": "Tiros a puerta",
    "nivel": "Alta",
@@ -53,7 +53,7 @@
   }
  ],
  "descartados": {
-  "prob o nivel insuficiente": 11
+  "prob o nivel insuficiente": 33
  },
  "criterios": {
   "max": 3,
@@ -75,5 +75,5 @@
   "tope_diario_pct": 6.0,
   "max_por_liga": 2
  },
- "mensaje": "Picks de hoy:\n• Bayern Munich vs Werder Bremen (Bundesliga · 19:30 UTC)\n  Faltas: menos de 22.5 (total) · 83% · cuota mínima 1.27 (compárala con tu casa)\n• Telstar vs Willem II (Eredivisie · 20:00 UTC)\n  Telstar: más de 3.5 tiros a puerta · 82% · cuota mínima 1.28 (compárala con tu casa)\n• Frosinone vs Lazio (Serie A · 17:30 UTC)\n  Tiros a puerta: más de 7.5 (total) · 80% · cuota mínima 1.31 (compárala con tu casa)\nStake sugerido 2.0% de tu banca por pick (tope del día 6.0% en total). Es una probabilidad, no una garantía."
+ "mensaje": "Picks de hoy:\n• Bayern Munich vs Werder Bremen (Bundesliga · 19:30 UTC)\n  Faltas: menos de 22.5 (total) · 83% · cuota mínima 1.27 (compárala con tu casa)\n• Telstar vs Willem II (Eredivisie · 19:00 UTC)\n  Telstar: más de 3.5 tiros a puerta · 82% · cuota mínima 1.28 (compárala con tu casa)\n• Frosinone vs Lazio (Serie A · 17:30 UTC)\n  Tiros a puerta: más de 7.5 (total) · 80% · cuota mínima 1.31 (compárala con tu casa)\nStake sugerido 2.0% de tu banca por pick (tope del día 6.0% en total). Es una probabilidad, no una garantía."
 }
