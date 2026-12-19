@@ -1,17 +1,33 @@
 {
- "generado": "2026-12-18 16:36",
- "fecha_colombia": "2026-12-18",
+ "generado": "2026-12-19 09:01",
+ "fecha_colombia": "2026-12-19",
  "n_picks": 3,
  "picks": [
   {
-   "partido": "Bayern Munich vs Werder Bremen",
-   "liga": "Bundesliga",
-   "fecha": "2026-12-18",
-   "hora_utc": "19:30",
-   "mercado": "Faltas: menos de 22.5 (total)",
+   "partido": "Juve Stabia vs Mantova",
+   "liga": "Serie B",
+   "fecha": "2026-12-19",
+   "hora_utc": "14:00",
+   "mercado": "Faltas: más de 26.5 (total)",
    "familia": "Faltas",
    "nivel": "Alta",
-   "prob": 0.829,
+   "prob": 0.833,
+   "cuota_min": 1.26,
+   "cuota_justa": 1.2,
+   "cuota_mercado": null,
+   "ev_pct": null,
+   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
+   "stake_pct": 2.0
+  },
+  {
+   "partido": "Southampton vs Blackburn",
+   "liga": "Championship",
+   "fecha": "2026-12-19",
+   "hora_utc": "15:00",
+   "mercado": "Más de 1.5 goles",
+   "familia": "Tendencias",
+   "nivel": "Alta",
+   "prob": 0.828,
    "cuota_min": 1.27,
    "cuota_justa": 1.21,
    "cuota_mercado": null,
@@ -20,32 +36,16 @@
    "stake_pct": 2.0
   },
   {
-   "partido": "Telstar vs Willem II",
-   "liga": "Eredivisie",
-   "fecha": "2026-12-18",
-   "hora_utc": "19:00",
-   "mercado": "Telstar: más de 3.5 tiros a puerta",
-   "familia": "Tiros a puerta",
+   "partido": "Galatasaray vs Alanyaspor",
+   "liga": "Süper Lig (Turquía)",
+   "fecha": "2026-12-19",
+   "hora_utc": "16:00",
+   "mercado": "Gana Galatasaray",
+   "familia": "Resultado",
    "nivel": "Alta",
-   "prob": 0.824,
-   "cuota_min": 1.28,
+   "prob": 0.827,
+   "cuota_min": 1.27,
    "cuota_justa": 1.21,
-   "cuota_mercado": null,
-   "ev_pct": null,
-   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
-   "stake_pct": 2.0
-  },
-  {
-   "partido": "Frosinone vs Lazio",
-   "liga": "Serie A",
-   "fecha": "2026-12-18",
-   "hora_utc": "17:30",
-   "mercado": "Tiros a puerta: más de 7.5 (total)",
-   "familia": "Tendencias",
-   "nivel": "Alta",
-   "prob": 0.802,
-   "cuota_min": 1.31,
-   "cuota_justa": 1.25,
    "cuota_mercado": null,
    "ev_pct": null,
    "tipo_cuota": "solo cuota mínima: compárala con tu casa",
@@ -53,7 +53,7 @@
   }
  ],
  "descartados": {
-  "prob o nivel insuficiente": 33
+  "prob o nivel insuficiente": 241
  },
  "criterios": {
   "max": 3,
@@ -75,5 +75,5 @@
   "tope_diario_pct": 6.0,
   "max_por_liga": 2
  },
- "mensaje": "Picks de hoy:\n• Bayern Munich vs Werder Bremen (Bundesliga · 19:30 UTC)\n  Faltas: menos de 22.5 (total) · 83% · cuota mínima 1.27 (compárala con tu casa)\n• Telstar vs Willem II (Eredivisie · 19:00 UTC)\n  Telstar: más de 3.5 tiros a puerta · 82% · cuota mínima 1.28 (compárala con tu casa)\n• Frosinone vs Lazio (Serie A · 17:30 UTC)\n  Tiros a puerta: más de 7.5 (total) · 80% · cuota mínima 1.31 (compárala con tu casa)\nStake sugerido 2.0% de tu banca por pick (tope del día 6.0% en total). Es una probabilidad, no una garantía."
+ "mensaje": "Picks de hoy:\n• Juve Stabia vs Mantova (Serie B · 14:00 UTC)\n  Faltas: más de 26.5 (total) · 83% · cuota mínima 1.26 (compárala con tu casa)\n• Southampton vs Blackburn (Championship · 15:00 UTC)\n  Más de 1.5 goles · 83% · cuota mínima 1.27 (compárala con tu casa)\n• Galatasaray vs Alanyaspor (Süper Lig (Turquía) · 16:00 UTC)\n  Gana Galatasaray · 83% · cuota mínima 1.27 (compárala con tu casa)\nStake sugerido 2.0% de tu banca por pick (tope del día 6.0% en total). Es una probabilidad, no una garantía."
 }
