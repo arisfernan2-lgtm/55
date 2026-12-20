@@ -1,9 +1,60 @@
 {
- "generado": "2026-12-20 03:25",
- "fecha_colombia": "2026-12-19",
- "n_picks": 0,
- "picks": [],
- "descartados": {},
+ "generado": "2026-12-20 09:06",
+ "fecha_colombia": "2026-12-20",
+ "n_picks": 3,
+ "picks": [
+  {
+   "partido": "Nott'm Forest vs Everton",
+   "liga": "Premier League",
+   "fecha": "2026-12-20",
+   "hora_utc": "14:00",
+   "mercado": "Tarjetas: menos de 5.5 (total)",
+   "familia": "Tarjetas",
+   "nivel": "Alta",
+   "prob": 0.821,
+   "cuota_min": 1.28,
+   "cuota_justa": 1.22,
+   "cuota_mercado": null,
+   "ev_pct": null,
+   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
+   "stake_pct": 2.0
+  },
+  {
+   "partido": "Aberdeen vs Celtic",
+   "liga": "Scottish Premiership",
+   "fecha": "2026-12-20",
+   "hora_utc": "12:00",
+   "mercado": "Celtic (empate no apuesta)",
+   "familia": "Resultado",
+   "nivel": "Alta",
+   "prob": 0.818,
+   "cuota_min": 1.29,
+   "cuota_justa": 1.22,
+   "cuota_mercado": null,
+   "ev_pct": null,
+   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
+   "stake_pct": 2.0
+  },
+  {
+   "partido": "Vallecano vs Malaga",
+   "liga": "La Liga",
+   "fecha": "2026-12-20",
+   "hora_utc": "13:00",
+   "mercado": "Más de 1.5 goles",
+   "familia": "Tendencias",
+   "nivel": "Alta",
+   "prob": 0.807,
+   "cuota_min": 1.3,
+   "cuota_justa": 1.24,
+   "cuota_mercado": null,
+   "ev_pct": null,
+   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
+   "stake_pct": 2.0
+  }
+ ],
+ "descartados": {
+  "prob o nivel insuficiente": 186
+ },
  "criterios": {
   "max": 3,
   "prob_min": 0.7,
@@ -24,5 +75,5 @@
   "tope_diario_pct": 6.0,
   "max_por_liga": 2
  },
- "mensaje": "Hoy no hay picks buenos. No apostar también es una decisión."
+ "mensaje": "Picks de hoy:\n• Nott'm Forest vs Everton (Premier League · 14:00 UTC)\n  Tarjetas: menos de 5.5 (total) · 82% · cuota mínima 1.28 (compárala con tu casa)\n• Aberdeen vs Celtic (Scottish Premiership · 12:00 UTC)\n  Celtic (empate no apuesta) · 82% · cuota mínima 1.29 (compárala con tu casa)\n• Vallecano vs Malaga (La Liga · 13:00 UTC)\n  Más de 1.5 goles · 81% · cuota mínima 1.3 (compárala con tu casa)\nStake sugerido 2.0% de tu banca por pick (tope del día 6.0% en total). Es una probabilidad, no una garantía."
 }
