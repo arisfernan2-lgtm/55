@@ -85,6 +85,16 @@ def picks_de_hoy(analisis, ruta=None, ahora=None):
            "criterios": {k: (list(v) if isinstance(v, tuple) else v) for k, v in PICKS_CFG.items()}, "mensaje": msg}
     with open(_o.path.join(carpeta, "picks_hoy.json"), "w", encoding="utf-8") as f:
         _j.dump(out, f, ensure_ascii=False, indent=1)
+    # Historial: cada pick recomendado se guarda UNA vez (por día, partido y mercado) para poder ver después si acertó
+    rh = _o.path.join(carpeta, "picks_historial.json")
+    H = _j.load(open(rh, encoding="utf-8")) if _o.path.exists(rh) else []
+    vistos = {(h["dia"], h["partido"], h["mercado"]) for h in H}
+    for p in sel:
+        if (hoy_col, p["partido"], p["mercado"]) not in vistos:
+            H.append({"dia": hoy_col, "partido": p["partido"], "liga": p["liga"], "fecha": p["fecha"], "mercado": p["mercado"], "familia": p.get("familia"),
+                      "nivel": p["nivel"], "prob": p["prob"], "cuota_min": p.get("cuota_min"), "stake_pct": p.get("stake_pct")})
+    with open(rh, "w", encoding="utf-8") as f:
+        _j.dump(H, f, ensure_ascii=False, indent=1)
     print(f" 🎯 Picks de hoy: {len(sel)}")
     return out
 

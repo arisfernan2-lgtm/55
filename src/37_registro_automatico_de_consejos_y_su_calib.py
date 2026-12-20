@@ -91,6 +91,22 @@ def calibracion_familias(cer, tramos=(0.0, 0.65, 0.70, 0.75, 1.01), min_n=30):
                     "aporta": bool(br < b0 - 0.002), "tramos": tr})
     return out
 
+def picks_historial_resuelto(db, ruta=None, max_n=80):
+    """Picks que el sistema recomendó cada día (data/picks_historial.json) con su resultado, buscado en el registro por partido+fecha+mercado.
+    resultado: 1 acertó, 0 falló, None pendiente (los remates/faltas/tarjetas se liquidan cuando football-data.co.uk publica el partido: 2-5 días)."""
+    import os as _o, json as _j
+    ruta = ruta or _o.path.join(_o.path.dirname(BOLETOS_CFG["ruta"]) or ".", "picks_historial.json")
+    if not _o.path.exists(ruta):
+        return {"resumen": {"n": 0, "ok": 0, "fallo": 0, "pend": 0}, "lista": []}
+    idx = {(c["partido"], c["fecha"], c["mercado"]): c.get("resultado") for c in db.get("consejos", [])}
+    L = []
+    for h in _j.load(open(ruta, encoding="utf-8")):
+        r = idx.get((h["partido"], h["fecha"], h["mercado"]))
+        L.append({**h, "resultado": r if r in (0, 1) else None})
+    L.sort(key=lambda h: (h["dia"], h["prob"]), reverse=True)
+    ok = sum(h["resultado"] == 1 for h in L); fa = sum(h["resultado"] == 0 for h in L)
+    return {"resumen": {"n": len(L), "ok": ok, "fallo": fa, "pend": len(L) - ok - fa}, "lista": L[:max_n]}
+
 def version_reglas():
     """Hash corto de los parámetros que deciden qué se recomienda: permite medir el rendimiento antes y después de cada cambio de reglas."""
     import hashlib, json as _js
@@ -248,6 +264,7 @@ def armar_registro(ultimos=60):
     out["consejos"]["roi_mercado"] = db.get("roi_mercado")
     out["consejos"]["por_nivel"] = grupos("nivel"); out["consejos"]["por_familia"] = grupos("familia"); out["consejos"]["por_liga"] = grupos("liga")
     ext = [{**c, "_mes": str(c.get("fecha", ""))[:7] or "s/f", "_orig": {"M": "mercado sin margen", "P": "modelo propio"}.get(c.get("fp"), "sin etiqueta"), "_vr": c.get("vr") or "antes de versionar"} for c in cer]
+    out["consejos"]["picks_historial"] = picks_historial_resuelto(db)
     out["consejos"]["calibracion_familias"] = calibracion_familias(cer)
     out["consejos"]["por_mes"] = grupos("_mes", ext); out["consejos"]["por_origen_prob"] = grupos("_orig", ext); out["consejos"]["por_version_reglas"] = grupos("_vr", ext)
     # lista para la sección "Consejos por liga y mercado": cerrados de las últimas 3 semanas + todos los pendientes (compacta, para que el panel no pese)

@@ -340,3 +340,15 @@ def test_corregir_fechas_con_football_data_org():
     fx = [{"league_code": "I1", "home": "Frosinone", "away": "Lazio", "date": "2026-12-20", "time": "", "match_id": "I1_20261220_Frosinone_Lazio"}]
     r = ns["corregir_fechas_con_fd"](fx, h)
     assert r[0]["date"] == "2026-12-18" and r[0]["match_id"] == "I1_20261218_Frosinone_Lazio" and r[0]["time"] == "19:45"
+
+
+def test_historial_de_picks_se_resuelve_con_el_registro(tmp_path):
+    import json, numpy as np, pandas as pd
+    json.dump([{"dia": "2026-12-18", "partido": "A vs B", "fecha": "2026-12-18", "mercado": "Más de 1.5 goles", "prob": .8},
+               {"dia": "2026-12-18", "partido": "C vs D", "fecha": "2026-12-18", "mercado": "Faltas: menos de 22.5 (total)", "prob": .82}],
+              open(tmp_path / "picks_historial.json", "w"))
+    m = modulo("registro_automatico_de_consejos_y_su_calib", np=np, pd=pd, BOLETOS_CFG={"ruta": str(tmp_path / "boletos.json")})
+    db = {"consejos": [{"partido": "A vs B", "fecha": "2026-12-18", "mercado": "Más de 1.5 goles", "resultado": 1},
+                       {"partido": "C vs D", "fecha": "2026-12-18", "mercado": "Faltas: menos de 22.5 (total)", "resultado": None}]}
+    r = m["picks_historial_resuelto"](db)
+    assert r["resumen"] == {"n": 2, "ok": 1, "fallo": 0, "pend": 1}
