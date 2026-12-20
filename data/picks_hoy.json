@@ -1,60 +1,9 @@
 {
- "generado": "2026-12-19 15:43",
+ "generado": "2026-12-20 03:25",
  "fecha_colombia": "2026-12-19",
- "n_picks": 3,
- "picks": [
-  {
-   "partido": "Juve Stabia vs Mantova",
-   "liga": "Serie B",
-   "fecha": "2026-12-19",
-   "hora_utc": "14:00",
-   "mercado": "Faltas: más de 26.5 (total)",
-   "familia": "Faltas",
-   "nivel": "Alta",
-   "prob": 0.833,
-   "cuota_min": 1.26,
-   "cuota_justa": 1.2,
-   "cuota_mercado": null,
-   "ev_pct": null,
-   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
-   "stake_pct": 2.0
-  },
-  {
-   "partido": "Southampton vs Blackburn",
-   "liga": "Championship",
-   "fecha": "2026-12-19",
-   "hora_utc": "15:00",
-   "mercado": "Más de 1.5 goles",
-   "familia": "Tendencias",
-   "nivel": "Alta",
-   "prob": 0.829,
-   "cuota_min": 1.27,
-   "cuota_justa": 1.21,
-   "cuota_mercado": null,
-   "ev_pct": null,
-   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
-   "stake_pct": 2.0
-  },
-  {
-   "partido": "Kifisia vs Atromitos",
-   "liga": "Super League (Grecia)",
-   "fecha": "2026-12-19",
-   "hora_utc": "18:00",
-   "mercado": "Faltas: más de 26.5 (total)",
-   "familia": "Faltas",
-   "nivel": "Alta",
-   "prob": 0.829,
-   "cuota_min": 1.27,
-   "cuota_justa": 1.21,
-   "cuota_mercado": null,
-   "ev_pct": null,
-   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
-   "stake_pct": 2.0
-  }
- ],
- "descartados": {
-  "prob o nivel insuficiente": 213
- },
+ "n_picks": 0,
+ "picks": [],
+ "descartados": {},
  "criterios": {
   "max": 3,
   "prob_min": 0.7,
@@ -75,5 +24,5 @@
   "tope_diario_pct": 6.0,
   "max_por_liga": 2
  },
- "mensaje": "Picks de hoy:\n• Juve Stabia vs Mantova (Serie B · 14:00 UTC)\n  Faltas: más de 26.5 (total) · 83% · cuota mínima 1.26 (compárala con tu casa)\n• Southampton vs Blackburn (Championship · 15:00 UTC)\n  Más de 1.5 goles · 83% · cuota mínima 1.27 (compárala con tu casa)\n• Kifisia vs Atromitos (Super League (Grecia) · 18:00 UTC)\n  Faltas: más de 26.5 (total) · 83% · cuota mínima 1.27 (compárala con tu casa)\nStake sugerido 2.0% de tu banca por pick (tope del día 6.0% en total). Es una probabilidad, no una garantía."
+ "mensaje": "Hoy no hay picks buenos. No apostar también es una decisión."
 }
