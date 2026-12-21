@@ -42,12 +42,19 @@ jobs:
           API_KEY_ODDS: ${{ (github.event.schedule == '0 11 * * *' || inputs.con_odds) && secrets.API_KEY_ODDS || '' }}
         run: python run_actualizar.py
 
+      - name: NBA (panel aparte en site/nba)
+        continue-on-error: true   # si ESPN falla, el fútbol se publica igual
+        timeout-minutes: 10
+        env:
+          API_KEY_ODDS: ${{ (github.event.schedule == '0 11 * * *' || inputs.con_odds) && secrets.API_KEY_ODDS || '' }}
+        run: python nba/run.py --datos nba/data --salida site/nba/index.html
+
       - name: Guardar registro, CLV y cachés en el repo
         if: always()
         run: |
           git config user.name "55-bot"
           git config user.email "55-bot@users.noreply.github.com"
-          git add data
+          git add data nba/data
           if ! git diff --cached --quiet; then
             git commit -m "Actualizar datos ($(date -u +%F\ %H:%M) UTC)"
             git pull --rebase
