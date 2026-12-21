@@ -1,8 +1,9 @@
-import requests
-S = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
-for nombre, p in (("dia", {"dates": "20261219"}), ("rango 10 dias", {"dates": "20261210-20261219"}), ("rango 10 dias limit", {"dates": "20261210-20261219", "limit": 1000}),
-                  ("mes", {"dates": "20261101-20261130", "limit": 1000}), ("mes sin limit", {"dates": "20261101-20261130"}), ("temporada pasada mes", {"dates": "20251101-20251130", "limit": 1000})):
-    try:
-        r = requests.get(S, params=p, timeout=30); j = r.json() if r.status_code == 200 else {}
-        ev = j.get("events", []); print(nombre, r.status_code, "eventos:", len(ev), "estados:", sorted({e["status"]["type"]["name"] for e in ev}), r.url[-60:])
-    except Exception as e: print(nombre, "ERROR", str(e)[:120])
+import sys, datetime as dt
+sys.path.insert(0, "nba")
+import nba_core as N
+P = N.bajar_temporadas()
+fin = [p for p in P.values() if p["final"]]
+print("RESULTADO partidos:", len(P), "finales:", len(fin), "temporadas:", sorted({N.temporada_de(p["fecha"]) for p in P.values()}))
+print("RESULTADO ejemplo:", fin[-1] if fin else None)
+est, bt = N.construir_estado(list(P.values()))
+print("RESULTADO backtest:", {k: v for k, v in N.evaluar_backtest(bt).items() if k != "tramos"})

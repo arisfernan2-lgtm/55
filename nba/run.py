@@ -7,7 +7,7 @@ def main(datos="nba/data", salida="site/nba/index.html", ahora=None, bajar=N.baj
     ahora = ahora or dt.datetime.now(dt.timezone.utc); hoy = ahora.date(); D = lambda n: os.path.join(datos, n)
     P = {p["id"]: p for p in N.cargar_json(D("partidos.json"), [])}
     desde = (max((dt.datetime.fromisoformat(p["fecha"].replace("Z", "+00:00")).date() for p in P.values() if p["final"]), default=dt.date(2025, 10, 1)) - dt.timedelta(days=5)) if P else dt.date(2025, 10, 1)
-    nuevos = bajar(desde, hoy + dt.timedelta(days=2)); P.update(nuevos); partidos = sorted(P.values(), key=lambda p: p["fecha"])
+    nuevos = bajar(desde, hoy + dt.timedelta(days=2), inicial=not P) if bajar is N.bajar_partidos else bajar(desde, hoy + dt.timedelta(days=2)); P.update(nuevos); partidos = sorted(P.values(), key=lambda p: p["fecha"])
     if not nuevos and not P: print("⚠️ ESPN no respondió y no hay caché"); return None
     N.guardar_json(D("partidos.json"), partidos)
     est, bt = N.construir_estado(partidos); back = N.evaluar_backtest(bt); les = lesiones() or N.cargar_json(D("lesiones.json"), {}); N.guardar_json(D("lesiones.json"), les)

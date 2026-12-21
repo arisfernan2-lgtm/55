@@ -26,23 +26,35 @@ def parse_evento(e):
     """Evento ESPN -> dict plano (o None si no es un partido válido)."""
     try:
         c = e["competitions"][0]["competitors"]; h = next(x for x in c if x["homeAway"] == "home"); a = next(x for x in c if x["homeAway"] == "away")
-        fin = e["status"]["type"]["name"] == "STATUS_FINAL"
-        return {"id": str(e["id"]), "fecha": e["date"], "local": nombre(h["team"]["displayName"]), "visita": nombre(a["team"]["displayName"]),
-                "pl": int(float(h["score"])) if fin and h.get("score") not in (None, "") else None,
-                "pv": int(float(a["score"])) if fin and a.get("score") not in (None, "") else None, "final": bool(fin)}
+        est = (e.get("status") or e["competitions"][0].get("status") or {}).get("type", {}).get("name")
+        fin = est == "STATUS_FINAL"
+        sc = lambda x: (x.get("score", {}).get("value") if isinstance(x.get("score"), dict) else x.get("score"))
+        pl, pv = sc(h), sc(a)
+        if fin and (pl in (None, "") or pv in (None, "")): fin = False
+        return {"id": str(e["id"]), "fecha": e["date"], "local": nombre(h["team"].get("displayName") or h["team"].get("name", "")), "visita": nombre(a["team"].get("displayName") or a["team"].get("name", "")),
+                "pl": int(float(pl)) if fin else None, "pv": int(float(pv)) if fin else None, "final": bool(fin)}
     except Exception:
         return None
 
-def bajar_partidos(desde, hasta, get=_get):
-    """Marcadores por mes (ESPN limita el tamaño de la respuesta)."""
+def bajar_temporadas(temporadas=(2026, 2027), get=_get):
+    """Carga inicial: calendario completo de cada equipo (ESPN no acepta rangos de fechas en el marcador). Temporada 2026 = 2025-26."""
+    j = get(f"{ESPN}/teams") or {}; ids = [t["team"]["id"] for t in j.get("sports", [{}])[0].get("leagues", [{}])[0].get("teams", [])]; out = {}
+    for tid in ids:
+        for t in temporadas:
+            for e in (get(f"{ESPN}/teams/{tid}/schedule", {"season": t}) or {}).get("events", []):
+                p = parse_evento(e)
+                if p: out[p["id"]] = p
+    return out
+
+def bajar_partidos(desde, hasta, get=_get, inicial=False):
+    """Incremental: un marcador por día (lo único que ESPN acepta). Con inicial=True baja las temporadas completas."""
+    if inicial: return bajar_temporadas(get=get)
     out, d = {}, desde
     while d <= hasta:
-        fin = min(hasta, (d.replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1))
-        j = get(f"{ESPN}/scoreboard", {"dates": f"{d:%Y%m%d}-{fin:%Y%m%d}", "limit": 1000})
-        for e in (j or {}).get("events", []):
+        for e in (get(f"{ESPN}/scoreboard", {"dates": f"{d:%Y%m%d}"}) or {}).get("events", []):
             p = parse_evento(e)
             if p: out[p["id"]] = p
-        d = fin + dt.timedelta(days=1)
+        d += dt.timedelta(days=1)
     return out
 
 def bajar_lesiones(get=_get):
