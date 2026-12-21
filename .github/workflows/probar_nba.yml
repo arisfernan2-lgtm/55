@@ -1,0 +1,16 @@
+name: Probar fuentes NBA
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - name: Probar
+        env:
+          API_KEY_ODDS: ${{ secrets.API_KEY_ODDS }}
+        run: python tools/probar_nba.py
