@@ -54,7 +54,8 @@ jobs:
         run: |
           git config user.name "55-bot"
           git config user.email "55-bot@users.noreply.github.com"
-          git add data nba/data
+          git add data
+          if [ -d nba/data ]; then git add nba/data; fi
           if ! git diff --cached --quiet; then
             git commit -m "Actualizar datos ($(date -u +%F\ %H:%M) UTC)"
             git pull --rebase
