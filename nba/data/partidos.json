@@ -14917,9 +14917,9 @@
   "fecha": "2026-12-21T01:00Z",
   "local": "Boston Celtics",
   "visita": "Detroit Pistons",
-  "pl": null,
-  "pv": null,
-  "final": false
+  "pl": 118,
+  "pv": 115,
+  "final": true
  },
  {
   "id": "401910157",
@@ -14935,9 +14935,9 @@
   "fecha": "2026-12-21T03:00Z",
   "local": "LA Clippers",
   "visita": "Indiana Pacers",
-  "pl": null,
-  "pv": null,
-  "final": false
+  "pl": 124,
+  "pv": 132,
+  "final": true
  },
  {
   "id": "401910159",

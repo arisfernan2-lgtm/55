@@ -200,6 +200,11 @@
  ],
  "LA Clippers": [
   {
+   "jugador": "Isaiah Jackson",
+   "estado": "Day-To-Day",
+   "detalle": "Jackson will not return to Sunday's game against the Pacers due to an illness, Tomer Azarly of ClutchPoints.com reports."
+  },
+  {
    "jugador": "Yanic Konan Niederhauser",
    "estado": "Out",
    "detalle": "Niederhauser (toe) is listed as out for Sunday's game versus the Pacers, NBA writer Justin Russo reports."
@@ -527,11 +532,6 @@
   }
  ],
  "San Antonio Spurs": [
-  {
-   "jugador": "Tobias Harris",
-   "estado": "Out",
-   "detalle": "Harris (calf) has been ruled out for Sunday's game against the Pelicans, Carolina Teague reports."
-  },
   {
    "jugador": "Jayden Quaintance",
    "estado": "Out",

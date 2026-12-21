@@ -1,9 +1,60 @@
 {
- "generado": "2026-12-21 03:28",
- "fecha_colombia": "2026-12-20",
- "n_picks": 0,
- "picks": [],
- "descartados": {},
+ "generado": "2026-12-21 10:13",
+ "fecha_colombia": "2026-12-21",
+ "n_picks": 3,
+ "picks": [
+  {
+   "partido": "Trabzonspor vs Kocaelispor",
+   "liga": "Süper Lig (Turquía)",
+   "fecha": "2026-12-21",
+   "hora_utc": "17:00",
+   "mercado": "Más de 1.5 goles",
+   "familia": "Tendencias",
+   "nivel": "Alta",
+   "prob": 0.827,
+   "cuota_min": 1.27,
+   "cuota_justa": 1.21,
+   "cuota_mercado": null,
+   "ev_pct": null,
+   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
+   "stake_pct": 2.0
+  },
+  {
+   "partido": "Ath Bilbao vs Betis",
+   "liga": "La Liga",
+   "fecha": "2026-12-21",
+   "hora_utc": "20:00",
+   "mercado": "Más de 1.5 goles",
+   "familia": "Goles",
+   "nivel": "Alta",
+   "prob": 0.798,
+   "cuota_min": 1.32,
+   "cuota_justa": 1.25,
+   "cuota_mercado": null,
+   "ev_pct": null,
+   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
+   "stake_pct": 2.0
+  },
+  {
+   "partido": "Rio Ave vs Benfica",
+   "liga": "Primeira Liga",
+   "fecha": "2026-12-21",
+   "hora_utc": "18:45",
+   "mercado": "Más de 2.5 goles",
+   "familia": "Goles",
+   "nivel": "Alta",
+   "prob": 0.773,
+   "cuota_min": 1.36,
+   "cuota_justa": 1.29,
+   "cuota_mercado": null,
+   "ev_pct": null,
+   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
+   "stake_pct": 2.0
+  }
+ ],
+ "descartados": {
+  "prob o nivel insuficiente": 17
+ },
  "criterios": {
   "max": 3,
   "prob_min": 0.7,
@@ -24,5 +75,5 @@
   "tope_diario_pct": 6.0,
   "max_por_liga": 2
  },
- "mensaje": "Hoy no hay picks buenos. No apostar también es una decisión."
+ "mensaje": "Picks de hoy:\n• Trabzonspor vs Kocaelispor (Süper Lig (Turquía) · 17:00 UTC)\n  Más de 1.5 goles · 83% · cuota mínima 1.27 (compárala con tu casa)\n• Ath Bilbao vs Betis (La Liga · 20:00 UTC)\n  Más de 1.5 goles · 80% · cuota mínima 1.32 (compárala con tu casa)\n• Rio Ave vs Benfica (Primeira Liga · 18:45 UTC)\n  Más de 2.5 goles · 77% · cuota mínima 1.36 (compárala con tu casa)\nStake sugerido 2.0% de tu banca por pick (tope del día 6.0% en total). Es una probabilidad, no una garantía."
 }
