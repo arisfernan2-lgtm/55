@@ -1,29 +1,16 @@
 {
- "generado": "2026-12-22 02:33 UTC",
+ "generado": "2026-12-22 09:57 UTC",
  "aviso": "Paper trading: el modelo NBA aún no demostró ventaja. Máx. 1% de banca por pick.",
  "picks": [
   {
    "mercado": "Total",
-   "seleccion": "Menos",
-   "linea": 233.5,
-   "prob_modelo": 0.5717,
-   "prob_mercado": 0.4999,
-   "cuota": 1.92,
-   "edge": 0.0719,
-   "ev_pct": 9.8,
-   "partido": "LA Clippers vs Denver Nuggets",
-   "inicio": "2026-12-22T03:30Z",
-   "stake_pct": 1.0
-  },
-  {
-   "mercado": "Ganador",
-   "seleccion": "Miami Heat",
-   "linea": null,
-   "prob_modelo": 0.7577,
-   "prob_mercado": 0.7064,
-   "cuota": 1.39,
-   "edge": 0.0513,
-   "ev_pct": 5.3,
+   "seleccion": "Más",
+   "linea": 235.5,
+   "prob_modelo": 0.5545,
+   "prob_mercado": 0.4997,
+   "cuota": 1.99,
+   "edge": 0.0548,
+   "ev_pct": 10.3,
    "partido": "Miami Heat vs Chicago Bulls",
    "inicio": "2026-12-24T00:30Z",
    "stake_pct": 1.0

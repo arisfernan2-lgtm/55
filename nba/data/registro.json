@@ -14,7 +14,7 @@
   "cuota": 2.0,
   "ev_pct": 21.8,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 1
  },
  {
   "id": "401910160|Hándicap|New York Knicks",
@@ -65,7 +65,7 @@
   "cuota": 1.22,
   "ev_pct": 14.5,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 1
  },
  {
   "id": "401910168|Total|Menos",
@@ -82,7 +82,7 @@
   "cuota": 1.92,
   "ev_pct": 9.8,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 1
  },
  {
   "id": "401910177|Ganador|Miami Heat",
@@ -98,6 +98,23 @@
   "prob_mercado": 0.7064,
   "cuota": 1.39,
   "ev_pct": 5.3,
+  "stake_pct": 1.0,
+  "resultado": null
+ },
+ {
+  "id": "401910177|Total|Más",
+  "game_id": "401910177",
+  "dia": "2026-12-22",
+  "inicio": "2026-12-24T00:30Z",
+  "partido": "Miami Heat vs Chicago Bulls",
+  "local": "Miami Heat",
+  "mercado": "Total",
+  "seleccion": "Más",
+  "linea": 235.5,
+  "prob_modelo": 0.5545,
+  "prob_mercado": 0.4997,
+  "cuota": 1.99,
+  "ev_pct": 10.3,
   "stake_pct": 1.0,
   "resultado": null
  }

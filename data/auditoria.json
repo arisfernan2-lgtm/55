@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-22 02:33",
- "n_consejos": 5946,
+ "generado": "2026-12-22 09:57",
+ "n_consejos": 5954,
  "n_alertas": 5,
  "estado": "5 tipos de alerta",
  "alertas": [
@@ -46,7 +46,7 @@
    "tipo": "cuota_atipica_vs_consenso",
    "gravedad": "media",
    "detalle": "La mejor cuota supera en más de 20% a la media de las casas (en tus datos eso pasa en ~1-2% de las selecciones). No apuestes a esa cuota sin verificarla en tu casa.",
-   "n": 14,
+   "n": 15,
    "ejemplos": [
     "SP1_20261212_Malaga_Barcelona: mejor cuota 24% sobre la media",
     "SP1_20261213_Ath Madrid_Valencia: mejor cuota 23% sobre la media",

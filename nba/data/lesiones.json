@@ -205,7 +205,7 @@
   {
    "jugador": "T.J. McConnell",
    "estado": "Out",
-   "detalle": "McConnell (hamstring) is questionable for Monday's game against the Lakers."
+   "detalle": "McConnell (hamstring) is out for Monday's meeting with the Lakers."
   },
   {
    "jugador": "Braden Smith",
@@ -261,7 +261,7 @@
   {
    "jugador": "Jaylen Wells",
    "estado": "Day-To-Day",
-   "detalle": "Wells finished with eight points (3-5 FG, 2-3 3Pt), four rebounds and three assists across 20 minutes in Saturday's 136-103 win over Milwauk"
+   "detalle": "Wells (neck) did not return to Monday's 102-90 win over the Pelicans, finishing with seven points (3-4 FG, 1-2 3Pt), two rebounds and one tu"
   },
   {
    "jugador": "Karim Lopez",
@@ -492,14 +492,14 @@
  ],
  "Portland Trail Blazers": [
   {
-   "jugador": "Ja Morant",
-   "estado": "Day-To-Day",
-   "detalle": "Morant is questionable to return to Monday's game in Brooklyn due to a nose contusion."
-  },
-  {
    "jugador": "Robert Williams III",
    "estado": "Day-To-Day",
-   "detalle": "Williams is questionable to return to Monday's game against the Nets due to a left knee injury."
+   "detalle": "Williams (knee) has been ruled out for the remainder of Monday's game against Brooklyn."
+  },
+  {
+   "jugador": "Ja Morant",
+   "estado": "Out",
+   "detalle": "Morant (nose) won't return to Monday's game versus the Nets."
   },
   {
    "jugador": "Damian Lillard",

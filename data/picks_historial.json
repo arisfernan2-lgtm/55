@@ -298,5 +298,29 @@
   "prob": 0.773,
   "cuota_min": 1.36,
   "stake_pct": 2.0
+ },
+ {
+  "dia": "2026-12-22",
+  "partido": "Sp Braga vs Academico Viseu",
+  "liga": "Primeira Liga",
+  "fecha": "2026-12-22",
+  "mercado": "Más de 1.5 goles",
+  "familia": "Tendencias",
+  "nivel": "Alta",
+  "prob": 0.805,
+  "cuota_min": 1.31,
+  "stake_pct": 2.0
+ },
+ {
+  "dia": "2026-12-22",
+  "partido": "Sp Lisbon vs Estoril",
+  "liga": "Primeira Liga",
+  "fecha": "2026-12-22",
+  "mercado": "Sp Lisbon: más de 4.5 tiros a puerta",
+  "familia": "Tiros a puerta",
+  "nivel": "Alta",
+  "prob": 0.757,
+  "cuota_min": 1.39,
+  "stake_pct": 2.0
  }
 ]
