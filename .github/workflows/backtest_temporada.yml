@@ -1,0 +1,38 @@
+name: Backtest de la temporada (simulado)
+on:
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: "Fecha de inicio (AAAA-MM-DD)"
+        default: "2025-08-01"
+      bloque:
+        description: "Días por bloque (más grande = más rápido)"
+        default: "14"
+permissions:
+  contents: write
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Backtest aislado en una copia temporal
+        env:
+          API_KEY_FD: ${{ secrets.API_KEY_FD }}
+        run: python tools/backtest_temporada.py --desde "${{ inputs.desde }}" --bloque "${{ inputs.bloque }}"
+      - name: Guardar SOLO el resultado
+        if: success()
+        run: |
+          git config user.name "55-bot"
+          git config user.email "55-bot@users.noreply.github.com"
+          git add data/backtest_temporada.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Backtest simulado de la temporada"
+            git pull --rebase
+            git push
+          fi
