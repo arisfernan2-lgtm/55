@@ -31,7 +31,7 @@
   "cuota": 2.0,
   "ev_pct": 18.9,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 0
  },
  {
   "id": "401910161|Total|Menos",
@@ -48,7 +48,7 @@
   "cuota": 2.02,
   "ev_pct": 17.2,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 0
  },
  {
   "id": "401910166|Ganador|San Antonio Spurs",
@@ -81,6 +81,23 @@
   "prob_mercado": 0.4999,
   "cuota": 1.92,
   "ev_pct": 9.8,
+  "stake_pct": 1.0,
+  "resultado": null
+ },
+ {
+  "id": "401910177|Ganador|Miami Heat",
+  "game_id": "401910177",
+  "dia": "2026-12-22",
+  "inicio": "2026-12-24T00:30Z",
+  "partido": "Miami Heat vs Chicago Bulls",
+  "local": "Miami Heat",
+  "mercado": "Ganador",
+  "seleccion": "Miami Heat",
+  "linea": null,
+  "prob_modelo": 0.7577,
+  "prob_mercado": 0.7064,
+  "cuota": 1.39,
+  "ev_pct": 5.3,
   "stake_pct": 1.0,
   "resultado": null
  }

@@ -154,14 +154,24 @@
  ],
  "Golden State Warriors": [
   {
-   "jugador": "Draymond Green",
+   "jugador": "Gary Payton II",
    "estado": "Day-To-Day",
-   "detalle": "Green (abdomen) has been ruled out for Sunday's game against the Bucks."
+   "detalle": "Payton is questionable for Tuesday's game against the Mavericks due to a left ankle sprain."
   },
   {
    "jugador": "De'Anthony Melton",
    "estado": "Out",
-   "detalle": "Melton (knee) is listed as out for Sunday's game versus Milwaukee."
+   "detalle": "Melton (knee) is questionable for Tuesday's game against the Mavericks, Anthony Slater of ESPN.com reports."
+  },
+  {
+   "jugador": "Al Horford",
+   "estado": "Day-To-Day",
+   "detalle": "Horford (back) is questionable for Tuesday's game against the Mavericks."
+  },
+  {
+   "jugador": "Draymond Green",
+   "estado": "Day-To-Day",
+   "detalle": "Green (abdomen) is questionable for Tuesday's game against the Mavericks, Anthony Slater of ESPN.com reports."
   },
   {
    "jugador": "Moses Moody",
@@ -193,13 +203,8 @@
  ],
  "Indiana Pacers": [
   {
-   "jugador": "Johnny Furphy",
-   "estado": "Day-To-Day",
-   "detalle": "Furphy (left knee injury management) is listed as questionable for Monday's game against the Lakers."
-  },
-  {
    "jugador": "T.J. McConnell",
-   "estado": "Day-To-Day",
+   "estado": "Out",
    "detalle": "McConnell (hamstring) is questionable for Monday's game against the Lakers."
   },
   {
@@ -250,14 +255,14 @@
    "jugador": "Adou Thiero",
    "estado": "Out",
    "detalle": "Thiero (face) has been ruled out for Monday's game against the Pacers."
-  },
-  {
-   "jugador": "Matisse Thybulle",
-   "estado": "Day-To-Day",
-   "detalle": "Thybulle (knee) is questionable for Monday's game against the Pacers, Thuc Nhi Nguyen of the Los Angeles Times reports."
   }
  ],
  "Memphis Grizzlies": [
+  {
+   "jugador": "Jaylen Wells",
+   "estado": "Day-To-Day",
+   "detalle": "Wells finished with eight points (3-5 FG, 2-3 3Pt), four rebounds and three assists across 20 minutes in Saturday's 136-103 win over Milwauk"
+  },
   {
    "jugador": "Karim Lopez",
    "estado": "Out",
@@ -486,6 +491,16 @@
   }
  ],
  "Portland Trail Blazers": [
+  {
+   "jugador": "Ja Morant",
+   "estado": "Day-To-Day",
+   "detalle": "Morant is questionable to return to Monday's game in Brooklyn due to a nose contusion."
+  },
+  {
+   "jugador": "Robert Williams III",
+   "estado": "Day-To-Day",
+   "detalle": "Williams is questionable to return to Monday's game against the Nets due to a left knee injury."
+  },
   {
    "jugador": "Damian Lillard",
    "estado": "Out",

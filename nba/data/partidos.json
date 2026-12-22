@@ -14944,27 +14944,27 @@
   "fecha": "2026-12-22T00:00Z",
   "local": "Charlotte Hornets",
   "visita": "Philadelphia 76ers",
-  "pl": null,
-  "pv": null,
-  "final": false
+  "pl": 107,
+  "pv": 96,
+  "final": true
  },
  {
   "id": "401910160",
   "fecha": "2026-12-22T00:00Z",
   "local": "Cleveland Cavaliers",
   "visita": "New York Knicks",
-  "pl": null,
-  "pv": null,
-  "final": false
+  "pl": 107,
+  "pv": 100,
+  "final": true
  },
  {
   "id": "401910161",
   "fecha": "2026-12-22T00:00Z",
   "local": "Orlando Magic",
   "visita": "Sacramento Kings",
-  "pl": null,
-  "pv": null,
-  "final": false
+  "pl": 136,
+  "pv": 103,
+  "final": true
  },
  {
   "id": "401910162",
