@@ -1,0 +1,5059 @@
+{
+ "generado": "2026-12-22 01:23 UTC",
+ "aviso": "SIMULACIÓN walk-forward (bloques de 14 días). No es dinero real ni resultados en vivo.",
+ "desde": "2025-08-01",
+ "corte_mitades": "2026-03-07",
+ "n_cerrados": 53744,
+ "partidos": 7892,
+ "global": {
+  "n": 53744,
+  "partidos": 7892,
+  "acierto": 0.7082,
+  "prob_dicha": 0.7071,
+  "brecha": 0.0011,
+  "ic95": 0.0038
+ },
+ "por_familia": [
+  {
+   "grupo": "Tendencias",
+   "n": 22140,
+   "partidos": 7837,
+   "acierto": 0.6897,
+   "prob_dicha": 0.6918,
+   "brecha": -0.0021,
+   "ic95": 0.0061,
+   "h1": {
+    "n": 11093,
+    "partidos": 3893,
+    "acierto": 0.6886,
+    "prob_dicha": 0.694,
+    "brecha": -0.0054,
+    "ic95": 0.0086
+   },
+   "h2": {
+    "n": 11047,
+    "partidos": 3944,
+    "acierto": 0.6908,
+    "prob_dicha": 0.6895,
+    "brecha": 0.0013,
+    "ic95": 0.0086
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "grupo": "Tarjetas",
+   "n": 6435,
+   "partidos": 5114,
+   "acierto": 0.7274,
+   "prob_dicha": 0.7175,
+   "brecha": 0.0099,
+   "ic95": 0.0109,
+   "h1": {
+    "n": 3210,
+    "partidos": 2539,
+    "acierto": 0.7315,
+    "prob_dicha": 0.7169,
+    "brecha": 0.0145,
+    "ic95": 0.0153
+   },
+   "h2": {
+    "n": 3225,
+    "partidos": 2575,
+    "acierto": 0.7234,
+    "prob_dicha": 0.718,
+    "brecha": 0.0054,
+    "ic95": 0.0154
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "grupo": "Tiros a puerta",
+   "n": 6131,
+   "partidos": 5015,
+   "acierto": 0.7167,
+   "prob_dicha": 0.7103,
+   "brecha": 0.0064,
+   "ic95": 0.0113,
+   "h1": {
+    "n": 2952,
+    "partidos": 2446,
+    "acierto": 0.7168,
+    "prob_dicha": 0.7107,
+    "brecha": 0.0061,
+    "ic95": 0.0163
+   },
+   "h2": {
+    "n": 3179,
+    "partidos": 2569,
+    "acierto": 0.7166,
+    "prob_dicha": 0.7099,
+    "brecha": 0.0066,
+    "ic95": 0.0157
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "grupo": "Goles",
+   "n": 4631,
+   "partidos": 4562,
+   "acierto": 0.7508,
+   "prob_dicha": 0.7499,
+   "brecha": 0.0009,
+   "ic95": 0.0125,
+   "h1": {
+    "n": 2246,
+    "partidos": 2237,
+    "acierto": 0.7538,
+    "prob_dicha": 0.7469,
+    "brecha": 0.0069,
+    "ic95": 0.0178
+   },
+   "h2": {
+    "n": 2385,
+    "partidos": 2325,
+    "acierto": 0.748,
+    "prob_dicha": 0.7527,
+    "brecha": -0.0047,
+    "ic95": 0.0174
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "grupo": "Tiros",
+   "n": 4421,
+   "partidos": 3918,
+   "acierto": 0.7105,
+   "prob_dicha": 0.7114,
+   "brecha": -0.0009,
+   "ic95": 0.0134,
+   "h1": {
+    "n": 2301,
+    "partidos": 2034,
+    "acierto": 0.7166,
+    "prob_dicha": 0.711,
+    "brecha": 0.0057,
+    "ic95": 0.0184
+   },
+   "h2": {
+    "n": 2120,
+    "partidos": 1884,
+    "acierto": 0.7038,
+    "prob_dicha": 0.7118,
+    "brecha": -0.0081,
+    "ic95": 0.0194
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "grupo": "Corners",
+   "n": 4242,
+   "partidos": 3898,
+   "acierto": 0.6893,
+   "prob_dicha": 0.7015,
+   "brecha": -0.0123,
+   "ic95": 0.0139,
+   "h1": {
+    "n": 2116,
+    "partidos": 1963,
+    "acierto": 0.6994,
+    "prob_dicha": 0.7014,
+    "brecha": -0.0019,
+    "ic95": 0.0195
+   },
+   "h2": {
+    "n": 2126,
+    "partidos": 1935,
+    "acierto": 0.6792,
+    "prob_dicha": 0.7017,
+    "brecha": -0.0225,
+    "ic95": 0.0198
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "grupo": "Faltas",
+   "n": 3821,
+   "partidos": 3820,
+   "acierto": 0.7276,
+   "prob_dicha": 0.7192,
+   "brecha": 0.0083,
+   "ic95": 0.0141,
+   "h1": {
+    "n": 1927,
+    "partidos": 1926,
+    "acierto": 0.7312,
+    "prob_dicha": 0.719,
+    "brecha": 0.0122,
+    "ic95": 0.0198
+   },
+   "h2": {
+    "n": 1894,
+    "partidos": 1894,
+    "acierto": 0.7239,
+    "prob_dicha": 0.7194,
+    "brecha": 0.0045,
+    "ic95": 0.0201
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "grupo": "Resultado",
+   "n": 1761,
+   "partidos": 1697,
+   "acierto": 0.7621,
+   "prob_dicha": 0.7467,
+   "brecha": 0.0154,
+   "ic95": 0.0199,
+   "h1": {
+    "n": 842,
+    "partidos": 815,
+    "acierto": 0.7743,
+    "prob_dicha": 0.7457,
+    "brecha": 0.0287,
+    "ic95": 0.0282
+   },
+   "h2": {
+    "n": 919,
+    "partidos": 882,
+    "acierto": 0.7508,
+    "prob_dicha": 0.7476,
+    "brecha": 0.0032,
+    "ic95": 0.028
+   },
+   "confirmada": true,
+   "falla_confirmada": false
+  },
+  {
+   "grupo": "Valor de precio",
+   "n": 162,
+   "partidos": 147,
+   "acierto": 0.3272,
+   "prob_dicha": 0.3699,
+   "brecha": -0.0427,
+   "ic95": 0.0722,
+   "h1": {
+    "n": 51,
+    "partidos": 48,
+    "acierto": 0.2745,
+    "prob_dicha": 0.3178,
+    "brecha": -0.0433,
+    "ic95": 0.1225
+   },
+   "h2": {
+    "n": 111,
+    "partidos": 99,
+    "acierto": 0.3514,
+    "prob_dicha": 0.3938,
+    "brecha": -0.0424,
+    "ic95": 0.0888
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  }
+ ],
+ "por_liga": [
+  {
+   "grupo": "Championship",
+   "n": 5562,
+   "partidos": 816,
+   "acierto": 0.7003,
+   "prob_dicha": 0.7062,
+   "brecha": -0.0059,
+   "ic95": 0.012,
+   "h1": {
+    "n": 2877,
+    "partidos": 420,
+    "acierto": 0.7136,
+    "prob_dicha": 0.7063,
+    "brecha": 0.0073,
+    "ic95": 0.0165
+   },
+   "h2": {
+    "n": 2685,
+    "partidos": 396,
+    "acierto": 0.686,
+    "prob_dicha": 0.7061,
+    "brecha": -0.0201,
+    "ic95": 0.0176
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "grupo": "La Liga 2",
+   "n": 4563,
+   "partidos": 671,
+   "acierto": 0.7147,
+   "prob_dicha": 0.712,
+   "brecha": 0.0027,
+   "ic95": 0.0131,
+   "h1": {
+    "n": 2108,
+    "partidos": 309,
+    "acierto": 0.7149,
+    "prob_dicha": 0.709,
+    "brecha": 0.0059,
+    "ic95": 0.0193
+   },
+   "h2": {
+    "n": 2455,
+    "partidos": 362,
+    "acierto": 0.7145,
+    "prob_dicha": 0.7146,
+    "brecha": -0.0001,
+    "ic95": 0.0179
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "grupo": "Serie B",
+   "n": 3792,
+   "partidos": 559,
+   "acierto": 0.7041,
+   "prob_dicha": 0.7112,
+   "brecha": -0.0071,
+   "ic95": 0.0145,
+   "h1": {
+    "n": 1885,
+    "partidos": 279,
+    "acierto": 0.7109,
+    "prob_dicha": 0.7123,
+    "brecha": -0.0014,
+    "ic95": 0.0205
+   },
+   "h2": {
+    "n": 1907,
+    "partidos": 280,
+    "acierto": 0.6974,
+    "prob_dicha": 0.7102,
+    "brecha": -0.0128,
+    "ic95": 0.0206
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "grupo": "La Liga",
+   "n": 3791,
+   "partidos": 552,
+   "acierto": 0.7251,
+   "prob_dicha": 0.7098,
+   "brecha": 0.0153,
+   "ic95": 0.0142,
+   "h1": {
+    "n": 1795,
+    "partidos": 261,
+    "acierto": 0.7226,
+    "prob_dicha": 0.7105,
+    "brecha": 0.0121,
+    "ic95": 0.0207
+   },
+   "h2": {
+    "n": 1996,
+    "partidos": 291,
+    "acierto": 0.7275,
+    "prob_dicha": 0.7092,
+    "brecha": 0.0182,
+    "ic95": 0.0195
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "grupo": "Premier League",
+   "n": 3716,
+   "partidos": 540,
+   "acierto": 0.7016,
+   "prob_dicha": 0.7033,
+   "brecha": -0.0018,
+   "ic95": 0.0147,
+   "h1": {
+    "n": 1999,
+    "partidos": 291,
+    "acierto": 0.7019,
+    "prob_dicha": 0.7066,
+    "brecha": -0.0048,
+    "ic95": 0.0201
+   },
+   "h2": {
+    "n": 1717,
+    "partidos": 249,
+    "acierto": 0.7012,
+    "prob_dicha": 0.6994,
+    "brecha": 0.0018,
+    "ic95": 0.0217
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "grupo": "Serie A",
+   "n": 3667,
+   "partidos": 540,
+   "acierto": 0.7142,
+   "prob_dicha": 0.708,
+   "brecha": 0.0062,
+   "ic95": 0.0146,
+   "h1": {
+    "n": 1859,
+    "partidos": 271,
+    "acierto": 0.7176,
+    "prob_dicha": 0.709,
+    "brecha": 0.0086,
+    "ic95": 0.0205
+   },
+   "h2": {
+    "n": 1808,
+    "partidos": 269,
+    "acierto": 0.7107,
+    "prob_dicha": 0.7071,
+    "brecha": 0.0037,
+    "ic95": 0.0209
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "grupo": "2. Bundesliga",
+   "n": 3116,
+   "partidos": 450,
+   "acierto": 0.7086,
+   "prob_dicha": 0.7001,
+   "brecha": 0.0085,
+   "ic95": 0.016,
+   "h1": {
+    "n": 1522,
+    "partidos": 218,
+    "acierto": 0.7188,
+    "prob_dicha": 0.7021,
+    "brecha": 0.0167,
+    "ic95": 0.0226
+   },
+   "h2": {
+    "n": 1594,
+    "partidos": 232,
+    "acierto": 0.6989,
+    "prob_dicha": 0.6981,
+    "brecha": 0.0008,
+    "ic95": 0.0225
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "grupo": "Eredivisie",
+   "n": 3116,
+   "partidos": 457,
+   "acierto": 0.7067,
+   "prob_dicha": 0.7046,
+   "brecha": 0.0021,
+   "ic95": 0.016,
+   "h1": {
+    "n": 1542,
+    "partidos": 226,
+    "acierto": 0.7069,
+    "prob_dicha": 0.7081,
+    "brecha": -0.0012,
+    "ic95": 0.0227
+   },
+   "h2": {
+    "n": 1574,
+    "partidos": 231,
+    "acierto": 0.7065,
+    "prob_dicha": 0.7011,
+    "brecha": 0.0054,
+    "ic95": 0.0225
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "grupo": "Süper Lig (Turquía)",
+   "n": 3059,
+   "partidos": 449,
+   "acierto": 0.7077,
+   "prob_dicha": 0.7069,
+   "brecha": 0.0008,
+   "ic95": 0.0161,
+   "h1": {
+    "n": 1469,
+    "partidos": 216,
+    "acierto": 0.7141,
+    "prob_dicha": 0.7078,
+    "brecha": 0.0063,
+    "ic95": 0.0231
+   },
+   "h2": {
+    "n": 1590,
+    "partidos": 233,
+    "acierto": 0.7019,
+    "prob_dicha": 0.7062,
+    "brecha": -0.0043,
+    "ic95": 0.0225
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "grupo": "Primeira Liga",
+   "n": 3001,
+   "partidos": 438,
+   "acierto": 0.7094,
+   "prob_dicha": 0.7138,
+   "brecha": -0.0044,
+   "ic95": 0.0162,
+   "h1": {
+    "n": 1488,
+    "partidos": 217,
+    "acierto": 0.7198,
+    "prob_dicha": 0.7155,
+    "brecha": 0.0042,
+    "ic95": 0.0228
+   },
+   "h2": {
+    "n": 1513,
+    "partidos": 221,
+    "acierto": 0.6993,
+    "prob_dicha": 0.7122,
+    "brecha": -0.0129,
+    "ic95": 0.0231
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "grupo": "Pro League (Bélgica)",
+   "n": 2967,
+   "partidos": 438,
+   "acierto": 0.7037,
+   "prob_dicha": 0.7063,
+   "brecha": -0.0025,
+   "ic95": 0.0164,
+   "h1": {
+    "n": 1424,
+    "partidos": 209,
+    "acierto": 0.6994,
+    "prob_dicha": 0.7078,
+    "brecha": -0.0083,
+    "ic95": 0.0238
+   },
+   "h2": {
+    "n": 1543,
+    "partidos": 229,
+    "acierto": 0.7077,
+    "prob_dicha": 0.7049,
+    "brecha": 0.0029,
+    "ic95": 0.0227
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "grupo": "Bundesliga",
+   "n": 2955,
+   "partidos": 432,
+   "acierto": 0.7052,
+   "prob_dicha": 0.6968,
+   "brecha": 0.0085,
+   "ic95": 0.0164,
+   "h1": {
+    "n": 1495,
+    "partidos": 217,
+    "acierto": 0.6997,
+    "prob_dicha": 0.6974,
+    "brecha": 0.0023,
+    "ic95": 0.0232
+   },
+   "h2": {
+    "n": 1460,
+    "partidos": 215,
+    "acierto": 0.711,
+    "prob_dicha": 0.6961,
+    "brecha": 0.0148,
+    "ic95": 0.0233
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "grupo": "Ligue 2",
+   "n": 2951,
+   "partidos": 439,
+   "acierto": 0.7042,
+   "prob_dicha": 0.7077,
+   "brecha": -0.0035,
+   "ic95": 0.0165,
+   "h1": {
+    "n": 1530,
+    "partidos": 228,
+    "acierto": 0.717,
+    "prob_dicha": 0.7065,
+    "brecha": 0.0105,
+    "ic95": 0.0226
+   },
+   "h2": {
+    "n": 1421,
+    "partidos": 211,
+    "acierto": 0.6904,
+    "prob_dicha": 0.7089,
+    "brecha": -0.0186,
+    "ic95": 0.024
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "grupo": "Ligue 1",
+   "n": 2882,
+   "partidos": 432,
+   "acierto": 0.7054,
+   "prob_dicha": 0.7031,
+   "brecha": 0.0023,
+   "ic95": 0.0166,
+   "h1": {
+    "n": 1461,
+    "partidos": 217,
+    "acierto": 0.6906,
+    "prob_dicha": 0.7038,
+    "brecha": -0.0132,
+    "ic95": 0.0237
+   },
+   "h2": {
+    "n": 1421,
+    "partidos": 215,
+    "acierto": 0.7206,
+    "prob_dicha": 0.7025,
+    "brecha": 0.0182,
+    "ic95": 0.0233
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "grupo": "Scottish Premiership",
+   "n": 2318,
+   "partidos": 339,
+   "acierto": 0.7019,
+   "prob_dicha": 0.705,
+   "brecha": -0.0031,
+   "ic95": 0.0186,
+   "h1": {
+    "n": 1179,
+    "partidos": 173,
+    "acierto": 0.6845,
+    "prob_dicha": 0.7065,
+    "brecha": -0.0221,
+    "ic95": 0.0265
+   },
+   "h2": {
+    "n": 1139,
+    "partidos": 166,
+    "acierto": 0.7199,
+    "prob_dicha": 0.7034,
+    "brecha": 0.0165,
+    "ic95": 0.0261
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "grupo": "Super League (Grecia)",
+   "n": 2288,
+   "partidos": 340,
+   "acierto": 0.7198,
+   "prob_dicha": 0.7187,
+   "brecha": 0.0012,
+   "ic95": 0.0184,
+   "h1": {
+    "n": 1105,
+    "partidos": 161,
+    "acierto": 0.7303,
+    "prob_dicha": 0.7175,
+    "brecha": 0.0128,
+    "ic95": 0.0262
+   },
+   "h2": {
+    "n": 1183,
+    "partidos": 179,
+    "acierto": 0.7101,
+    "prob_dicha": 0.7198,
+    "brecha": -0.0097,
+    "ic95": 0.0259
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  }
+ ],
+ "celdas": [
+  {
+   "liga": "Championship",
+   "familia": "Tendencias",
+   "n": 2312,
+   "partidos": 813,
+   "acierto": 0.6942,
+   "prob_dicha": 0.6945,
+   "brecha": -0.0003,
+   "ic95": 0.0188,
+   "h1": {
+    "n": 1212,
+    "partidos": 420,
+    "acierto": 0.7145,
+    "prob_dicha": 0.698,
+    "brecha": 0.0166,
+    "ic95": 0.0254
+   },
+   "h2": {
+    "n": 1100,
+    "partidos": 393,
+    "acierto": 0.6718,
+    "prob_dicha": 0.6908,
+    "brecha": -0.0189,
+    "ic95": 0.0277
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "La Liga 2",
+   "familia": "Tendencias",
+   "n": 1883,
+   "partidos": 667,
+   "acierto": 0.6952,
+   "prob_dicha": 0.7042,
+   "brecha": -0.009,
+   "ic95": 0.0208,
+   "h1": {
+    "n": 873,
+    "partidos": 308,
+    "acierto": 0.6987,
+    "prob_dicha": 0.7042,
+    "brecha": -0.0055,
+    "ic95": 0.0304
+   },
+   "h2": {
+    "n": 1010,
+    "partidos": 359,
+    "acierto": 0.6921,
+    "prob_dicha": 0.7042,
+    "brecha": -0.0121,
+    "ic95": 0.0285
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Serie B",
+   "familia": "Tendencias",
+   "n": 1581,
+   "partidos": 545,
+   "acierto": 0.7097,
+   "prob_dicha": 0.7103,
+   "brecha": -0.0007,
+   "ic95": 0.0224,
+   "h1": {
+    "n": 790,
+    "partidos": 272,
+    "acierto": 0.7203,
+    "prob_dicha": 0.7147,
+    "brecha": 0.0056,
+    "ic95": 0.0313
+   },
+   "h2": {
+    "n": 791,
+    "partidos": 273,
+    "acierto": 0.6991,
+    "prob_dicha": 0.706,
+    "brecha": -0.0069,
+    "ic95": 0.032
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Premier League",
+   "familia": "Tendencias",
+   "n": 1556,
+   "partidos": 539,
+   "acierto": 0.6729,
+   "prob_dicha": 0.6809,
+   "brecha": -0.008,
+   "ic95": 0.0233,
+   "h1": {
+    "n": 837,
+    "partidos": 291,
+    "acierto": 0.6726,
+    "prob_dicha": 0.6825,
+    "brecha": -0.0098,
+    "ic95": 0.0318
+   },
+   "h2": {
+    "n": 719,
+    "partidos": 248,
+    "acierto": 0.6732,
+    "prob_dicha": 0.6791,
+    "brecha": -0.0059,
+    "ic95": 0.0343
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "La Liga",
+   "familia": "Tendencias",
+   "n": 1552,
+   "partidos": 547,
+   "acierto": 0.7094,
+   "prob_dicha": 0.6996,
+   "brecha": 0.0098,
+   "ic95": 0.0226,
+   "h1": {
+    "n": 741,
+    "partidos": 258,
+    "acierto": 0.6923,
+    "prob_dicha": 0.7038,
+    "brecha": -0.0115,
+    "ic95": 0.0332
+   },
+   "h2": {
+    "n": 811,
+    "partidos": 289,
+    "acierto": 0.725,
+    "prob_dicha": 0.6957,
+    "brecha": 0.0293,
+    "ic95": 0.0307
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Serie A",
+   "familia": "Tendencias",
+   "n": 1495,
+   "partidos": 539,
+   "acierto": 0.7064,
+   "prob_dicha": 0.6998,
+   "brecha": 0.0066,
+   "ic95": 0.0231,
+   "h1": {
+    "n": 773,
+    "partidos": 271,
+    "acierto": 0.696,
+    "prob_dicha": 0.7057,
+    "brecha": -0.0097,
+    "ic95": 0.0324
+   },
+   "h2": {
+    "n": 722,
+    "partidos": 268,
+    "acierto": 0.7175,
+    "prob_dicha": 0.6935,
+    "brecha": 0.024,
+    "ic95": 0.0328
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "2. Bundesliga",
+   "familia": "Tendencias",
+   "n": 1316,
+   "partidos": 445,
+   "acierto": 0.6771,
+   "prob_dicha": 0.6749,
+   "brecha": 0.0021,
+   "ic95": 0.0253,
+   "h1": {
+    "n": 644,
+    "partidos": 217,
+    "acierto": 0.6832,
+    "prob_dicha": 0.6765,
+    "brecha": 0.0067,
+    "ic95": 0.0359
+   },
+   "h2": {
+    "n": 672,
+    "partidos": 228,
+    "acierto": 0.6711,
+    "prob_dicha": 0.6734,
+    "brecha": -0.0023,
+    "ic95": 0.0355
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Süper Lig (Turquía)",
+   "familia": "Tendencias",
+   "n": 1275,
+   "partidos": 448,
+   "acierto": 0.6753,
+   "prob_dicha": 0.6889,
+   "brecha": -0.0137,
+   "ic95": 0.0257,
+   "h1": {
+    "n": 615,
+    "partidos": 216,
+    "acierto": 0.6813,
+    "prob_dicha": 0.6895,
+    "brecha": -0.0082,
+    "ic95": 0.0368
+   },
+   "h2": {
+    "n": 660,
+    "partidos": 232,
+    "acierto": 0.6697,
+    "prob_dicha": 0.6884,
+    "brecha": -0.0187,
+    "ic95": 0.0359
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Eredivisie",
+   "familia": "Tendencias",
+   "n": 1261,
+   "partidos": 453,
+   "acierto": 0.6804,
+   "prob_dicha": 0.6798,
+   "brecha": 0.0007,
+   "ic95": 0.0257,
+   "h1": {
+    "n": 625,
+    "partidos": 224,
+    "acierto": 0.6912,
+    "prob_dicha": 0.685,
+    "brecha": 0.0062,
+    "ic95": 0.0362
+   },
+   "h2": {
+    "n": 636,
+    "partidos": 229,
+    "acierto": 0.6698,
+    "prob_dicha": 0.6746,
+    "brecha": -0.0047,
+    "ic95": 0.0365
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Primeira Liga",
+   "familia": "Tendencias",
+   "n": 1251,
+   "partidos": 435,
+   "acierto": 0.6851,
+   "prob_dicha": 0.7021,
+   "brecha": -0.017,
+   "ic95": 0.0257,
+   "h1": {
+    "n": 621,
+    "partidos": 216,
+    "acierto": 0.6844,
+    "prob_dicha": 0.7056,
+    "brecha": -0.0212,
+    "ic95": 0.0366
+   },
+   "h2": {
+    "n": 630,
+    "partidos": 219,
+    "acierto": 0.6857,
+    "prob_dicha": 0.6986,
+    "brecha": -0.0129,
+    "ic95": 0.0363
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Pro League (Bélgica)",
+   "familia": "Tendencias",
+   "n": 1219,
+   "partidos": 437,
+   "acierto": 0.6784,
+   "prob_dicha": 0.6814,
+   "brecha": -0.003,
+   "ic95": 0.0262,
+   "h1": {
+    "n": 588,
+    "partidos": 209,
+    "acierto": 0.6718,
+    "prob_dicha": 0.6827,
+    "brecha": -0.0109,
+    "ic95": 0.038
+   },
+   "h2": {
+    "n": 631,
+    "partidos": 228,
+    "acierto": 0.6846,
+    "prob_dicha": 0.6802,
+    "brecha": 0.0044,
+    "ic95": 0.0363
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Bundesliga",
+   "familia": "Tendencias",
+   "n": 1213,
+   "partidos": 431,
+   "acierto": 0.6719,
+   "prob_dicha": 0.666,
+   "brecha": 0.0059,
+   "ic95": 0.0264,
+   "h1": {
+    "n": 622,
+    "partidos": 217,
+    "acierto": 0.6543,
+    "prob_dicha": 0.6654,
+    "brecha": -0.011,
+    "ic95": 0.0374
+   },
+   "h2": {
+    "n": 591,
+    "partidos": 214,
+    "acierto": 0.6904,
+    "prob_dicha": 0.6667,
+    "brecha": 0.0237,
+    "ic95": 0.0373
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Ligue 2",
+   "familia": "Tendencias",
+   "n": 1192,
+   "partidos": 434,
+   "acierto": 0.698,
+   "prob_dicha": 0.7057,
+   "brecha": -0.0077,
+   "ic95": 0.0261,
+   "h1": {
+    "n": 620,
+    "partidos": 224,
+    "acierto": 0.6903,
+    "prob_dicha": 0.7066,
+    "brecha": -0.0162,
+    "ic95": 0.0364
+   },
+   "h2": {
+    "n": 572,
+    "partidos": 210,
+    "acierto": 0.7063,
+    "prob_dicha": 0.7048,
+    "brecha": 0.0015,
+    "ic95": 0.0373
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Ligue 1",
+   "familia": "Tendencias",
+   "n": 1151,
+   "partidos": 428,
+   "acierto": 0.6751,
+   "prob_dicha": 0.6835,
+   "brecha": -0.0084,
+   "ic95": 0.0271,
+   "h1": {
+    "n": 592,
+    "partidos": 217,
+    "acierto": 0.6554,
+    "prob_dicha": 0.6845,
+    "brecha": -0.0291,
+    "ic95": 0.0383
+   },
+   "h2": {
+    "n": 559,
+    "partidos": 211,
+    "acierto": 0.6959,
+    "prob_dicha": 0.6824,
+    "brecha": 0.0135,
+    "ic95": 0.0381
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Scottish Premiership",
+   "familia": "Tendencias",
+   "n": 942,
+   "partidos": 339,
+   "acierto": 0.6921,
+   "prob_dicha": 0.6785,
+   "brecha": 0.0136,
+   "ic95": 0.0295,
+   "h1": {
+    "n": 482,
+    "partidos": 173,
+    "acierto": 0.666,
+    "prob_dicha": 0.6837,
+    "brecha": -0.0177,
+    "ic95": 0.0421
+   },
+   "h2": {
+    "n": 460,
+    "partidos": 166,
+    "acierto": 0.7196,
+    "prob_dicha": 0.673,
+    "brecha": 0.0465,
+    "ic95": 0.0411
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Super League (Grecia)",
+   "familia": "Tendencias",
+   "n": 941,
+   "partidos": 337,
+   "acierto": 0.7014,
+   "prob_dicha": 0.703,
+   "brecha": -0.0016,
+   "ic95": 0.0292,
+   "h1": {
+    "n": 458,
+    "partidos": 160,
+    "acierto": 0.7096,
+    "prob_dicha": 0.7011,
+    "brecha": 0.0085,
+    "ic95": 0.0416
+   },
+   "h2": {
+    "n": 483,
+    "partidos": 177,
+    "acierto": 0.6936,
+    "prob_dicha": 0.7047,
+    "brecha": -0.0112,
+    "ic95": 0.0411
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "La Liga 2",
+   "familia": "Tarjetas",
+   "n": 906,
+   "partidos": 580,
+   "acierto": 0.7881,
+   "prob_dicha": 0.7204,
+   "brecha": 0.0677,
+   "ic95": 0.0266,
+   "h1": {
+    "n": 412,
+    "partidos": 264,
+    "acierto": 0.784,
+    "prob_dicha": 0.7155,
+    "brecha": 0.0685,
+    "ic95": 0.0397
+   },
+   "h2": {
+    "n": 494,
+    "partidos": 316,
+    "acierto": 0.7915,
+    "prob_dicha": 0.7244,
+    "brecha": 0.0671,
+    "ic95": 0.0358
+   },
+   "confirmada": true,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Serie B",
+   "familia": "Tarjetas",
+   "n": 612,
+   "partidos": 444,
+   "acierto": 0.7092,
+   "prob_dicha": 0.7094,
+   "brecha": -0.0003,
+   "ic95": 0.036,
+   "h1": {
+    "n": 331,
+    "partidos": 232,
+    "acierto": 0.7281,
+    "prob_dicha": 0.7096,
+    "brecha": 0.0185,
+    "ic95": 0.0479
+   },
+   "h2": {
+    "n": 281,
+    "partidos": 212,
+    "acierto": 0.6868,
+    "prob_dicha": 0.7093,
+    "brecha": -0.0224,
+    "ic95": 0.0542
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Primeira Liga",
+   "familia": "Tarjetas",
+   "n": 609,
+   "partidos": 383,
+   "acierto": 0.7159,
+   "prob_dicha": 0.7229,
+   "brecha": -0.007,
+   "ic95": 0.0358,
+   "h1": {
+    "n": 328,
+    "partidos": 198,
+    "acierto": 0.7195,
+    "prob_dicha": 0.724,
+    "brecha": -0.0045,
+    "ic95": 0.0486
+   },
+   "h2": {
+    "n": 281,
+    "partidos": 185,
+    "acierto": 0.7117,
+    "prob_dicha": 0.7216,
+    "brecha": -0.0099,
+    "ic95": 0.053
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Championship",
+   "familia": "Goles",
+   "n": 565,
+   "partidos": 564,
+   "acierto": 0.7504,
+   "prob_dicha": 0.743,
+   "brecha": 0.0075,
+   "ic95": 0.0357,
+   "h1": {
+    "n": 273,
+    "partidos": 273,
+    "acierto": 0.7473,
+    "prob_dicha": 0.728,
+    "brecha": 0.0192,
+    "ic95": 0.0516
+   },
+   "h2": {
+    "n": 292,
+    "partidos": 291,
+    "acierto": 0.7534,
+    "prob_dicha": 0.7569,
+    "brecha": -0.0035,
+    "ic95": 0.0494
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Championship",
+   "familia": "Corners",
+   "n": 562,
+   "partidos": 492,
+   "acierto": 0.6851,
+   "prob_dicha": 0.6992,
+   "brecha": -0.0142,
+   "ic95": 0.0384,
+   "h1": {
+    "n": 299,
+    "partidos": 261,
+    "acierto": 0.6923,
+    "prob_dicha": 0.6993,
+    "brecha": -0.007,
+    "ic95": 0.0523
+   },
+   "h2": {
+    "n": 263,
+    "partidos": 231,
+    "acierto": 0.6768,
+    "prob_dicha": 0.6991,
+    "brecha": -0.0223,
+    "ic95": 0.0565
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Championship",
+   "familia": "Tiros",
+   "n": 543,
+   "partidos": 459,
+   "acierto": 0.6943,
+   "prob_dicha": 0.7102,
+   "brecha": -0.0159,
+   "ic95": 0.0388,
+   "h1": {
+    "n": 303,
+    "partidos": 255,
+    "acierto": 0.6964,
+    "prob_dicha": 0.7102,
+    "brecha": -0.0138,
+    "ic95": 0.0518
+   },
+   "h2": {
+    "n": 240,
+    "partidos": 204,
+    "acierto": 0.6917,
+    "prob_dicha": 0.7103,
+    "brecha": -0.0186,
+    "ic95": 0.0584
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Championship",
+   "familia": "Tiros a puerta",
+   "n": 514,
+   "partidos": 458,
+   "acierto": 0.7082,
+   "prob_dicha": 0.7071,
+   "brecha": 0.001,
+   "ic95": 0.0393,
+   "h1": {
+    "n": 237,
+    "partidos": 219,
+    "acierto": 0.7089,
+    "prob_dicha": 0.7078,
+    "brecha": 0.0011,
+    "ic95": 0.0578
+   },
+   "h2": {
+    "n": 277,
+    "partidos": 239,
+    "acierto": 0.7076,
+    "prob_dicha": 0.7066,
+    "brecha": 0.001,
+    "ic95": 0.0536
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "La Liga",
+   "familia": "Tarjetas",
+   "n": 511,
+   "partidos": 396,
+   "acierto": 0.7417,
+   "prob_dicha": 0.7148,
+   "brecha": 0.0269,
+   "ic95": 0.038,
+   "h1": {
+    "n": 223,
+    "partidos": 182,
+    "acierto": 0.7399,
+    "prob_dicha": 0.7128,
+    "brecha": 0.0271,
+    "ic95": 0.0576
+   },
+   "h2": {
+    "n": 288,
+    "partidos": 214,
+    "acierto": 0.7431,
+    "prob_dicha": 0.7164,
+    "brecha": 0.0267,
+    "ic95": 0.0505
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Eredivisie",
+   "familia": "Tiros a puerta",
+   "n": 498,
+   "partidos": 355,
+   "acierto": 0.7249,
+   "prob_dicha": 0.7133,
+   "brecha": 0.0116,
+   "ic95": 0.0392,
+   "h1": {
+    "n": 260,
+    "partidos": 184,
+    "acierto": 0.7038,
+    "prob_dicha": 0.7146,
+    "brecha": -0.0108,
+    "ic95": 0.0555
+   },
+   "h2": {
+    "n": 238,
+    "partidos": 171,
+    "acierto": 0.7479,
+    "prob_dicha": 0.7119,
+    "brecha": 0.036,
+    "ic95": 0.0552
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "2. Bundesliga",
+   "familia": "Tiros a puerta",
+   "n": 477,
+   "partidos": 351,
+   "acierto": 0.7086,
+   "prob_dicha": 0.7149,
+   "brecha": -0.0063,
+   "ic95": 0.0408,
+   "h1": {
+    "n": 211,
+    "partidos": 164,
+    "acierto": 0.7441,
+    "prob_dicha": 0.715,
+    "brecha": 0.0291,
+    "ic95": 0.0589
+   },
+   "h2": {
+    "n": 266,
+    "partidos": 187,
+    "acierto": 0.6805,
+    "prob_dicha": 0.7148,
+    "brecha": -0.0343,
+    "ic95": 0.056
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Championship",
+   "familia": "Tarjetas",
+   "n": 467,
+   "partidos": 453,
+   "acierto": 0.6574,
+   "prob_dicha": 0.7135,
+   "brecha": -0.0561,
+   "ic95": 0.043,
+   "h1": {
+    "n": 248,
+    "partidos": 242,
+    "acierto": 0.6774,
+    "prob_dicha": 0.7132,
+    "brecha": -0.0357,
+    "ic95": 0.0582
+   },
+   "h2": {
+    "n": 219,
+    "partidos": 211,
+    "acierto": 0.6347,
+    "prob_dicha": 0.7139,
+    "brecha": -0.0792,
+    "ic95": 0.0638
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Bundesliga",
+   "familia": "Tiros a puerta",
+   "n": 453,
+   "partidos": 327,
+   "acierto": 0.7241,
+   "prob_dicha": 0.7117,
+   "brecha": 0.0124,
+   "ic95": 0.0412,
+   "h1": {
+    "n": 222,
+    "partidos": 161,
+    "acierto": 0.7027,
+    "prob_dicha": 0.7117,
+    "brecha": -0.009,
+    "ic95": 0.0601
+   },
+   "h2": {
+    "n": 231,
+    "partidos": 166,
+    "acierto": 0.7446,
+    "prob_dicha": 0.7117,
+    "brecha": 0.0329,
+    "ic95": 0.0562
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "La Liga 2",
+   "familia": "Tiros a puerta",
+   "n": 449,
+   "partidos": 392,
+   "acierto": 0.686,
+   "prob_dicha": 0.712,
+   "brecha": -0.0261,
+   "ic95": 0.0429,
+   "h1": {
+    "n": 210,
+    "partidos": 183,
+    "acierto": 0.6762,
+    "prob_dicha": 0.7115,
+    "brecha": -0.0353,
+    "ic95": 0.0633
+   },
+   "h2": {
+    "n": 239,
+    "partidos": 209,
+    "acierto": 0.6946,
+    "prob_dicha": 0.7125,
+    "brecha": -0.018,
+    "ic95": 0.0584
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "2. Bundesliga",
+   "familia": "Tarjetas",
+   "n": 446,
+   "partidos": 336,
+   "acierto": 0.7399,
+   "prob_dicha": 0.7108,
+   "brecha": 0.0291,
+   "ic95": 0.0407,
+   "h1": {
+    "n": 233,
+    "partidos": 170,
+    "acierto": 0.721,
+    "prob_dicha": 0.709,
+    "brecha": 0.0121,
+    "ic95": 0.0576
+   },
+   "h2": {
+    "n": 213,
+    "partidos": 166,
+    "acierto": 0.7606,
+    "prob_dicha": 0.7128,
+    "brecha": 0.0478,
+    "ic95": 0.0573
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Championship",
+   "familia": "Faltas",
+   "n": 421,
+   "partidos": 421,
+   "acierto": 0.734,
+   "prob_dicha": 0.7168,
+   "brecha": 0.0171,
+   "ic95": 0.0422,
+   "h1": {
+    "n": 231,
+    "partidos": 231,
+    "acierto": 0.7532,
+    "prob_dicha": 0.7139,
+    "brecha": 0.0393,
+    "ic95": 0.0556
+   },
+   "h2": {
+    "n": 190,
+    "partidos": 190,
+    "acierto": 0.7105,
+    "prob_dicha": 0.7204,
+    "brecha": -0.0099,
+    "ic95": 0.0645
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Pro League (Bélgica)",
+   "familia": "Tiros a puerta",
+   "n": 420,
+   "partidos": 318,
+   "acierto": 0.6952,
+   "prob_dicha": 0.7111,
+   "brecha": -0.0159,
+   "ic95": 0.044,
+   "h1": {
+    "n": 201,
+    "partidos": 155,
+    "acierto": 0.7065,
+    "prob_dicha": 0.7136,
+    "brecha": -0.0071,
+    "ic95": 0.063
+   },
+   "h2": {
+    "n": 219,
+    "partidos": 163,
+    "acierto": 0.6849,
+    "prob_dicha": 0.7089,
+    "brecha": -0.0239,
+    "ic95": 0.0615
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "La Liga",
+   "familia": "Tiros a puerta",
+   "n": 408,
+   "partidos": 347,
+   "acierto": 0.7402,
+   "prob_dicha": 0.7102,
+   "brecha": 0.03,
+   "ic95": 0.0426,
+   "h1": {
+    "n": 174,
+    "partidos": 147,
+    "acierto": 0.7299,
+    "prob_dicha": 0.7089,
+    "brecha": 0.021,
+    "ic95": 0.066
+   },
+   "h2": {
+    "n": 234,
+    "partidos": 200,
+    "acierto": 0.7479,
+    "prob_dicha": 0.7111,
+    "brecha": 0.0367,
+    "ic95": 0.0556
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Super League (Grecia)",
+   "familia": "Tarjetas",
+   "n": 405,
+   "partidos": 278,
+   "acierto": 0.7407,
+   "prob_dicha": 0.7373,
+   "brecha": 0.0035,
+   "ic95": 0.0427,
+   "h1": {
+    "n": 198,
+    "partidos": 135,
+    "acierto": 0.7879,
+    "prob_dicha": 0.7391,
+    "brecha": 0.0488,
+    "ic95": 0.0569
+   },
+   "h2": {
+    "n": 207,
+    "partidos": 143,
+    "acierto": 0.6957,
+    "prob_dicha": 0.7355,
+    "brecha": -0.0399,
+    "ic95": 0.0627
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Premier League",
+   "familia": "Tiros a puerta",
+   "n": 399,
+   "partidos": 323,
+   "acierto": 0.7168,
+   "prob_dicha": 0.7083,
+   "brecha": 0.0085,
+   "ic95": 0.0442,
+   "h1": {
+    "n": 215,
+    "partidos": 179,
+    "acierto": 0.7116,
+    "prob_dicha": 0.7097,
+    "brecha": 0.0019,
+    "ic95": 0.0606
+   },
+   "h2": {
+    "n": 184,
+    "partidos": 144,
+    "acierto": 0.7228,
+    "prob_dicha": 0.7067,
+    "brecha": 0.0161,
+    "ic95": 0.0647
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Süper Lig (Turquía)",
+   "familia": "Tarjetas",
+   "n": 398,
+   "partidos": 313,
+   "acierto": 0.7236,
+   "prob_dicha": 0.7122,
+   "brecha": 0.0114,
+   "ic95": 0.0439,
+   "h1": {
+    "n": 185,
+    "partidos": 142,
+    "acierto": 0.7459,
+    "prob_dicha": 0.7141,
+    "brecha": 0.0319,
+    "ic95": 0.0627
+   },
+   "h2": {
+    "n": 213,
+    "partidos": 171,
+    "acierto": 0.7042,
+    "prob_dicha": 0.7105,
+    "brecha": -0.0063,
+    "ic95": 0.0613
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Ligue 1",
+   "familia": "Tiros a puerta",
+   "n": 395,
+   "partidos": 318,
+   "acierto": 0.757,
+   "prob_dicha": 0.7093,
+   "brecha": 0.0477,
+   "ic95": 0.0423,
+   "h1": {
+    "n": 199,
+    "partidos": 159,
+    "acierto": 0.7487,
+    "prob_dicha": 0.7106,
+    "brecha": 0.0382,
+    "ic95": 0.0603
+   },
+   "h2": {
+    "n": 196,
+    "partidos": 159,
+    "acierto": 0.7653,
+    "prob_dicha": 0.708,
+    "brecha": 0.0573,
+    "ic95": 0.0593
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Serie A",
+   "familia": "Tiros",
+   "n": 384,
+   "partidos": 321,
+   "acierto": 0.7188,
+   "prob_dicha": 0.708,
+   "brecha": 0.0108,
+   "ic95": 0.045,
+   "h1": {
+    "n": 219,
+    "partidos": 183,
+    "acierto": 0.6941,
+    "prob_dicha": 0.7069,
+    "brecha": -0.0129,
+    "ic95": 0.061
+   },
+   "h2": {
+    "n": 165,
+    "partidos": 138,
+    "acierto": 0.7515,
+    "prob_dicha": 0.7094,
+    "brecha": 0.0422,
+    "ic95": 0.0659
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Serie A",
+   "familia": "Tiros a puerta",
+   "n": 374,
+   "partidos": 322,
+   "acierto": 0.6925,
+   "prob_dicha": 0.7049,
+   "brecha": -0.0124,
+   "ic95": 0.0468,
+   "h1": {
+    "n": 165,
+    "partidos": 146,
+    "acierto": 0.7394,
+    "prob_dicha": 0.7023,
+    "brecha": 0.0371,
+    "ic95": 0.067
+   },
+   "h2": {
+    "n": 209,
+    "partidos": 176,
+    "acierto": 0.6555,
+    "prob_dicha": 0.707,
+    "brecha": -0.0515,
+    "ic95": 0.0644
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Serie B",
+   "familia": "Tiros a puerta",
+   "n": 357,
+   "partidos": 314,
+   "acierto": 0.6723,
+   "prob_dicha": 0.71,
+   "brecha": -0.0378,
+   "ic95": 0.0487,
+   "h1": {
+    "n": 161,
+    "partidos": 144,
+    "acierto": 0.646,
+    "prob_dicha": 0.7104,
+    "brecha": -0.0645,
+    "ic95": 0.0739
+   },
+   "h2": {
+    "n": 196,
+    "partidos": 170,
+    "acierto": 0.6939,
+    "prob_dicha": 0.7097,
+    "brecha": -0.0158,
+    "ic95": 0.0645
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Serie A",
+   "familia": "Tarjetas",
+   "n": 350,
+   "partidos": 314,
+   "acierto": 0.7571,
+   "prob_dicha": 0.7202,
+   "brecha": 0.0369,
+   "ic95": 0.0449,
+   "h1": {
+    "n": 186,
+    "partidos": 163,
+    "acierto": 0.7957,
+    "prob_dicha": 0.7226,
+    "brecha": 0.0731,
+    "ic95": 0.0579
+   },
+   "h2": {
+    "n": 164,
+    "partidos": 151,
+    "acierto": 0.7134,
+    "prob_dicha": 0.7174,
+    "brecha": -0.004,
+    "ic95": 0.0692
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Premier League",
+   "familia": "Goles",
+   "n": 349,
+   "partidos": 349,
+   "acierto": 0.7822,
+   "prob_dicha": 0.7706,
+   "brecha": 0.0117,
+   "ic95": 0.0433,
+   "h1": {
+    "n": 214,
+    "partidos": 214,
+    "acierto": 0.7757,
+    "prob_dicha": 0.7642,
+    "brecha": 0.0115,
+    "ic95": 0.0559
+   },
+   "h2": {
+    "n": 135,
+    "partidos": 135,
+    "acierto": 0.7926,
+    "prob_dicha": 0.7806,
+    "brecha": 0.012,
+    "ic95": 0.0684
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Süper Lig (Turquía)",
+   "familia": "Tiros a puerta",
+   "n": 349,
+   "partidos": 283,
+   "acierto": 0.6934,
+   "prob_dicha": 0.7126,
+   "brecha": -0.0192,
+   "ic95": 0.0484,
+   "h1": {
+    "n": 171,
+    "partidos": 138,
+    "acierto": 0.7076,
+    "prob_dicha": 0.7149,
+    "brecha": -0.0073,
+    "ic95": 0.0682
+   },
+   "h2": {
+    "n": 178,
+    "partidos": 145,
+    "acierto": 0.6798,
+    "prob_dicha": 0.7104,
+    "brecha": -0.0307,
+    "ic95": 0.0685
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "La Liga 2",
+   "familia": "Tiros",
+   "n": 341,
+   "partidos": 305,
+   "acierto": 0.7243,
+   "prob_dicha": 0.7149,
+   "brecha": 0.0095,
+   "ic95": 0.0474,
+   "h1": {
+    "n": 157,
+    "partidos": 139,
+    "acierto": 0.7643,
+    "prob_dicha": 0.7127,
+    "brecha": 0.0516,
+    "ic95": 0.0664
+   },
+   "h2": {
+    "n": 184,
+    "partidos": 166,
+    "acierto": 0.6902,
+    "prob_dicha": 0.7167,
+    "brecha": -0.0264,
+    "ic95": 0.0668
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Serie A",
+   "familia": "Goles",
+   "n": 335,
+   "partidos": 335,
+   "acierto": 0.7194,
+   "prob_dicha": 0.734,
+   "brecha": -0.0146,
+   "ic95": 0.0481,
+   "h1": {
+    "n": 156,
+    "partidos": 156,
+    "acierto": 0.6987,
+    "prob_dicha": 0.7212,
+    "brecha": -0.0225,
+    "ic95": 0.072
+   },
+   "h2": {
+    "n": 179,
+    "partidos": 179,
+    "acierto": 0.7374,
+    "prob_dicha": 0.7451,
+    "brecha": -0.0077,
+    "ic95": 0.0645
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Premier League",
+   "familia": "Tiros",
+   "n": 334,
+   "partidos": 275,
+   "acierto": 0.7365,
+   "prob_dicha": 0.7091,
+   "brecha": 0.0274,
+   "ic95": 0.0472,
+   "h1": {
+    "n": 174,
+    "partidos": 144,
+    "acierto": 0.6839,
+    "prob_dicha": 0.7103,
+    "brecha": -0.0264,
+    "ic95": 0.0691
+   },
+   "h2": {
+    "n": 160,
+    "partidos": 131,
+    "acierto": 0.7938,
+    "prob_dicha": 0.7078,
+    "brecha": 0.0859,
+    "ic95": 0.0627
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Eredivisie",
+   "familia": "Corners",
+   "n": 325,
+   "partidos": 268,
+   "acierto": 0.7138,
+   "prob_dicha": 0.702,
+   "brecha": 0.0119,
+   "ic95": 0.0491,
+   "h1": {
+    "n": 148,
+    "partidos": 128,
+    "acierto": 0.7095,
+    "prob_dicha": 0.6997,
+    "brecha": 0.0098,
+    "ic95": 0.0731
+   },
+   "h2": {
+    "n": 177,
+    "partidos": 140,
+    "acierto": 0.7175,
+    "prob_dicha": 0.7039,
+    "brecha": 0.0136,
+    "ic95": 0.0663
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Serie B",
+   "familia": "Faltas",
+   "n": 324,
+   "partidos": 324,
+   "acierto": 0.6944,
+   "prob_dicha": 0.7375,
+   "brecha": -0.043,
+   "ic95": 0.0502,
+   "h1": {
+    "n": 164,
+    "partidos": 164,
+    "acierto": 0.7256,
+    "prob_dicha": 0.7407,
+    "brecha": -0.0151,
+    "ic95": 0.0683
+   },
+   "h2": {
+    "n": 160,
+    "partidos": 160,
+    "acierto": 0.6625,
+    "prob_dicha": 0.7342,
+    "brecha": -0.0717,
+    "ic95": 0.0733
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Ligue 2",
+   "familia": "Tiros a puerta",
+   "n": 320,
+   "partidos": 282,
+   "acierto": 0.7312,
+   "prob_dicha": 0.7041,
+   "brecha": 0.0272,
+   "ic95": 0.0486,
+   "h1": {
+    "n": 164,
+    "partidos": 148,
+    "acierto": 0.7561,
+    "prob_dicha": 0.7009,
+    "brecha": 0.0552,
+    "ic95": 0.0657
+   },
+   "h2": {
+    "n": 156,
+    "partidos": 134,
+    "acierto": 0.7051,
+    "prob_dicha": 0.7074,
+    "brecha": -0.0022,
+    "ic95": 0.0716
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Premier League",
+   "familia": "Corners",
+   "n": 320,
+   "partidos": 294,
+   "acierto": 0.7,
+   "prob_dicha": 0.7004,
+   "brecha": -0.0004,
+   "ic95": 0.0502,
+   "h1": {
+    "n": 172,
+    "partidos": 161,
+    "acierto": 0.7035,
+    "prob_dicha": 0.6994,
+    "brecha": 0.0041,
+    "ic95": 0.0683
+   },
+   "h2": {
+    "n": 148,
+    "partidos": 133,
+    "acierto": 0.6959,
+    "prob_dicha": 0.7017,
+    "brecha": -0.0058,
+    "ic95": 0.0741
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Premier League",
+   "familia": "Tarjetas",
+   "n": 319,
+   "partidos": 303,
+   "acierto": 0.7398,
+   "prob_dicha": 0.7185,
+   "brecha": 0.0213,
+   "ic95": 0.0481,
+   "h1": {
+    "n": 166,
+    "partidos": 161,
+    "acierto": 0.753,
+    "prob_dicha": 0.7198,
+    "brecha": 0.0333,
+    "ic95": 0.0656
+   },
+   "h2": {
+    "n": 153,
+    "partidos": 142,
+    "acierto": 0.7255,
+    "prob_dicha": 0.7171,
+    "brecha": 0.0083,
+    "ic95": 0.0707
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "La Liga",
+   "familia": "Goles",
+   "n": 312,
+   "partidos": 309,
+   "acierto": 0.7692,
+   "prob_dicha": 0.7399,
+   "brecha": 0.0294,
+   "ic95": 0.0468,
+   "h1": {
+    "n": 152,
+    "partidos": 150,
+    "acierto": 0.7895,
+    "prob_dicha": 0.7303,
+    "brecha": 0.0592,
+    "ic95": 0.0648
+   },
+   "h2": {
+    "n": 160,
+    "partidos": 159,
+    "acierto": 0.75,
+    "prob_dicha": 0.7489,
+    "brecha": 0.0011,
+    "ic95": 0.0671
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "La Liga",
+   "familia": "Tiros",
+   "n": 312,
+   "partidos": 276,
+   "acierto": 0.7115,
+   "prob_dicha": 0.7137,
+   "brecha": -0.0022,
+   "ic95": 0.0503,
+   "h1": {
+    "n": 160,
+    "partidos": 139,
+    "acierto": 0.7062,
+    "prob_dicha": 0.7091,
+    "brecha": -0.0028,
+    "ic95": 0.0706
+   },
+   "h2": {
+    "n": 152,
+    "partidos": 137,
+    "acierto": 0.7171,
+    "prob_dicha": 0.7186,
+    "brecha": -0.0015,
+    "ic95": 0.0716
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "La Liga 2",
+   "familia": "Goles",
+   "n": 310,
+   "partidos": 310,
+   "acierto": 0.7387,
+   "prob_dicha": 0.7398,
+   "brecha": -0.0011,
+   "ic95": 0.0489,
+   "h1": {
+    "n": 125,
+    "partidos": 125,
+    "acierto": 0.736,
+    "prob_dicha": 0.7305,
+    "brecha": 0.0055,
+    "ic95": 0.0773
+   },
+   "h2": {
+    "n": 185,
+    "partidos": 185,
+    "acierto": 0.7405,
+    "prob_dicha": 0.746,
+    "brecha": -0.0055,
+    "ic95": 0.0632
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "La Liga 2",
+   "familia": "Faltas",
+   "n": 302,
+   "partidos": 302,
+   "acierto": 0.702,
+   "prob_dicha": 0.7194,
+   "brecha": -0.0175,
+   "ic95": 0.0516,
+   "h1": {
+    "n": 150,
+    "partidos": 150,
+    "acierto": 0.6933,
+    "prob_dicha": 0.7199,
+    "brecha": -0.0266,
+    "ic95": 0.0738
+   },
+   "h2": {
+    "n": 152,
+    "partidos": 152,
+    "acierto": 0.7105,
+    "prob_dicha": 0.719,
+    "brecha": -0.0085,
+    "ic95": 0.0721
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Serie B",
+   "familia": "Tiros",
+   "n": 297,
+   "partidos": 262,
+   "acierto": 0.7239,
+   "prob_dicha": 0.7092,
+   "brecha": 0.0147,
+   "ic95": 0.0508,
+   "h1": {
+    "n": 157,
+    "partidos": 139,
+    "acierto": 0.7197,
+    "prob_dicha": 0.7096,
+    "brecha": 0.0101,
+    "ic95": 0.0703
+   },
+   "h2": {
+    "n": 140,
+    "partidos": 123,
+    "acierto": 0.7286,
+    "prob_dicha": 0.7087,
+    "brecha": 0.0199,
+    "ic95": 0.0737
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Ligue 2",
+   "familia": "Tarjetas",
+   "n": 295,
+   "partidos": 257,
+   "acierto": 0.6644,
+   "prob_dicha": 0.7122,
+   "brecha": -0.0478,
+   "ic95": 0.0539,
+   "h1": {
+    "n": 163,
+    "partidos": 140,
+    "acierto": 0.6503,
+    "prob_dicha": 0.7116,
+    "brecha": -0.0613,
+    "ic95": 0.0732
+   },
+   "h2": {
+    "n": 132,
+    "partidos": 117,
+    "acierto": 0.6818,
+    "prob_dicha": 0.713,
+    "brecha": -0.0312,
+    "ic95": 0.0795
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Süper Lig (Turquía)",
+   "familia": "Goles",
+   "n": 295,
+   "partidos": 295,
+   "acierto": 0.7593,
+   "prob_dicha": 0.7644,
+   "brecha": -0.005,
+   "ic95": 0.0488,
+   "h1": {
+    "n": 143,
+    "partidos": 143,
+    "acierto": 0.7552,
+    "prob_dicha": 0.7657,
+    "brecha": -0.0105,
+    "ic95": 0.0705
+   },
+   "h2": {
+    "n": 152,
+    "partidos": 152,
+    "acierto": 0.7632,
+    "prob_dicha": 0.7631,
+    "brecha": 0.0001,
+    "ic95": 0.0676
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Pro League (Bélgica)",
+   "familia": "Goles",
+   "n": 292,
+   "partidos": 292,
+   "acierto": 0.7432,
+   "prob_dicha": 0.7758,
+   "brecha": -0.0326,
+   "ic95": 0.0501,
+   "h1": {
+    "n": 148,
+    "partidos": 148,
+    "acierto": 0.723,
+    "prob_dicha": 0.7747,
+    "brecha": -0.0518,
+    "ic95": 0.0721
+   },
+   "h2": {
+    "n": 144,
+    "partidos": 144,
+    "acierto": 0.7639,
+    "prob_dicha": 0.7768,
+    "brecha": -0.0129,
+    "ic95": 0.0694
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Ligue 1",
+   "familia": "Goles",
+   "n": 291,
+   "partidos": 291,
+   "acierto": 0.7148,
+   "prob_dicha": 0.7586,
+   "brecha": -0.0438,
+   "ic95": 0.0519,
+   "h1": {
+    "n": 146,
+    "partidos": 146,
+    "acierto": 0.6575,
+    "prob_dicha": 0.7552,
+    "brecha": -0.0976,
+    "ic95": 0.077
+   },
+   "h2": {
+    "n": 145,
+    "partidos": 145,
+    "acierto": 0.7724,
+    "prob_dicha": 0.762,
+    "brecha": 0.0104,
+    "ic95": 0.0682
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Ligue 2",
+   "familia": "Tiros",
+   "n": 289,
+   "partidos": 265,
+   "acierto": 0.6782,
+   "prob_dicha": 0.7058,
+   "brecha": -0.0276,
+   "ic95": 0.0539,
+   "h1": {
+    "n": 153,
+    "partidos": 137,
+    "acierto": 0.7516,
+    "prob_dicha": 0.7055,
+    "brecha": 0.0461,
+    "ic95": 0.0685
+   },
+   "h2": {
+    "n": 136,
+    "partidos": 128,
+    "acierto": 0.5956,
+    "prob_dicha": 0.7061,
+    "brecha": -0.1105,
+    "ic95": 0.0825
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Serie B",
+   "familia": "Goles",
+   "n": 286,
+   "partidos": 282,
+   "acierto": 0.7413,
+   "prob_dicha": 0.7347,
+   "brecha": 0.0065,
+   "ic95": 0.0508,
+   "h1": {
+    "n": 126,
+    "partidos": 122,
+    "acierto": 0.7222,
+    "prob_dicha": 0.7135,
+    "brecha": 0.0087,
+    "ic95": 0.0782
+   },
+   "h2": {
+    "n": 160,
+    "partidos": 160,
+    "acierto": 0.7562,
+    "prob_dicha": 0.7514,
+    "brecha": 0.0048,
+    "ic95": 0.0665
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Ligue 1",
+   "familia": "Tiros",
+   "n": 280,
+   "partidos": 239,
+   "acierto": 0.7179,
+   "prob_dicha": 0.7047,
+   "brecha": 0.0132,
+   "ic95": 0.0527,
+   "h1": {
+    "n": 135,
+    "partidos": 118,
+    "acierto": 0.7556,
+    "prob_dicha": 0.7024,
+    "brecha": 0.0532,
+    "ic95": 0.0725
+   },
+   "h2": {
+    "n": 145,
+    "partidos": 121,
+    "acierto": 0.6828,
+    "prob_dicha": 0.7069,
+    "brecha": -0.0241,
+    "ic95": 0.0758
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "La Liga 2",
+   "familia": "Corners",
+   "n": 279,
+   "partidos": 275,
+   "acierto": 0.6487,
+   "prob_dicha": 0.7053,
+   "brecha": -0.0565,
+   "ic95": 0.056,
+   "h1": {
+    "n": 144,
+    "partidos": 142,
+    "acierto": 0.6458,
+    "prob_dicha": 0.7035,
+    "brecha": -0.0576,
+    "ic95": 0.0781
+   },
+   "h2": {
+    "n": 135,
+    "partidos": 133,
+    "acierto": 0.6519,
+    "prob_dicha": 0.7072,
+    "brecha": -0.0553,
+    "ic95": 0.0804
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "La Liga",
+   "familia": "Corners",
+   "n": 275,
+   "partidos": 251,
+   "acierto": 0.6982,
+   "prob_dicha": 0.7009,
+   "brecha": -0.0027,
+   "ic95": 0.0543,
+   "h1": {
+    "n": 135,
+    "partidos": 119,
+    "acierto": 0.6963,
+    "prob_dicha": 0.698,
+    "brecha": -0.0017,
+    "ic95": 0.0776
+   },
+   "h2": {
+    "n": 140,
+    "partidos": 132,
+    "acierto": 0.7,
+    "prob_dicha": 0.7037,
+    "brecha": -0.0037,
+    "ic95": 0.0759
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Ligue 2",
+   "familia": "Goles",
+   "n": 273,
+   "partidos": 273,
+   "acierto": 0.6996,
+   "prob_dicha": 0.729,
+   "brecha": -0.0294,
+   "ic95": 0.0544,
+   "h1": {
+    "n": 132,
+    "partidos": 132,
+    "acierto": 0.7045,
+    "prob_dicha": 0.7149,
+    "brecha": -0.0103,
+    "ic95": 0.0778
+   },
+   "h2": {
+    "n": 141,
+    "partidos": 141,
+    "acierto": 0.695,
+    "prob_dicha": 0.7422,
+    "brecha": -0.0472,
+    "ic95": 0.076
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Serie A",
+   "familia": "Corners",
+   "n": 272,
+   "partidos": 258,
+   "acierto": 0.7206,
+   "prob_dicha": 0.705,
+   "brecha": 0.0156,
+   "ic95": 0.0533,
+   "h1": {
+    "n": 141,
+    "partidos": 137,
+    "acierto": 0.7447,
+    "prob_dicha": 0.7052,
+    "brecha": 0.0395,
+    "ic95": 0.072
+   },
+   "h2": {
+    "n": 131,
+    "partidos": 121,
+    "acierto": 0.6947,
+    "prob_dicha": 0.7047,
+    "brecha": -0.01,
+    "ic95": 0.0789
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Scottish Premiership",
+   "familia": "Tiros a puerta",
+   "n": 271,
+   "partidos": 227,
+   "acierto": 0.7085,
+   "prob_dicha": 0.7085,
+   "brecha": 0.0,
+   "ic95": 0.0541,
+   "h1": {
+    "n": 138,
+    "partidos": 121,
+    "acierto": 0.6884,
+    "prob_dicha": 0.7082,
+    "brecha": -0.0198,
+    "ic95": 0.0773
+   },
+   "h2": {
+    "n": 133,
+    "partidos": 106,
+    "acierto": 0.7293,
+    "prob_dicha": 0.7087,
+    "brecha": 0.0206,
+    "ic95": 0.0755
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Süper Lig (Turquía)",
+   "familia": "Tiros",
+   "n": 270,
+   "partidos": 238,
+   "acierto": 0.7444,
+   "prob_dicha": 0.7121,
+   "brecha": 0.0323,
+   "ic95": 0.052,
+   "h1": {
+    "n": 126,
+    "partidos": 111,
+    "acierto": 0.7381,
+    "prob_dicha": 0.713,
+    "brecha": 0.025,
+    "ic95": 0.0768
+   },
+   "h2": {
+    "n": 144,
+    "partidos": 127,
+    "acierto": 0.75,
+    "prob_dicha": 0.7113,
+    "brecha": 0.0387,
+    "ic95": 0.0707
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Serie B",
+   "familia": "Corners",
+   "n": 267,
+   "partidos": 254,
+   "acierto": 0.6816,
+   "prob_dicha": 0.7035,
+   "brecha": -0.0218,
+   "ic95": 0.0559,
+   "h1": {
+    "n": 123,
+    "partidos": 119,
+    "acierto": 0.6829,
+    "prob_dicha": 0.7085,
+    "brecha": -0.0255,
+    "ic95": 0.0822
+   },
+   "h2": {
+    "n": 144,
+    "partidos": 135,
+    "acierto": 0.6806,
+    "prob_dicha": 0.6992,
+    "brecha": -0.0187,
+    "ic95": 0.0762
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Ligue 2",
+   "familia": "Corners",
+   "n": 264,
+   "partidos": 248,
+   "acierto": 0.7121,
+   "prob_dicha": 0.6964,
+   "brecha": 0.0157,
+   "ic95": 0.0546,
+   "h1": {
+    "n": 132,
+    "partidos": 123,
+    "acierto": 0.7652,
+    "prob_dicha": 0.698,
+    "brecha": 0.0672,
+    "ic95": 0.0723
+   },
+   "h2": {
+    "n": 132,
+    "partidos": 125,
+    "acierto": 0.6591,
+    "prob_dicha": 0.6948,
+    "brecha": -0.0357,
+    "ic95": 0.0809
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Pro League (Bélgica)",
+   "familia": "Tarjetas",
+   "n": 253,
+   "partidos": 235,
+   "acierto": 0.7036,
+   "prob_dicha": 0.7179,
+   "brecha": -0.0143,
+   "ic95": 0.0563,
+   "h1": {
+    "n": 122,
+    "partidos": 116,
+    "acierto": 0.6475,
+    "prob_dicha": 0.7189,
+    "brecha": -0.0714,
+    "ic95": 0.0848
+   },
+   "h2": {
+    "n": 131,
+    "partidos": 119,
+    "acierto": 0.7557,
+    "prob_dicha": 0.7169,
+    "brecha": 0.0388,
+    "ic95": 0.0736
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Eredivisie",
+   "familia": "Faltas",
+   "n": 252,
+   "partidos": 252,
+   "acierto": 0.6746,
+   "prob_dicha": 0.7326,
+   "brecha": -0.058,
+   "ic95": 0.0578,
+   "h1": {
+    "n": 131,
+    "partidos": 131,
+    "acierto": 0.6489,
+    "prob_dicha": 0.7382,
+    "brecha": -0.0894,
+    "ic95": 0.0817
+   },
+   "h2": {
+    "n": 121,
+    "partidos": 121,
+    "acierto": 0.7025,
+    "prob_dicha": 0.7265,
+    "brecha": -0.0241,
+    "ic95": 0.0815
+   },
+   "confirmada": false,
+   "falla_confirmada": true
+  },
+  {
+   "liga": "Premier League",
+   "familia": "Faltas",
+   "n": 252,
+   "partidos": 252,
+   "acierto": 0.6825,
+   "prob_dicha": 0.7189,
+   "brecha": -0.0363,
+   "ic95": 0.0575,
+   "h1": {
+    "n": 135,
+    "partidos": 135,
+    "acierto": 0.7037,
+    "prob_dicha": 0.7189,
+    "brecha": -0.0152,
+    "ic95": 0.077
+   },
+   "h2": {
+    "n": 117,
+    "partidos": 117,
+    "acierto": 0.6581,
+    "prob_dicha": 0.7189,
+    "brecha": -0.0608,
+    "ic95": 0.086
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Serie A",
+   "familia": "Faltas",
+   "n": 250,
+   "partidos": 250,
+   "acierto": 0.732,
+   "prob_dicha": 0.7082,
+   "brecha": 0.0238,
+   "ic95": 0.0549,
+   "h1": {
+    "n": 126,
+    "partidos": 126,
+    "acierto": 0.754,
+    "prob_dicha": 0.7061,
+    "brecha": 0.0479,
+    "ic95": 0.0752
+   },
+   "h2": {
+    "n": 124,
+    "partidos": 124,
+    "acierto": 0.7097,
+    "prob_dicha": 0.7103,
+    "brecha": -0.0006,
+    "ic95": 0.0799
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Bundesliga",
+   "familia": "Corners",
+   "n": 246,
+   "partidos": 224,
+   "acierto": 0.6382,
+   "prob_dicha": 0.7002,
+   "brecha": -0.062,
+   "ic95": 0.06,
+   "h1": {
+    "n": 130,
+    "partidos": 119,
+    "acierto": 0.6385,
+    "prob_dicha": 0.7004,
+    "brecha": -0.0619,
+    "ic95": 0.0826
+   },
+   "h2": {
+    "n": 116,
+    "partidos": 105,
+    "acierto": 0.6379,
+    "prob_dicha": 0.7001,
+    "brecha": -0.0622,
+    "ic95": 0.0875
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Bundesliga",
+   "familia": "Goles",
+   "n": 244,
+   "partidos": 217,
+   "acierto": 0.7623,
+   "prob_dicha": 0.748,
+   "brecha": 0.0143,
+   "ic95": 0.0534,
+   "h1": {
+    "n": 110,
+    "partidos": 109,
+    "acierto": 0.8091,
+    "prob_dicha": 0.7698,
+    "brecha": 0.0393,
+    "ic95": 0.0734
+   },
+   "h2": {
+    "n": 134,
+    "partidos": 108,
+    "acierto": 0.7239,
+    "prob_dicha": 0.7301,
+    "brecha": -0.0062,
+    "ic95": 0.0757
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Primeira Liga",
+   "familia": "Tiros a puerta",
+   "n": 244,
+   "partidos": 220,
+   "acierto": 0.8279,
+   "prob_dicha": 0.7095,
+   "brecha": 0.1183,
+   "ic95": 0.0474,
+   "h1": {
+    "n": 122,
+    "partidos": 113,
+    "acierto": 0.8197,
+    "prob_dicha": 0.7108,
+    "brecha": 0.1089,
+    "ic95": 0.0682
+   },
+   "h2": {
+    "n": 122,
+    "partidos": 107,
+    "acierto": 0.8361,
+    "prob_dicha": 0.7083,
+    "brecha": 0.1278,
+    "ic95": 0.0657
+   },
+   "confirmada": true,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Bundesliga",
+   "familia": "Tarjetas",
+   "n": 243,
+   "partidos": 226,
+   "acierto": 0.7449,
+   "prob_dicha": 0.7115,
+   "brecha": 0.0334,
+   "ic95": 0.0548,
+   "h1": {
+    "n": 119,
+    "partidos": 108,
+    "acierto": 0.7647,
+    "prob_dicha": 0.7112,
+    "brecha": 0.0535,
+    "ic95": 0.0762
+   },
+   "h2": {
+    "n": 124,
+    "partidos": 118,
+    "acierto": 0.7258,
+    "prob_dicha": 0.7118,
+    "brecha": 0.014,
+    "ic95": 0.0785
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Ligue 2",
+   "familia": "Faltas",
+   "n": 243,
+   "partidos": 243,
+   "acierto": 0.7695,
+   "prob_dicha": 0.7055,
+   "brecha": 0.0641,
+   "ic95": 0.0529,
+   "h1": {
+    "n": 124,
+    "partidos": 124,
+    "acierto": 0.7823,
+    "prob_dicha": 0.706,
+    "brecha": 0.0763,
+    "ic95": 0.0726
+   },
+   "h2": {
+    "n": 119,
+    "partidos": 119,
+    "acierto": 0.7563,
+    "prob_dicha": 0.705,
+    "brecha": 0.0513,
+    "ic95": 0.0771
+   },
+   "confirmada": true,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "2. Bundesliga",
+   "familia": "Corners",
+   "n": 241,
+   "partidos": 219,
+   "acierto": 0.7012,
+   "prob_dicha": 0.6989,
+   "brecha": 0.0024,
+   "ic95": 0.0578,
+   "h1": {
+    "n": 101,
+    "partidos": 95,
+    "acierto": 0.703,
+    "prob_dicha": 0.6971,
+    "brecha": 0.0058,
+    "ic95": 0.0891
+   },
+   "h2": {
+    "n": 140,
+    "partidos": 124,
+    "acierto": 0.7,
+    "prob_dicha": 0.7001,
+    "brecha": -0.0001,
+    "ic95": 0.0759
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Eredivisie",
+   "familia": "Goles",
+   "n": 238,
+   "partidos": 213,
+   "acierto": 0.7689,
+   "prob_dicha": 0.7505,
+   "brecha": 0.0184,
+   "ic95": 0.0536,
+   "h1": {
+    "n": 107,
+    "partidos": 106,
+    "acierto": 0.8411,
+    "prob_dicha": 0.7748,
+    "brecha": 0.0664,
+    "ic95": 0.0693
+   },
+   "h2": {
+    "n": 131,
+    "partidos": 107,
+    "acierto": 0.7099,
+    "prob_dicha": 0.7307,
+    "brecha": -0.0207,
+    "ic95": 0.0777
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "La Liga",
+   "familia": "Faltas",
+   "n": 237,
+   "partidos": 237,
+   "acierto": 0.7257,
+   "prob_dicha": 0.7109,
+   "brecha": 0.0149,
+   "ic95": 0.0568,
+   "h1": {
+    "n": 113,
+    "partidos": 113,
+    "acierto": 0.7699,
+    "prob_dicha": 0.7082,
+    "brecha": 0.0617,
+    "ic95": 0.0776
+   },
+   "h2": {
+    "n": 124,
+    "partidos": 124,
+    "acierto": 0.6855,
+    "prob_dicha": 0.7133,
+    "brecha": -0.0278,
+    "ic95": 0.0817
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Pro League (Bélgica)",
+   "familia": "Corners",
+   "n": 236,
+   "partidos": 216,
+   "acierto": 0.7034,
+   "prob_dicha": 0.7008,
+   "brecha": 0.0026,
+   "ic95": 0.0583,
+   "h1": {
+    "n": 104,
+    "partidos": 98,
+    "acierto": 0.7404,
+    "prob_dicha": 0.7021,
+    "brecha": 0.0383,
+    "ic95": 0.0843
+   },
+   "h2": {
+    "n": 132,
+    "partidos": 118,
+    "acierto": 0.6742,
+    "prob_dicha": 0.6998,
+    "brecha": -0.0256,
+    "ic95": 0.08
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Eredivisie",
+   "familia": "Tarjetas",
+   "n": 233,
+   "partidos": 229,
+   "acierto": 0.6824,
+   "prob_dicha": 0.7248,
+   "brecha": -0.0424,
+   "ic95": 0.0598,
+   "h1": {
+    "n": 115,
+    "partidos": 111,
+    "acierto": 0.6435,
+    "prob_dicha": 0.7206,
+    "brecha": -0.0771,
+    "ic95": 0.0875
+   },
+   "h2": {
+    "n": 118,
+    "partidos": 118,
+    "acierto": 0.7203,
+    "prob_dicha": 0.729,
+    "brecha": -0.0087,
+    "ic95": 0.081
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Scottish Premiership",
+   "familia": "Corners",
+   "n": 230,
+   "partidos": 208,
+   "acierto": 0.687,
+   "prob_dicha": 0.7023,
+   "brecha": -0.0153,
+   "ic95": 0.0599,
+   "h1": {
+    "n": 124,
+    "partidos": 115,
+    "acierto": 0.6774,
+    "prob_dicha": 0.7024,
+    "brecha": -0.025,
+    "ic95": 0.0823
+   },
+   "h2": {
+    "n": 106,
+    "partidos": 93,
+    "acierto": 0.6981,
+    "prob_dicha": 0.7021,
+    "brecha": -0.004,
+    "ic95": 0.0874
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Scottish Premiership",
+   "familia": "Goles",
+   "n": 230,
+   "partidos": 230,
+   "acierto": 0.787,
+   "prob_dicha": 0.7645,
+   "brecha": 0.0225,
+   "ic95": 0.0529,
+   "h1": {
+    "n": 130,
+    "partidos": 130,
+    "acierto": 0.7769,
+    "prob_dicha": 0.757,
+    "brecha": 0.0199,
+    "ic95": 0.0716
+   },
+   "h2": {
+    "n": 100,
+    "partidos": 100,
+    "acierto": 0.8,
+    "prob_dicha": 0.7742,
+    "brecha": 0.0258,
+    "ic95": 0.0784
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Ligue 1",
+   "familia": "Faltas",
+   "n": 225,
+   "partidos": 225,
+   "acierto": 0.7022,
+   "prob_dicha": 0.7063,
+   "brecha": -0.0041,
+   "ic95": 0.0598,
+   "h1": {
+    "n": 112,
+    "partidos": 112,
+    "acierto": 0.6339,
+    "prob_dicha": 0.7031,
+    "brecha": -0.0691,
+    "ic95": 0.0892
+   },
+   "h2": {
+    "n": 113,
+    "partidos": 113,
+    "acierto": 0.7699,
+    "prob_dicha": 0.7096,
+    "brecha": 0.0604,
+    "ic95": 0.0776
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Pro League (Bélgica)",
+   "familia": "Tiros",
+   "n": 225,
+   "partidos": 201,
+   "acierto": 0.7156,
+   "prob_dicha": 0.7133,
+   "brecha": 0.0023,
+   "ic95": 0.059,
+   "h1": {
+    "n": 109,
+    "partidos": 100,
+    "acierto": 0.7706,
+    "prob_dicha": 0.7136,
+    "brecha": 0.057,
+    "ic95": 0.0789
+   },
+   "h2": {
+    "n": 116,
+    "partidos": 101,
+    "acierto": 0.6638,
+    "prob_dicha": 0.713,
+    "brecha": -0.0492,
+    "ic95": 0.086
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Bundesliga",
+   "familia": "Faltas",
+   "n": 222,
+   "partidos": 222,
+   "acierto": 0.7658,
+   "prob_dicha": 0.7207,
+   "brecha": 0.0451,
+   "ic95": 0.0557,
+   "h1": {
+    "n": 117,
+    "partidos": 117,
+    "acierto": 0.7436,
+    "prob_dicha": 0.718,
+    "brecha": 0.0256,
+    "ic95": 0.0791
+   },
+   "h2": {
+    "n": 105,
+    "partidos": 105,
+    "acierto": 0.7905,
+    "prob_dicha": 0.7237,
+    "brecha": 0.0668,
+    "ic95": 0.0778
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Primeira Liga",
+   "familia": "Tiros",
+   "n": 219,
+   "partidos": 203,
+   "acierto": 0.6438,
+   "prob_dicha": 0.7171,
+   "brecha": -0.0733,
+   "ic95": 0.0634,
+   "h1": {
+    "n": 108,
+    "partidos": 102,
+    "acierto": 0.6852,
+    "prob_dicha": 0.7173,
+    "brecha": -0.0321,
+    "ic95": 0.0876
+   },
+   "h2": {
+    "n": 111,
+    "partidos": 101,
+    "acierto": 0.6036,
+    "prob_dicha": 0.717,
+    "brecha": -0.1134,
+    "ic95": 0.091
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Ligue 1",
+   "familia": "Corners",
+   "n": 218,
+   "partidos": 210,
+   "acierto": 0.6927,
+   "prob_dicha": 0.698,
+   "brecha": -0.0054,
+   "ic95": 0.0612,
+   "h1": {
+    "n": 107,
+    "partidos": 104,
+    "acierto": 0.7009,
+    "prob_dicha": 0.6958,
+    "brecha": 0.0051,
+    "ic95": 0.0868
+   },
+   "h2": {
+    "n": 111,
+    "partidos": 106,
+    "acierto": 0.6847,
+    "prob_dicha": 0.7002,
+    "brecha": -0.0155,
+    "ic95": 0.0864
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Eredivisie",
+   "familia": "Tiros",
+   "n": 210,
+   "partidos": 204,
+   "acierto": 0.7857,
+   "prob_dicha": 0.7124,
+   "brecha": 0.0734,
+   "ic95": 0.0555,
+   "h1": {
+    "n": 115,
+    "partidos": 110,
+    "acierto": 0.7739,
+    "prob_dicha": 0.7118,
+    "brecha": 0.0621,
+    "ic95": 0.0765
+   },
+   "h2": {
+    "n": 95,
+    "partidos": 94,
+    "acierto": 0.8,
+    "prob_dicha": 0.7131,
+    "brecha": 0.0869,
+    "ic95": 0.0804
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Primeira Liga",
+   "familia": "Goles",
+   "n": 206,
+   "partidos": 206,
+   "acierto": 0.7621,
+   "prob_dicha": 0.7373,
+   "brecha": 0.0248,
+   "ic95": 0.0581,
+   "h1": {
+    "n": 81,
+    "partidos": 81,
+    "acierto": 0.8519,
+    "prob_dicha": 0.7359,
+    "brecha": 0.1159,
+    "ic95": 0.0774
+   },
+   "h2": {
+    "n": 125,
+    "partidos": 125,
+    "acierto": 0.704,
+    "prob_dicha": 0.7382,
+    "brecha": -0.0342,
+    "ic95": 0.08
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Pro League (Bélgica)",
+   "familia": "Faltas",
+   "n": 205,
+   "partidos": 205,
+   "acierto": 0.7561,
+   "prob_dicha": 0.721,
+   "brecha": 0.0351,
+   "ic95": 0.0588,
+   "h1": {
+    "n": 108,
+    "partidos": 108,
+    "acierto": 0.75,
+    "prob_dicha": 0.7224,
+    "brecha": 0.0276,
+    "ic95": 0.0817
+   },
+   "h2": {
+    "n": 97,
+    "partidos": 97,
+    "acierto": 0.7629,
+    "prob_dicha": 0.7193,
+    "brecha": 0.0435,
+    "ic95": 0.0846
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Super League (Grecia)",
+   "familia": "Goles",
+   "n": 205,
+   "partidos": 203,
+   "acierto": 0.7317,
+   "prob_dicha": 0.741,
+   "brecha": -0.0093,
+   "ic95": 0.0607,
+   "h1": {
+    "n": 90,
+    "partidos": 89,
+    "acierto": 0.7111,
+    "prob_dicha": 0.7387,
+    "brecha": -0.0275,
+    "ic95": 0.0936
+   },
+   "h2": {
+    "n": 115,
+    "partidos": 114,
+    "acierto": 0.7478,
+    "prob_dicha": 0.7429,
+    "brecha": 0.0049,
+    "ic95": 0.0794
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Super League (Grecia)",
+   "familia": "Tiros a puerta",
+   "n": 203,
+   "partidos": 178,
+   "acierto": 0.7241,
+   "prob_dicha": 0.7179,
+   "brecha": 0.0063,
+   "ic95": 0.0615,
+   "h1": {
+    "n": 102,
+    "partidos": 85,
+    "acierto": 0.7157,
+    "prob_dicha": 0.7214,
+    "brecha": -0.0057,
+    "ic95": 0.0875
+   },
+   "h2": {
+    "n": 101,
+    "partidos": 93,
+    "acierto": 0.7327,
+    "prob_dicha": 0.7142,
+    "brecha": 0.0184,
+    "ic95": 0.0863
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "2. Bundesliga",
+   "familia": "Goles",
+   "n": 200,
+   "partidos": 193,
+   "acierto": 0.805,
+   "prob_dicha": 0.7766,
+   "brecha": 0.0284,
+   "ic95": 0.0549,
+   "h1": {
+    "n": 113,
+    "partidos": 113,
+    "acierto": 0.8319,
+    "prob_dicha": 0.7936,
+    "brecha": 0.0382,
+    "ic95": 0.069
+   },
+   "h2": {
+    "n": 87,
+    "partidos": 80,
+    "acierto": 0.7701,
+    "prob_dicha": 0.7545,
+    "brecha": 0.0156,
+    "ic95": 0.0884
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Bundesliga",
+   "familia": "Tiros",
+   "n": 197,
+   "partidos": 180,
+   "acierto": 0.7157,
+   "prob_dicha": 0.7094,
+   "brecha": 0.0064,
+   "ic95": 0.063,
+   "h1": {
+    "n": 99,
+    "partidos": 88,
+    "acierto": 0.7071,
+    "prob_dicha": 0.7096,
+    "brecha": -0.0025,
+    "ic95": 0.0897
+   },
+   "h2": {
+    "n": 98,
+    "partidos": 92,
+    "acierto": 0.7245,
+    "prob_dicha": 0.7091,
+    "brecha": 0.0154,
+    "ic95": 0.0885
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Ligue 1",
+   "familia": "Tarjetas",
+   "n": 196,
+   "partidos": 189,
+   "acierto": 0.7602,
+   "prob_dicha": 0.7166,
+   "brecha": 0.0436,
+   "ic95": 0.0598,
+   "h1": {
+    "n": 103,
+    "partidos": 100,
+    "acierto": 0.7573,
+    "prob_dicha": 0.7177,
+    "brecha": 0.0396,
+    "ic95": 0.0828
+   },
+   "h2": {
+    "n": 93,
+    "partidos": 89,
+    "acierto": 0.7634,
+    "prob_dicha": 0.7155,
+    "brecha": 0.0479,
+    "ic95": 0.0864
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "2. Bundesliga",
+   "familia": "Tiros",
+   "n": 195,
+   "partidos": 193,
+   "acierto": 0.6923,
+   "prob_dicha": 0.7139,
+   "brecha": -0.0216,
+   "ic95": 0.0648,
+   "h1": {
+    "n": 108,
+    "partidos": 107,
+    "acierto": 0.713,
+    "prob_dicha": 0.7143,
+    "brecha": -0.0013,
+    "ic95": 0.0853
+   },
+   "h2": {
+    "n": 87,
+    "partidos": 86,
+    "acierto": 0.6667,
+    "prob_dicha": 0.7135,
+    "brecha": -0.0468,
+    "ic95": 0.0991
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Scottish Premiership",
+   "familia": "Tarjetas",
+   "n": 192,
+   "partidos": 178,
+   "acierto": 0.6719,
+   "prob_dicha": 0.7144,
+   "brecha": -0.0426,
+   "ic95": 0.0664,
+   "h1": {
+    "n": 78,
+    "partidos": 75,
+    "acierto": 0.6667,
+    "prob_dicha": 0.7156,
+    "brecha": -0.0489,
+    "ic95": 0.1046
+   },
+   "h2": {
+    "n": 114,
+    "partidos": 103,
+    "acierto": 0.6754,
+    "prob_dicha": 0.7137,
+    "brecha": -0.0382,
+    "ic95": 0.0859
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Serie A",
+   "familia": "Resultado",
+   "n": 188,
+   "partidos": 177,
+   "acierto": 0.7234,
+   "prob_dicha": 0.7477,
+   "brecha": -0.0243,
+   "ic95": 0.0639,
+   "h1": {
+    "n": 85,
+    "partidos": 80,
+    "acierto": 0.7294,
+    "prob_dicha": 0.7405,
+    "brecha": -0.0111,
+    "ic95": 0.0944
+   },
+   "h2": {
+    "n": 103,
+    "partidos": 97,
+    "acierto": 0.7184,
+    "prob_dicha": 0.7536,
+    "brecha": -0.0351,
+    "ic95": 0.0869
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "2. Bundesliga",
+   "familia": "Faltas",
+   "n": 187,
+   "partidos": 187,
+   "acierto": 0.7594,
+   "prob_dicha": 0.7154,
+   "brecha": 0.044,
+   "ic95": 0.0613,
+   "h1": {
+    "n": 86,
+    "partidos": 86,
+    "acierto": 0.7674,
+    "prob_dicha": 0.7189,
+    "brecha": 0.0485,
+    "ic95": 0.0893
+   },
+   "h2": {
+    "n": 101,
+    "partidos": 101,
+    "acierto": 0.7525,
+    "prob_dicha": 0.7123,
+    "brecha": 0.0402,
+    "ic95": 0.0842
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Süper Lig (Turquía)",
+   "familia": "Faltas",
+   "n": 187,
+   "partidos": 187,
+   "acierto": 0.8182,
+   "prob_dicha": 0.7082,
+   "brecha": 0.1099,
+   "ic95": 0.0553,
+   "h1": {
+    "n": 88,
+    "partidos": 88,
+    "acierto": 0.8295,
+    "prob_dicha": 0.706,
+    "brecha": 0.1235,
+    "ic95": 0.0786
+   },
+   "h2": {
+    "n": 99,
+    "partidos": 99,
+    "acierto": 0.8081,
+    "prob_dicha": 0.7102,
+    "brecha": 0.0979,
+    "ic95": 0.0776
+   },
+   "confirmada": true,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Primeira Liga",
+   "familia": "Corners",
+   "n": 185,
+   "partidos": 177,
+   "acierto": 0.6378,
+   "prob_dicha": 0.7047,
+   "brecha": -0.0669,
+   "ic95": 0.0693,
+   "h1": {
+    "n": 91,
+    "partidos": 89,
+    "acierto": 0.6703,
+    "prob_dicha": 0.705,
+    "brecha": -0.0347,
+    "ic95": 0.0966
+   },
+   "h2": {
+    "n": 94,
+    "partidos": 88,
+    "acierto": 0.6064,
+    "prob_dicha": 0.7045,
+    "brecha": -0.0981,
+    "ic95": 0.0988
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Primeira Liga",
+   "familia": "Faltas",
+   "n": 183,
+   "partidos": 183,
+   "acierto": 0.7158,
+   "prob_dicha": 0.7225,
+   "brecha": -0.0066,
+   "ic95": 0.0653,
+   "h1": {
+    "n": 91,
+    "partidos": 91,
+    "acierto": 0.7143,
+    "prob_dicha": 0.723,
+    "brecha": -0.0087,
+    "ic95": 0.0928
+   },
+   "h2": {
+    "n": 92,
+    "partidos": 92,
+    "acierto": 0.7174,
+    "prob_dicha": 0.7219,
+    "brecha": -0.0045,
+    "ic95": 0.092
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Süper Lig (Turquía)",
+   "familia": "Corners",
+   "n": 183,
+   "partidos": 179,
+   "acierto": 0.6667,
+   "prob_dicha": 0.7044,
+   "brecha": -0.0378,
+   "ic95": 0.0683,
+   "h1": {
+    "n": 103,
+    "partidos": 100,
+    "acierto": 0.6796,
+    "prob_dicha": 0.7086,
+    "brecha": -0.029,
+    "ic95": 0.0901
+   },
+   "h2": {
+    "n": 80,
+    "partidos": 79,
+    "acierto": 0.65,
+    "prob_dicha": 0.699,
+    "brecha": -0.049,
+    "ic95": 0.1045
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "La Liga",
+   "familia": "Resultado",
+   "n": 177,
+   "partidos": 172,
+   "acierto": 0.774,
+   "prob_dicha": 0.7533,
+   "brecha": 0.0207,
+   "ic95": 0.0616,
+   "h1": {
+    "n": 97,
+    "partidos": 95,
+    "acierto": 0.8041,
+    "prob_dicha": 0.7502,
+    "brecha": 0.0539,
+    "ic95": 0.079
+   },
+   "h2": {
+    "n": 80,
+    "partidos": 77,
+    "acierto": 0.7375,
+    "prob_dicha": 0.7572,
+    "brecha": -0.0197,
+    "ic95": 0.0964
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Scottish Premiership",
+   "familia": "Tiros",
+   "n": 176,
+   "partidos": 156,
+   "acierto": 0.7159,
+   "prob_dicha": 0.7156,
+   "brecha": 0.0003,
+   "ic95": 0.0666,
+   "h1": {
+    "n": 95,
+    "partidos": 84,
+    "acierto": 0.6947,
+    "prob_dicha": 0.7163,
+    "brecha": -0.0216,
+    "ic95": 0.0926
+   },
+   "h2": {
+    "n": 81,
+    "partidos": 72,
+    "acierto": 0.7407,
+    "prob_dicha": 0.7147,
+    "brecha": 0.026,
+    "ic95": 0.0954
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Super League (Grecia)",
+   "familia": "Faltas",
+   "n": 170,
+   "partidos": 170,
+   "acierto": 0.8176,
+   "prob_dicha": 0.7409,
+   "brecha": 0.0767,
+   "ic95": 0.058,
+   "h1": {
+    "n": 73,
+    "partidos": 73,
+    "acierto": 0.8356,
+    "prob_dicha": 0.7365,
+    "brecha": 0.0991,
+    "ic95": 0.085
+   },
+   "h2": {
+    "n": 97,
+    "partidos": 97,
+    "acierto": 0.8041,
+    "prob_dicha": 0.7443,
+    "brecha": 0.0598,
+    "ic95": 0.079
+   },
+   "confirmada": true,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Championship",
+   "familia": "Resultado",
+   "n": 164,
+   "partidos": 157,
+   "acierto": 0.7256,
+   "prob_dicha": 0.7312,
+   "brecha": -0.0056,
+   "ic95": 0.0683,
+   "h1": {
+    "n": 73,
+    "partidos": 71,
+    "acierto": 0.7534,
+    "prob_dicha": 0.7303,
+    "brecha": 0.0231,
+    "ic95": 0.0989
+   },
+   "h2": {
+    "n": 91,
+    "partidos": 86,
+    "acierto": 0.7033,
+    "prob_dicha": 0.7318,
+    "brecha": -0.0285,
+    "ic95": 0.0939
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Scottish Premiership",
+   "familia": "Faltas",
+   "n": 161,
+   "partidos": 160,
+   "acierto": 0.6335,
+   "prob_dicha": 0.7221,
+   "brecha": -0.0886,
+   "ic95": 0.0744,
+   "h1": {
+    "n": 78,
+    "partidos": 77,
+    "acierto": 0.6282,
+    "prob_dicha": 0.7258,
+    "brecha": -0.0976,
+    "ic95": 0.1073
+   },
+   "h2": {
+    "n": 83,
+    "partidos": 83,
+    "acierto": 0.6386,
+    "prob_dicha": 0.7187,
+    "brecha": -0.0802,
+    "ic95": 0.1034
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Premier League",
+   "familia": "Resultado",
+   "n": 154,
+   "partidos": 147,
+   "acierto": 0.7338,
+   "prob_dicha": 0.7492,
+   "brecha": -0.0154,
+   "ic95": 0.0698,
+   "h1": {
+    "n": 86,
+    "partidos": 79,
+    "acierto": 0.7093,
+    "prob_dicha": 0.7539,
+    "brecha": -0.0446,
+    "ic95": 0.096
+   },
+   "h2": {
+    "n": 68,
+    "partidos": 68,
+    "acierto": 0.7647,
+    "prob_dicha": 0.7432,
+    "brecha": 0.0215,
+    "ic95": 0.1008
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Super League (Grecia)",
+   "familia": "Tiros",
+   "n": 149,
+   "partidos": 141,
+   "acierto": 0.6107,
+   "prob_dicha": 0.7245,
+   "brecha": -0.1138,
+   "ic95": 0.0783,
+   "h1": {
+    "n": 83,
+    "partidos": 78,
+    "acierto": 0.6145,
+    "prob_dicha": 0.7276,
+    "brecha": -0.1132,
+    "ic95": 0.1047
+   },
+   "h2": {
+    "n": 66,
+    "partidos": 63,
+    "acierto": 0.6061,
+    "prob_dicha": 0.7206,
+    "brecha": -0.1145,
+    "ic95": 0.1179
+   },
+   "confirmada": false,
+   "falla_confirmada": true
+  },
+  {
+   "liga": "Super League (Grecia)",
+   "familia": "Corners",
+   "n": 139,
+   "partidos": 125,
+   "acierto": 0.741,
+   "prob_dicha": 0.7101,
+   "brecha": 0.0309,
+   "ic95": 0.0728,
+   "h1": {
+    "n": 62,
+    "partidos": 53,
+    "acierto": 0.7903,
+    "prob_dicha": 0.7063,
+    "brecha": 0.084,
+    "ic95": 0.1013
+   },
+   "h2": {
+    "n": 77,
+    "partidos": 72,
+    "acierto": 0.7013,
+    "prob_dicha": 0.7132,
+    "brecha": -0.0119,
+    "ic95": 0.1022
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Bundesliga",
+   "familia": "Resultado",
+   "n": 132,
+   "partidos": 127,
+   "acierto": 0.7803,
+   "prob_dicha": 0.7519,
+   "brecha": 0.0284,
+   "ic95": 0.0706,
+   "h1": {
+    "n": 73,
+    "partidos": 70,
+    "acierto": 0.8356,
+    "prob_dicha": 0.7547,
+    "brecha": 0.0809,
+    "ic95": 0.085
+   },
+   "h2": {
+    "n": 59,
+    "partidos": 57,
+    "acierto": 0.7119,
+    "prob_dicha": 0.7486,
+    "brecha": -0.0367,
+    "ic95": 0.1156
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Ligue 1",
+   "familia": "Resultado",
+   "n": 116,
+   "partidos": 109,
+   "acierto": 0.7586,
+   "prob_dicha": 0.7423,
+   "brecha": 0.0163,
+   "ic95": 0.0779,
+   "h1": {
+    "n": 66,
+    "partidos": 61,
+    "acierto": 0.7576,
+    "prob_dicha": 0.7442,
+    "brecha": 0.0134,
+    "ic95": 0.1034
+   },
+   "h2": {
+    "n": 50,
+    "partidos": 48,
+    "acierto": 0.76,
+    "prob_dicha": 0.7399,
+    "brecha": 0.0201,
+    "ic95": 0.1184
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Scottish Premiership",
+   "familia": "Resultado",
+   "n": 114,
+   "partidos": 110,
+   "acierto": 0.7632,
+   "prob_dicha": 0.7514,
+   "brecha": 0.0118,
+   "ic95": 0.078,
+   "h1": {
+    "n": 53,
+    "partidos": 51,
+    "acierto": 0.7358,
+    "prob_dicha": 0.7445,
+    "brecha": -0.0086,
+    "ic95": 0.1187
+   },
+   "h2": {
+    "n": 61,
+    "partidos": 59,
+    "acierto": 0.7869,
+    "prob_dicha": 0.7574,
+    "brecha": 0.0295,
+    "ic95": 0.1028
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Pro League (Bélgica)",
+   "familia": "Resultado",
+   "n": 112,
+   "partidos": 108,
+   "acierto": 0.7946,
+   "prob_dicha": 0.74,
+   "brecha": 0.0546,
+   "ic95": 0.0748,
+   "h1": {
+    "n": 43,
+    "partidos": 43,
+    "acierto": 0.7209,
+    "prob_dicha": 0.7361,
+    "brecha": -0.0152,
+    "ic95": 0.1341
+   },
+   "h2": {
+    "n": 69,
+    "partidos": 65,
+    "acierto": 0.8406,
+    "prob_dicha": 0.7424,
+    "brecha": 0.0981,
+    "ic95": 0.0864
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Primeira Liga",
+   "familia": "Resultado",
+   "n": 102,
+   "partidos": 101,
+   "acierto": 0.8529,
+   "prob_dicha": 0.7642,
+   "brecha": 0.0887,
+   "ic95": 0.0687,
+   "h1": {
+    "n": 46,
+    "partidos": 46,
+    "acierto": 0.8913,
+    "prob_dicha": 0.7682,
+    "brecha": 0.1231,
+    "ic95": 0.0899
+   },
+   "h2": {
+    "n": 56,
+    "partidos": 55,
+    "acierto": 0.8214,
+    "prob_dicha": 0.7609,
+    "brecha": 0.0605,
+    "ic95": 0.1003
+   },
+   "confirmada": true,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Eredivisie",
+   "familia": "Resultado",
+   "n": 95,
+   "partidos": 91,
+   "acierto": 0.7684,
+   "prob_dicha": 0.7581,
+   "brecha": 0.0103,
+   "ic95": 0.0848,
+   "h1": {
+    "n": 40,
+    "partidos": 40,
+    "acierto": 0.8,
+    "prob_dicha": 0.7475,
+    "brecha": 0.0525,
+    "ic95": 0.124
+   },
+   "h2": {
+    "n": 55,
+    "partidos": 51,
+    "acierto": 0.7455,
+    "prob_dicha": 0.7659,
+    "brecha": -0.0205,
+    "ic95": 0.1151
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Süper Lig (Turquía)",
+   "familia": "Resultado",
+   "n": 92,
+   "partidos": 90,
+   "acierto": 0.7609,
+   "prob_dicha": 0.749,
+   "brecha": 0.0118,
+   "ic95": 0.0872,
+   "h1": {
+    "n": 33,
+    "partidos": 33,
+    "acierto": 0.7879,
+    "prob_dicha": 0.7596,
+    "brecha": 0.0283,
+    "ic95": 0.1395
+   },
+   "h2": {
+    "n": 59,
+    "partidos": 57,
+    "acierto": 0.7458,
+    "prob_dicha": 0.7432,
+    "brecha": 0.0026,
+    "ic95": 0.1111
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "La Liga 2",
+   "familia": "Resultado",
+   "n": 80,
+   "partidos": 76,
+   "acierto": 0.7125,
+   "prob_dicha": 0.74,
+   "brecha": -0.0275,
+   "ic95": 0.0992,
+   "h1": {
+    "n": 28,
+    "partidos": 28,
+    "acierto": 0.75,
+    "prob_dicha": 0.735,
+    "brecha": 0.015,
+    "ic95": 0.1604
+   },
+   "h2": {
+    "n": 52,
+    "partidos": 48,
+    "acierto": 0.6923,
+    "prob_dicha": 0.7427,
+    "brecha": -0.0504,
+    "ic95": 0.1254
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Ligue 2",
+   "familia": "Resultado",
+   "n": 70,
+   "partidos": 69,
+   "acierto": 0.7571,
+   "prob_dicha": 0.7257,
+   "brecha": 0.0314,
+   "ic95": 0.1005,
+   "h1": {
+    "n": 39,
+    "partidos": 38,
+    "acierto": 0.8205,
+    "prob_dicha": 0.7216,
+    "brecha": 0.0989,
+    "ic95": 0.1204
+   },
+   "h2": {
+    "n": 31,
+    "partidos": 31,
+    "acierto": 0.6774,
+    "prob_dicha": 0.7309,
+    "brecha": -0.0535,
+    "ic95": 0.1646
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Super League (Grecia)",
+   "familia": "Resultado",
+   "n": 69,
+   "partidos": 69,
+   "acierto": 0.8116,
+   "prob_dicha": 0.7573,
+   "brecha": 0.0543,
+   "ic95": 0.0923,
+   "h1": {
+    "n": 35,
+    "partidos": 35,
+    "acierto": 0.8,
+    "prob_dicha": 0.7615,
+    "brecha": 0.0385,
+    "ic95": 0.1325
+   },
+   "h2": {
+    "n": 34,
+    "partidos": 34,
+    "acierto": 0.8235,
+    "prob_dicha": 0.7529,
+    "brecha": 0.0706,
+    "ic95": 0.1281
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "2. Bundesliga",
+   "familia": "Resultado",
+   "n": 51,
+   "partidos": 49,
+   "acierto": 0.7843,
+   "prob_dicha": 0.7322,
+   "brecha": 0.0521,
+   "ic95": 0.1129,
+   "h1": {
+    "n": 23,
+    "partidos": 23,
+    "acierto": 0.8261,
+    "prob_dicha": 0.7293,
+    "brecha": 0.0968,
+    "ic95": 0.1549
+   },
+   "h2": {
+    "n": 28,
+    "partidos": 26,
+    "acierto": 0.75,
+    "prob_dicha": 0.7346,
+    "brecha": 0.0154,
+    "ic95": 0.1604
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Serie B",
+   "familia": "Resultado",
+   "n": 45,
+   "partidos": 45,
+   "acierto": 0.7556,
+   "prob_dicha": 0.7403,
+   "brecha": 0.0153,
+   "ic95": 0.1256,
+   "h1": {
+    "n": 22,
+    "partidos": 22,
+    "acierto": 0.7273,
+    "prob_dicha": 0.7384,
+    "brecha": -0.0111,
+    "ic95": 0.1861
+   },
+   "h2": {
+    "n": 23,
+    "partidos": 23,
+    "acierto": 0.7826,
+    "prob_dicha": 0.742,
+    "brecha": 0.0406,
+    "ic95": 0.1686
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Premier League",
+   "familia": "Valor de precio",
+   "n": 33,
+   "partidos": 23,
+   "acierto": 0.303,
+   "prob_dicha": 0.4787,
+   "brecha": -0.1757,
+   "ic95": 0.1568,
+   "h1": null,
+   "h2": {
+    "n": 33,
+    "partidos": 23,
+    "acierto": 0.303,
+    "prob_dicha": 0.4787,
+    "brecha": -0.1757,
+    "ic95": 0.1568
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Serie B",
+   "familia": "Valor de precio",
+   "n": 23,
+   "partidos": 23,
+   "acierto": 0.2609,
+   "prob_dicha": 0.2379,
+   "brecha": 0.023,
+   "ic95": 0.1795,
+   "h1": {
+    "n": 11,
+    "partidos": 11,
+    "acierto": 0.2727,
+    "prob_dicha": 0.2436,
+    "brecha": 0.0291,
+    "ic95": 0.2632
+   },
+   "h2": {
+    "n": 12,
+    "partidos": 12,
+    "acierto": 0.25,
+    "prob_dicha": 0.2326,
+    "brecha": 0.0174,
+    "ic95": 0.245
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Serie A",
+   "familia": "Valor de precio",
+   "n": 19,
+   "partidos": 16,
+   "acierto": 0.3684,
+   "prob_dicha": 0.3871,
+   "brecha": -0.0187,
+   "ic95": 0.2169,
+   "h1": {
+    "n": 8,
+    "partidos": 5,
+    "acierto": 0.375,
+    "prob_dicha": 0.4384,
+    "brecha": -0.0635,
+    "ic95": 0.3355
+   },
+   "h2": {
+    "n": 11,
+    "partidos": 11,
+    "acierto": 0.3636,
+    "prob_dicha": 0.3498,
+    "brecha": 0.0138,
+    "ic95": 0.2843
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Championship",
+   "familia": "Valor de precio",
+   "n": 14,
+   "partidos": 13,
+   "acierto": 0.3571,
+   "prob_dicha": 0.3929,
+   "brecha": -0.0357,
+   "ic95": 0.251,
+   "h1": null,
+   "h2": {
+    "n": 13,
+    "partidos": 12,
+    "acierto": 0.3846,
+    "prob_dicha": 0.4065,
+    "brecha": -0.0219,
+    "ic95": 0.2645
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "La Liga 2",
+   "familia": "Valor de precio",
+   "n": 13,
+   "partidos": 13,
+   "acierto": 0.3077,
+   "prob_dicha": 0.3118,
+   "brecha": -0.0042,
+   "ic95": 0.2509,
+   "h1": {
+    "n": 9,
+    "partidos": 9,
+    "acierto": 0.2222,
+    "prob_dicha": 0.2725,
+    "brecha": -0.0503,
+    "ic95": 0.2716
+   },
+   "h2": null,
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Ligue 1",
+   "familia": "Valor de precio",
+   "n": 10,
+   "partidos": 10,
+   "acierto": 0.2,
+   "prob_dicha": 0.3838,
+   "brecha": -0.1838,
+   "ic95": 0.2479,
+   "h1": null,
+   "h2": {
+    "n": 9,
+    "partidos": 9,
+    "acierto": 0.2222,
+    "prob_dicha": 0.393,
+    "brecha": -0.1708,
+    "ic95": 0.2716
+   },
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Süper Lig (Turquía)",
+   "familia": "Valor de precio",
+   "n": 10,
+   "partidos": 9,
+   "acierto": 0.4,
+   "prob_dicha": 0.3949,
+   "brecha": 0.0051,
+   "ic95": 0.3036,
+   "h1": null,
+   "h2": null,
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "La Liga",
+   "familia": "Valor de precio",
+   "n": 7,
+   "partidos": 7,
+   "acierto": 0.5714,
+   "prob_dicha": 0.3002,
+   "brecha": 0.2713,
+   "ic95": 0.3666,
+   "h1": null,
+   "h2": null,
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Super League (Grecia)",
+   "familia": "Valor de precio",
+   "n": 7,
+   "partidos": 7,
+   "acierto": 0.1429,
+   "prob_dicha": 0.2455,
+   "brecha": -0.1027,
+   "ic95": 0.2592,
+   "h1": null,
+   "h2": null,
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Bundesliga",
+   "familia": "Valor de precio",
+   "n": 5,
+   "partidos": 5,
+   "acierto": 0.6,
+   "prob_dicha": 0.4177,
+   "brecha": 0.1823,
+   "ic95": 0.4294,
+   "h1": null,
+   "h2": null,
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Ligue 2",
+   "familia": "Valor de precio",
+   "n": 5,
+   "partidos": 5,
+   "acierto": 0.2,
+   "prob_dicha": 0.51,
+   "brecha": -0.31,
+   "ic95": 0.3506,
+   "h1": null,
+   "h2": null,
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Pro League (Bélgica)",
+   "familia": "Valor de precio",
+   "n": 5,
+   "partidos": 5,
+   "acierto": 0.6,
+   "prob_dicha": 0.2892,
+   "brecha": 0.3108,
+   "ic95": 0.4294,
+   "h1": null,
+   "h2": null,
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Eredivisie",
+   "familia": "Valor de precio",
+   "n": 4,
+   "partidos": 4,
+   "acierto": 0.25,
+   "prob_dicha": 0.2897,
+   "brecha": -0.0397,
+   "ic95": 0.4244,
+   "h1": null,
+   "h2": null,
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "2. Bundesliga",
+   "familia": "Valor de precio",
+   "n": 3,
+   "partidos": 3,
+   "acierto": 0.6667,
+   "prob_dicha": 0.3573,
+   "brecha": 0.3093,
+   "ic95": 0.5334,
+   "h1": null,
+   "h2": null,
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Primeira Liga",
+   "familia": "Valor de precio",
+   "n": 2,
+   "partidos": 2,
+   "acierto": 0.0,
+   "prob_dicha": 0.5668,
+   "brecha": -0.5668,
+   "ic95": 0.0,
+   "h1": null,
+   "h2": null,
+   "confirmada": false,
+   "falla_confirmada": false
+  },
+  {
+   "liga": "Scottish Premiership",
+   "familia": "Valor de precio",
+   "n": 2,
+   "partidos": 2,
+   "acierto": 0.0,
+   "prob_dicha": 0.3426,
+   "brecha": -0.3426,
+   "ic95": 0.0,
+   "h1": null,
+   "h2": null,
+   "confirmada": false,
+   "falla_confirmada": false
+  }
+ ],
+ "calibracion_familias": [
+  {
+   "familia": "Corners",
+   "n": 4242,
+   "acierto": 0.689,
+   "prob_dicha": 0.702,
+   "brier": 0.2135,
+   "brier_base": 0.2142,
+   "aporta": false,
+   "tramos": [
+    {
+     "tramo": "0–65%",
+     "n": 86,
+     "acierto": 0.581,
+     "prob_dicha": 0.635
+    },
+    {
+     "tramo": "65–70%",
+     "n": 1887,
+     "acierto": 0.672,
+     "prob_dicha": 0.685
+    },
+    {
+     "tramo": "70–75%",
+     "n": 2130,
+     "acierto": 0.703,
+     "prob_dicha": 0.714
+    },
+    {
+     "tramo": "75–100%",
+     "n": 139,
+     "acierto": 0.784,
+     "prob_dicha": 0.774
+    }
+   ]
+  },
+  {
+   "familia": "Faltas",
+   "n": 3821,
+   "acierto": 0.728,
+   "prob_dicha": 0.719,
+   "brier": 0.1973,
+   "brier_base": 0.1982,
+   "aporta": false,
+   "tramos": [
+    {
+     "tramo": "0–65%",
+     "n": 21,
+     "acierto": 0.571,
+     "prob_dicha": 0.642
+    },
+    {
+     "tramo": "65–70%",
+     "n": 1074,
+     "acierto": 0.69,
+     "prob_dicha": 0.685
+    },
+    {
+     "tramo": "70–75%",
+     "n": 2205,
+     "acierto": 0.738,
+     "prob_dicha": 0.722
+    },
+    {
+     "tramo": "75–100%",
+     "n": 521,
+     "acierto": 0.768,
+     "prob_dicha": 0.782
+    }
+   ]
+  },
+  {
+   "familia": "Goles",
+   "n": 4631,
+   "acierto": 0.751,
+   "prob_dicha": 0.75,
+   "brier": 0.1854,
+   "brier_base": 0.1871,
+   "aporta": false,
+   "tramos": [
+    {
+     "tramo": "0–65%",
+     "n": 20,
+     "acierto": 0.85,
+     "prob_dicha": 0.633
+    },
+    {
+     "tramo": "65–70%",
+     "n": 627,
+     "acierto": 0.708,
+     "prob_dicha": 0.683
+    },
+    {
+     "tramo": "70–75%",
+     "n": 1603,
+     "acierto": 0.709,
+     "prob_dicha": 0.726
+    },
+    {
+     "tramo": "75–100%",
+     "n": 2381,
+     "acierto": 0.79,
+     "prob_dicha": 0.785
+    }
+   ]
+  },
+  {
+   "familia": "Resultado",
+   "n": 1761,
+   "acierto": 0.762,
+   "prob_dicha": 0.747,
+   "brier": 0.1791,
+   "brier_base": 0.1813,
+   "aporta": true,
+   "tramos": [
+    {
+     "tramo": "0–65%",
+     "n": 15,
+     "acierto": 0.733,
+     "prob_dicha": 0.631
+    },
+    {
+     "tramo": "65–70%",
+     "n": 307,
+     "acierto": 0.668,
+     "prob_dicha": 0.684
+    },
+    {
+     "tramo": "70–75%",
+     "n": 619,
+     "acierto": 0.751,
+     "prob_dicha": 0.725
+    },
+    {
+     "tramo": "75–100%",
+     "n": 820,
+     "acierto": 0.806,
+     "prob_dicha": 0.789
+    }
+   ]
+  },
+  {
+   "familia": "Tarjetas",
+   "n": 6435,
+   "acierto": 0.727,
+   "prob_dicha": 0.717,
+   "brier": 0.1978,
+   "brier_base": 0.1983,
+   "aporta": false,
+   "tramos": [
+    {
+     "tramo": "0–65%",
+     "n": 62,
+     "acierto": 0.565,
+     "prob_dicha": 0.633
+    },
+    {
+     "tramo": "65–70%",
+     "n": 1803,
+     "acierto": 0.705,
+     "prob_dicha": 0.686
+    },
+    {
+     "tramo": "70–75%",
+     "n": 3744,
+     "acierto": 0.733,
+     "prob_dicha": 0.723
+    },
+    {
+     "tramo": "75–100%",
+     "n": 826,
+     "acierto": 0.765,
+     "prob_dicha": 0.768
+    }
+   ]
+  },
+  {
+   "familia": "Tendencias",
+   "n": 22140,
+   "acierto": 0.69,
+   "prob_dicha": 0.692,
+   "brier": 0.2116,
+   "brier_base": 0.214,
+   "aporta": true,
+   "tramos": [
+    {
+     "tramo": "0–65%",
+     "n": 5842,
+     "acierto": 0.634,
+     "prob_dicha": 0.63
+    },
+    {
+     "tramo": "65–70%",
+     "n": 7893,
+     "acierto": 0.671,
+     "prob_dicha": 0.671
+    },
+    {
+     "tramo": "70–75%",
+     "n": 4089,
+     "acierto": 0.722,
+     "prob_dicha": 0.726
+    },
+    {
+     "tramo": "75–100%",
+     "n": 4316,
+     "acierto": 0.769,
+     "prob_dicha": 0.782
+    }
+   ]
+  },
+  {
+   "familia": "Tiros",
+   "n": 4421,
+   "acierto": 0.71,
+   "prob_dicha": 0.711,
+   "brier": 0.2051,
+   "brier_base": 0.2057,
+   "aporta": false,
+   "tramos": [
+    {
+     "tramo": "0–65%",
+     "n": 44,
+     "acierto": 0.682,
+     "prob_dicha": 0.642
+    },
+    {
+     "tramo": "65–70%",
+     "n": 1276,
+     "acierto": 0.684,
+     "prob_dicha": 0.685
+    },
+    {
+     "tramo": "70–75%",
+     "n": 2856,
+     "acierto": 0.72,
+     "prob_dicha": 0.719
+    },
+    {
+     "tramo": "75–100%",
+     "n": 245,
+     "acierto": 0.747,
+     "prob_dicha": 0.776
+    }
+   ]
+  },
+  {
+   "familia": "Tiros a puerta",
+   "n": 6131,
+   "acierto": 0.717,
+   "prob_dicha": 0.71,
+   "brier": 0.2022,
+   "brier_base": 0.203,
+   "aporta": false,
+   "tramos": [
+    {
+     "tramo": "0–65%",
+     "n": 80,
+     "acierto": 0.588,
+     "prob_dicha": 0.633
+    },
+    {
+     "tramo": "65–70%",
+     "n": 2069,
+     "acierto": 0.698,
+     "prob_dicha": 0.685
+    },
+    {
+     "tramo": "70–75%",
+     "n": 3477,
+     "acierto": 0.72,
+     "prob_dicha": 0.718
+    },
+    {
+     "tramo": "75–100%",
+     "n": 505,
+     "acierto": 0.788,
+     "prob_dicha": 0.77
+    }
+   ]
+  },
+  {
+   "familia": "Valor de precio",
+   "n": 162,
+   "acierto": 0.327,
+   "prob_dicha": 0.37,
+   "brier": 0.2095,
+   "brier_base": 0.2201,
+   "aporta": true,
+   "tramos": [
+    {
+     "tramo": "0–65%",
+     "n": 158,
+     "acierto": 0.329,
+     "prob_dicha": 0.362
+    }
+   ]
+  }
+ ],
+ "roi_mercado": {
+  "n_total": 1363,
+  "tipo": "simulacion",
+  "nota": "SIMULACIÓN, no ROI ejecutado: usa la cuota de cierre PROMEDIO de football-data, que quizá nadie pudo tomar (no hay casa, hora ni stake reales). Intervalo por partidos (no por líneas sueltas). Stake plano de 1 unidad; ganada = cuota-1, perdida = -1; las pendientes, anuladas y pushes no cuentan. Solo 1X2 y Over/Under 2.5.",
+  "estado": "OK",
+  "global": {
+   "n": 1363,
+   "n_partidos": 1208,
+   "acierto": 0.6816,
+   "roi": -0.0317,
+   "ic_lo": -0.0721,
+   "ic_hi": 0.0085,
+   "p_perdida": 0.943
+  },
+  "por_mercado": {
+   "1X2 Empate": {
+    "n": 8,
+    "n_partidos": 8,
+    "acierto": 0.125,
+    "roi": -0.5687,
+    "ic_lo": -1.0,
+    "ic_hi": 0.2938,
+    "p_perdida": 0.928
+   },
+   "1X2 Local": {
+    "n": 339,
+    "n_partidos": 339,
+    "acierto": 0.708,
+    "roi": -0.05,
+    "ic_lo": -0.1166,
+    "ic_hi": 0.0199,
+    "p_perdida": 0.926
+   },
+   "1X2 Visitante": {
+    "n": 188,
+    "n_partidos": 188,
+    "acierto": 0.6543,
+    "roi": 0.0678,
+    "ic_lo": -0.0803,
+    "ic_hi": 0.2177,
+    "p_perdida": 0.196
+   },
+   "Menos de 2.5 goles": {
+    "n": 56,
+    "n_partidos": 56,
+    "acierto": 0.6607,
+    "roi": -0.0254,
+    "ic_lo": -0.2163,
+    "ic_hi": 0.1564,
+    "p_perdida": 0.595
+   },
+   "Más de 2.5 goles": {
+    "n": 772,
+    "n_partidos": 771,
+    "acierto": 0.6839,
+    "roi": -0.0429,
+    "ic_lo": -0.0918,
+    "ic_hi": 0.0052,
+    "p_perdida": 0.966
+   }
+  },
+  "por_liga": {
+   "2. Bundesliga": {
+    "n": 67,
+    "n_partidos": 65,
+    "acierto": 0.6567,
+    "roi": -0.0304,
+    "ic_lo": -0.2175,
+    "ic_hi": 0.1408,
+    "p_perdida": 0.619
+   },
+   "Bundesliga": {
+    "n": 250,
+    "n_partidos": 220,
+    "acierto": 0.716,
+    "roi": -0.0018,
+    "ic_lo": -0.084,
+    "ic_hi": 0.0781,
+    "p_perdida": 0.516
+   },
+   "Championship": {
+    "n": 33,
+    "n_partidos": 32,
+    "acierto": 0.5455,
+    "roi": -0.1188,
+    "ic_lo": -0.4112,
+    "ic_hi": 0.1644,
+    "p_perdida": 0.792
+   },
+   "Eredivisie": {
+    "n": 270,
+    "n_partidos": 242,
+    "acierto": 0.7111,
+    "roi": -0.0195,
+    "ic_lo": -0.0928,
+    "ic_hi": 0.0526,
+    "p_perdida": 0.694
+   },
+   "La Liga": {
+    "n": 116,
+    "n_partidos": 96,
+    "acierto": 0.7931,
+    "roi": 0.0872,
+    "ic_lo": -0.037,
+    "ic_hi": 0.2001,
+    "p_perdida": 0.08
+   },
+   "La Liga 2": {
+    "n": 33,
+    "n_partidos": 33,
+    "acierto": 0.5455,
+    "roi": -0.0594,
+    "ic_lo": -0.3733,
+    "ic_hi": 0.2876,
+    "p_perdida": 0.634
+   },
+   "Ligue 1": {
+    "n": 75,
+    "n_partidos": 66,
+    "acierto": 0.5867,
+    "roi": -0.1996,
+    "ic_lo": -0.3422,
+    "ic_hi": -0.0583,
+    "p_perdida": 0.996
+   },
+   "Premier League": {
+    "n": 95,
+    "n_partidos": 76,
+    "acierto": 0.4842,
+    "roi": -0.2745,
+    "ic_lo": -0.4327,
+    "ic_hi": -0.12,
+    "p_perdida": 1.0
+   },
+   "Primeira Liga": {
+    "n": 69,
+    "n_partidos": 67,
+    "acierto": 0.8551,
+    "roi": 0.0822,
+    "ic_lo": -0.0345,
+    "ic_hi": 0.1809,
+    "p_perdida": 0.071
+   },
+   "Pro League (Bélgica)": {
+    "n": 48,
+    "n_partidos": 40,
+    "acierto": 0.7917,
+    "roi": 0.124,
+    "ic_lo": -0.0655,
+    "ic_hi": 0.3151,
+    "p_perdida": 0.086
+   },
+   "Scottish Premiership": {
+    "n": 85,
+    "n_partidos": 69,
+    "acierto": 0.6941,
+    "roi": -0.0524,
+    "ic_lo": -0.1966,
+    "ic_hi": 0.0831,
+    "p_perdida": 0.759
+   },
+   "Serie A": {
+    "n": 74,
+    "n_partidos": 66,
+    "acierto": 0.6622,
+    "roi": 0.0032,
+    "ic_lo": -0.1978,
+    "ic_hi": 0.2495,
+    "p_perdida": 0.524
+   },
+   "Serie B": {
+    "n": 28,
+    "n_partidos": 27,
+    "acierto": 0.3571,
+    "roi": -0.0218,
+    "ic_lo": -0.5267,
+    "ic_hi": 0.5831,
+    "p_perdida": 0.533
+   },
+   "Super League (Grecia)": {
+    "n": 43,
+    "n_partidos": 41,
+    "acierto": 0.6744,
+    "roi": -0.076,
+    "ic_lo": -0.2879,
+    "ic_hi": 0.1408,
+    "p_perdida": 0.762
+   },
+   "Süper Lig (Turquía)": {
+    "n": 66,
+    "n_partidos": 57,
+    "acierto": 0.697,
+    "roi": 0.0003,
+    "ic_lo": -0.1628,
+    "ic_hi": 0.1535,
+    "p_perdida": 0.511
+   }
+  }
+ }
+}
