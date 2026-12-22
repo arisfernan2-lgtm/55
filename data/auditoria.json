@@ -1,30 +1,26 @@
 {
- "generado": "2026-12-21 20:03",
- "n_consejos": 5829,
- "n_alertas": 4,
- "estado": "4 tipos de alerta",
+ "generado": "2026-12-22 00:33",
+ "n_consejos": 5946,
+ "n_alertas": 5,
+ "estado": "5 tipos de alerta",
  "alertas": [
   {
    "tipo": "jugado_sin_liquidar",
    "gravedad": "alta",
    "detalle": "El partido ya está en el histórico pero sus consejos siguen pendientes (falta el dato del mercado, p. ej. corners/tarjetas).",
-   "n": 9,
+   "n": 4,
    "ejemplos": [
     "I1_20261206_Bologna_Roma (2026-12-06)",
     "P1_20261206_Sp Lisbon_Maritimo (2026-12-06)",
     "SP1_20261206_Alaves_Espanol (2026-12-06)",
-    "SP1_20261209_Vallecano_Ath Bilbao (2026-12-09)",
-    "E1_20261218_West Brom_Sheffield United (2026-12-18)",
-    "N1_20261218_Telstar_Willem II (2026-12-18)",
-    "I1_20261218_Frosinone_Lazio (2026-12-18)",
-    "D1_20261218_Bayern Munich_Werder Bremen (2026-12-18)"
+    "SP1_20261209_Vallecano_Ath Bilbao (2026-12-09)"
    ]
   },
   {
    "tipo": "pendiente_sin_resultado",
    "gravedad": "media",
    "detalle": "Consejos pendientes con fecha pasada y el partido no aparece en el histórico (¿aplazado o fecha equivocada?).",
-   "n": 39,
+   "n": 33,
    "ejemplos": [
     "N1_20261206_Den Haag_Excelsior (2026-12-06)",
     "UCL_20261208_Roma_Sp Lisbon (2026-12-08)",
@@ -34,6 +30,16 @@
     "UCL_20261209_PSV Eindhoven_Ath Madrid (2026-12-09)",
     "SEL_20261209_Peru_Panama (2026-12-09)",
     "UEL_20261210_Omonia_Celtic (2026-12-10)"
+   ]
+  },
+  {
+   "tipo": "cambio_brusco_de_acierto",
+   "gravedad": "media",
+   "detalle": "El acierto de la liga cambió mucho de una semana a otra (puede ser azar con pocos partidos, o un dato malo).",
+   "n": 2,
+   "ejemplos": [
+    "2. Bundesliga: 58% → 76% (62 vs 62 cerrados)",
+    "Super League (Grecia): 79% → 62% (47 vs 58 cerrados)"
    ]
   },
   {
@@ -58,14 +64,14 @@
    "detalle": "Grupos con menos de 20 cerrados y acierto extremo: no son conclusiones.",
    "n": 14,
    "ejemplos": [
-    "Süper Lig (Turquía) · Resultado: 13/14",
-    "Scottish Premiership · Goles: 17/19",
-    "Scottish Premiership · Resultado: 14/17",
-    "La Liga 2 · Resultado: 13/15",
-    "Super League (Grecia) · Tiros a puerta: 14/17",
+    "Süper Lig (Turquía) · Resultado: 15/18",
     "Super League (Grecia) · Resultado: 12/12",
-    "Primeira Liga · Resultado: 8/8",
-    "Pro League (Bélgica) · Resultado: 8/9"
+    "Primeira Liga · Resultado: 9/9",
+    "Pro League (Bélgica) · Resultado: 9/10",
+    "Bundesliga · Faltas: 9/9",
+    "Bundesliga · Tiros: 5/6",
+    "Ligue 1 · Faltas: 4/5",
+    "Premier League · Tiros: 9/10"
    ]
   }
  ]

@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-21 20:03 UTC",
+ "generado": "2026-12-22 00:33 UTC",
  "aviso": "Paper trading: el modelo NBA aún no demostró ventaja. Máx. 1% de banca por pick.",
  "picks": [
   {
@@ -16,29 +16,29 @@
    "stake_pct": 1.0
   },
   {
-   "mercado": "Hándicap",
-   "seleccion": "New York Knicks",
-   "linea": 1.5,
-   "prob_modelo": 0.5944,
-   "prob_mercado": 0.497,
-   "cuota": 2.0,
-   "edge": 0.0974,
-   "ev_pct": 18.9,
-   "partido": "Cleveland Cavaliers vs New York Knicks",
-   "inicio": "2026-12-22T00:00Z",
+   "mercado": "Ganador",
+   "seleccion": "San Antonio Spurs",
+   "linea": null,
+   "prob_modelo": 0.9385,
+   "prob_mercado": 0.7954,
+   "cuota": 1.22,
+   "edge": 0.143,
+   "ev_pct": 14.5,
+   "partido": "San Antonio Spurs vs Milwaukee Bucks",
+   "inicio": "2026-12-22T01:00Z",
    "stake_pct": 1.0
   },
   {
    "mercado": "Total",
    "seleccion": "Menos",
-   "linea": 216.5,
-   "prob_modelo": 0.5801,
-   "prob_mercado": 0.4994,
-   "cuota": 2.02,
-   "edge": 0.0808,
-   "ev_pct": 17.2,
-   "partido": "Orlando Magic vs Sacramento Kings",
-   "inicio": "2026-12-22T00:00Z",
+   "linea": 233.5,
+   "prob_modelo": 0.5717,
+   "prob_mercado": 0.4999,
+   "cuota": 1.92,
+   "edge": 0.0719,
+   "ev_pct": 9.8,
+   "partido": "LA Clippers vs Denver Nuggets",
+   "inicio": "2026-12-22T03:30Z",
    "stake_pct": 1.0
   }
  ]

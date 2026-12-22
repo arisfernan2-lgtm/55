@@ -49,5 +49,39 @@
   "ev_pct": 17.2,
   "stake_pct": 1.0,
   "resultado": null
+ },
+ {
+  "id": "401910166|Ganador|San Antonio Spurs",
+  "game_id": "401910166",
+  "dia": "2026-12-22",
+  "inicio": "2026-12-22T01:00Z",
+  "partido": "San Antonio Spurs vs Milwaukee Bucks",
+  "local": "San Antonio Spurs",
+  "mercado": "Ganador",
+  "seleccion": "San Antonio Spurs",
+  "linea": null,
+  "prob_modelo": 0.9385,
+  "prob_mercado": 0.7954,
+  "cuota": 1.22,
+  "ev_pct": 14.5,
+  "stake_pct": 1.0,
+  "resultado": null
+ },
+ {
+  "id": "401910168|Total|Menos",
+  "game_id": "401910168",
+  "dia": "2026-12-22",
+  "inicio": "2026-12-22T03:30Z",
+  "partido": "LA Clippers vs Denver Nuggets",
+  "local": "LA Clippers",
+  "mercado": "Total",
+  "seleccion": "Menos",
+  "linea": 233.5,
+  "prob_modelo": 0.5717,
+  "prob_mercado": 0.4999,
+  "cuota": 1.92,
+  "ev_pct": 9.8,
+  "stake_pct": 1.0,
+  "resultado": null
  }
 ]
