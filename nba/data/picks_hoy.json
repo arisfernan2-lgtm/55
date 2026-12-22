@@ -1,18 +1,44 @@
 {
- "generado": "2026-12-22 09:57 UTC",
+ "generado": "2026-12-22 17:51 UTC",
  "aviso": "Paper trading: el modelo NBA aún no demostró ventaja. Máx. 1% de banca por pick.",
  "picks": [
   {
+   "mercado": "Hándicap",
+   "seleccion": "Dallas Mavericks",
+   "linea": 3.5,
+   "prob_modelo": 0.612,
+   "prob_mercado": 0.5096,
+   "cuota": 1.91,
+   "edge": 0.1023,
+   "ev_pct": 16.9,
+   "partido": "Golden State Warriors vs Dallas Mavericks",
+   "inicio": "2026-12-23T03:30Z",
+   "stake_pct": 1.0
+  },
+  {
    "mercado": "Total",
-   "seleccion": "Más",
-   "linea": 235.5,
-   "prob_modelo": 0.5545,
-   "prob_mercado": 0.4997,
-   "cuota": 1.99,
-   "edge": 0.0548,
-   "ev_pct": 10.3,
-   "partido": "Miami Heat vs Chicago Bulls",
-   "inicio": "2026-12-24T00:30Z",
+   "seleccion": "Menos",
+   "linea": 221.5,
+   "prob_modelo": 0.5757,
+   "prob_mercado": 0.4927,
+   "cuota": 1.98,
+   "edge": 0.0829,
+   "ev_pct": 14.0,
+   "partido": "Washington Wizards vs Toronto Raptors",
+   "inicio": "2026-12-23T00:00Z",
+   "stake_pct": 1.0
+  },
+  {
+   "mercado": "Ganador",
+   "seleccion": "Oklahoma City Thunder",
+   "linea": null,
+   "prob_modelo": 0.5762,
+   "prob_mercado": 0.5268,
+   "cuota": 1.89,
+   "edge": 0.0494,
+   "ev_pct": 8.9,
+   "partido": "Oklahoma City Thunder vs Detroit Pistons",
+   "inicio": "2026-12-23T01:00Z",
    "stake_pct": 1.0
   }
  ]

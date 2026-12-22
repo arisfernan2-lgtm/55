@@ -41,18 +41,18 @@
  "Brooklyn Nets": [
   {
    "jugador": "Day'Ron Sharpe",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Sharpe (hip) has been ruled out for Monday's game against the Trail Blazers."
   },
   {
-   "jugador": "Mikel Brown Jr.",
-   "estado": "Out",
-   "detalle": "Brown (back/rest) has been ruled out for Monday's game against the Trail Blazers."
+   "jugador": "Trey Murphy III",
+   "estado": "Day-To-Day",
+   "detalle": "Murphy (knees/rest) has been ruled out for Monday's game against the Trail Blazers."
   },
   {
-   "jugador": "Trey Murphy III",
-   "estado": "Out",
-   "detalle": "Murphy (knees/rest) has been ruled out for Monday's game against the Trail Blazers."
+   "jugador": "Mikel Brown Jr.",
+   "estado": "Day-To-Day",
+   "detalle": "Brown (back/rest) has been ruled out for Monday's game against the Trail Blazers."
   },
   {
    "jugador": "Nolan Traore",
@@ -70,7 +70,7 @@
  "Chicago Bulls": [
   {
    "jugador": "Jalen Smith",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Smith (calf) has been ruled out for Monday's game at Miami."
   },
   {
@@ -82,7 +82,7 @@
  "Cleveland Cavaliers": [
   {
    "jugador": "Peyton Watson",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Watson (back) has been ruled out for Monday's game against New York, Danny Cunningham of Sports Radio 92.3 The Fan Cleveland reports."
   },
   {
@@ -131,7 +131,7 @@
  "Denver Nuggets": [
   {
    "jugador": "Trevon Brazile",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Brazile (thumb) is out for Monday's game against the Clippers."
   }
  ],
@@ -153,6 +153,11 @@
   }
  ],
  "Golden State Warriors": [
+  {
+   "jugador": "Stephen Curry",
+   "estado": "Day-To-Day",
+   "detalle": "Curry (elbow) is questionable to face the Mavs on Tuesday."
+  },
   {
    "jugador": "Gary Payton II",
    "estado": "Day-To-Day",
@@ -191,26 +196,21 @@
  ],
  "Houston Rockets": [
   {
-   "jugador": "Steven Adams",
-   "estado": "Day-To-Day",
-   "detalle": "Adams (back) won't play Sunday in Toronto."
-  },
-  {
    "jugador": "Jabari Smith Jr.",
-   "estado": "Day-To-Day",
-   "detalle": "Smith (ankle) won't return to Sunday's game versus Toronto, Adam Wexler of Sportstalk 790 Houston reports."
+   "estado": "Out",
+   "detalle": "Smith (ankle) has been ruled out for Wednesday's game against the 76ers, Varun Shankar of the Houston Chronicle reports."
   }
  ],
  "Indiana Pacers": [
   {
-   "jugador": "T.J. McConnell",
-   "estado": "Out",
-   "detalle": "McConnell (hamstring) is out for Monday's meeting with the Lakers."
+   "jugador": "Braden Smith",
+   "estado": "Day-To-Day",
+   "detalle": "Smith (illness) has been ruled out for Monday's game against the Lakers."
   },
   {
-   "jugador": "Braden Smith",
-   "estado": "Out",
-   "detalle": "Smith (illness) has been ruled out for Monday's game against the Lakers."
+   "jugador": "T.J. McConnell",
+   "estado": "Day-To-Day",
+   "detalle": "McConnell (hamstring) is out for Monday's meeting with the Lakers."
   },
   {
    "jugador": "Tyrese Haliburton",
@@ -230,14 +230,14 @@
  ],
  "LA Clippers": [
   {
-   "jugador": "Isaiah Jackson",
-   "estado": "Out",
-   "detalle": "Jackson (illness) has been ruled out for Monday's game against Denver."
+   "jugador": "Darius Garland",
+   "estado": "Day-To-Day",
+   "detalle": "Garland (rest) has been ruled out for Monday's game against the Nuggets."
   },
   {
-   "jugador": "Darius Garland",
-   "estado": "Out",
-   "detalle": "Garland (rest) has been ruled out for Monday's game against the Nuggets."
+   "jugador": "Isaiah Jackson",
+   "estado": "Day-To-Day",
+   "detalle": "Jackson (illness) has been ruled out for Monday's game against Denver."
   },
   {
    "jugador": "Bradley Beal",
@@ -253,7 +253,7 @@
  "Los Angeles Lakers": [
   {
    "jugador": "Adou Thiero",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Thiero (face) has been ruled out for Monday's game against the Pacers."
   }
  ],
@@ -324,7 +324,7 @@
  "Minnesota Timberwolves": [
   {
    "jugador": "Bones Hyland",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Hyland (ankle) has been ruled out for Monday's game against the Suns."
   },
   {
@@ -357,19 +357,19 @@
  ],
  "New York Knicks": [
   {
+   "jugador": "Landry Shamet",
+   "estado": "Day-To-Day",
+   "detalle": "Shamet (calf) is out for Monday's game against the Cavaliers."
+  },
+  {
    "jugador": "Jalen Brunson",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Brunson received a cortisone shot to relieve the discomfort in his left wrist and is considered day-to-day, Stefan Bondy of The New York Pos"
   },
   {
    "jugador": "Miles McBride",
    "estado": "Out",
    "detalle": "McBride (groin) is listed as out for Monday's game versus Cleveland, Stefan Bondy of The New York Post reports."
-  },
-  {
-   "jugador": "Landry Shamet",
-   "estado": "Out",
-   "detalle": "Shamet (calf) is out for Monday's game against the Cavaliers."
   },
   {
    "jugador": "Mohamed Diawara",
@@ -454,7 +454,7 @@
  "Philadelphia 76ers": [
   {
    "jugador": "Rayan Rupert",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Rupert (personal) has been ruled out for Monday's game against Charlotte."
   },
   {
@@ -470,6 +470,11 @@
  ],
  "Phoenix Suns": [
   {
+   "jugador": "Dillon Brooks",
+   "estado": "Day-To-Day",
+   "detalle": "Brooks (knee) has been ruled out for Monday's game at Minnesota."
+  },
+  {
    "jugador": "Collin Gillespie",
    "estado": "Out",
    "detalle": "Gillespie (ankle) has been ruled out for Monday's game against the Timberwolves."
@@ -480,11 +485,6 @@
    "detalle": "Peat (ankle) has been ruled out for Monday's game against Minnesota due to left ankle bone edema."
   },
   {
-   "jugador": "Dillon Brooks",
-   "estado": "Out",
-   "detalle": "Brooks (knee) has been ruled out for Monday's game at Minnesota."
-  },
-  {
    "jugador": "Mark Williams",
    "estado": "Out",
    "detalle": "Williams underwent surgery Thursday to repair a torn labrum in his left shoulder and will miss an extended period of time, Shams Charania of"
@@ -492,14 +492,14 @@
  ],
  "Portland Trail Blazers": [
   {
+   "jugador": "Ja Morant",
+   "estado": "Day-To-Day",
+   "detalle": "Morant (nose) won't return to Monday's game versus the Nets."
+  },
+  {
    "jugador": "Robert Williams III",
    "estado": "Day-To-Day",
    "detalle": "Williams (knee) has been ruled out for the remainder of Monday's game against Brooklyn."
-  },
-  {
-   "jugador": "Ja Morant",
-   "estado": "Out",
-   "detalle": "Morant (nose) won't return to Monday's game versus the Nets."
   },
   {
    "jugador": "Damian Lillard",
@@ -531,13 +531,18 @@
  ],
  "San Antonio Spurs": [
   {
+   "jugador": "Maliq Brown",
+   "estado": "Day-To-Day",
+   "detalle": "Brown (back) scored eight points (3-3 FG, 2-2 3Pt) and added a rebound across 10 minutes off the bench in Saturday's 102-98 preseason loss t"
+  },
+  {
    "jugador": "Devin Vassell",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Vassell (hip) will not play in Monday's game against Milwaukee due to right hip tightness, Don Harris of News 4 San Antonio reports."
   },
   {
    "jugador": "Victor Wembanyama",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Wembanyama (rest) has been ruled out for Monday's game against the Bucks, Don Harris of News 4 San Antonio reports."
   },
   {
