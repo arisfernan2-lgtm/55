@@ -93,6 +93,26 @@
  ],
  "Dallas Mavericks": [
   {
+   "jugador": "Naji Marshall",
+   "estado": "Day-To-Day",
+   "detalle": "Marshall (shoulder) is listed as questionable for Tuesday's game against the Warriors, Mike Curtis of The Dallas Morning News reports."
+  },
+  {
+   "jugador": "Jett Howard",
+   "estado": "Out",
+   "detalle": "Howard (knee) will remain on the inactive list for Tuesday's game against the Warriors."
+  },
+  {
+   "jugador": "Sergio de Larrea",
+   "estado": "Out",
+   "detalle": "De Larrea (knee) is probable for Tuesday's game against the Warriors."
+  },
+  {
+   "jugador": "Tarik Biberovic",
+   "estado": "Out",
+   "detalle": "Biberovic (heel) is listed as doubtful for Tuesday's game against the Warriors, Mike Curtis of The Dallas Morning News reports."
+  },
+  {
    "jugador": "Kyrie Irving",
    "estado": "Out",
    "detalle": "Head coach Dusty May said Monday that Irving (knee) won't play in either leg of Dallas' upcoming back-to-back set Tuesday and Wednesday, Chr"
@@ -101,21 +121,6 @@
    "jugador": "Dereck Lively II",
    "estado": "Out",
    "detalle": "Lively (foot) has been cleared for full-contact practices and scrimmages."
-  },
-  {
-   "jugador": "Sergio de Larrea",
-   "estado": "Out",
-   "detalle": "De Larrea (knee) won't play Saturday versus the Bulls."
-  },
-  {
-   "jugador": "Tarik Biberovic",
-   "estado": "Out",
-   "detalle": "Biberovic (heel) has been ruled out for Saturday's game against Chicago."
-  },
-  {
-   "jugador": "Jett Howard",
-   "estado": "Out",
-   "detalle": "Howard (knee) has been ruled out for Saturday's game against the Bulls."
   },
   {
    "jugador": "P.J. Washington",
