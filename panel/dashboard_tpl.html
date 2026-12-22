@@ -281,6 +281,14 @@ input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2px 
 .pkc{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11.5px;color:var(--muted)}
 .pkc b{font:700 13px var(--f-data);color:var(--fg);border-radius:99px;padding:1px 8px}.pkc b.g{background:rgba(39,225,160,.16);color:var(--good)}.pkc b.a{background:rgba(245,185,76,.16);color:var(--warn)}.pkc b.r{background:rgba(255,107,122,.16);color:var(--bad)}
 .fab,[data-act=chip],[data-act=adv],[data-act=bdia]{display:none!important}
+
+.filters button[data-rg]{font:500 12.5px var(--f-body);background:var(--surface2);color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer}.filters button[data-rg].on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.det{border:1px solid var(--line);border-radius:12px;padding:6px 14px;background:var(--surface)}.det>summary{cursor:pointer;font-weight:600;padding:8px 0}.det[open]>summary{margin-bottom:6px}
+.rgk{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:10px}.rgk .card{padding:10px 12px}.rgk small{display:block;color:var(--muted);font-size:11.5px}.rgk b{font:600 22px var(--f-data)}
+.rgg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}.rgc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}.rgc h3{margin:0 0 8px;font-size:14px}
+.lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-top:6px}.lg i{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle}.hint{color:var(--muted);font-size:12.5px;max-width:70ch;margin:6px 0 0}
+.rgr{display:grid;grid-template-columns:minmax(90px,150px) 1fr 44px;gap:8px;align-items:center;margin:5px 0;font-size:13px}.rgn small{color:var(--muted)}.rgt{position:relative;height:12px;background:var(--surface2);border-radius:6px}.rgt i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;opacity:.85}.rgt b{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--fg);border-radius:2px}.rgv{font:600 13px var(--f-data);text-align:right}
+.rgcol{display:flex;gap:6px;align-items:flex-end;min-height:110px;overflow-x:auto}.rgd{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:26px}.rgd .st{width:20px;display:flex;flex-direction:column;border-radius:4px;overflow:hidden}.rgd small{color:var(--muted);font-size:10px}
 </style>
 
 <div class="wrap">
@@ -461,6 +469,7 @@ function viewOport(){
   var top=thr==="3"&&DATA.top5&&DATA.top5.length?DATA.top5:bets.slice(0,5);
   top=top.filter(function(b){return b.decision!=="DESCARTAR"});
   var h='<div style="display:flex;flex-direction:column;gap:18px">';
+  h+='<div class="notice"><b>¿Para qué sirve esta pestaña?</b> Lista las cuotas que pagan <b>más de lo que el mercado considera justo</b> (valor esperado, EV, positivo). No son aciertos seguros: es solo comparar precios entre casas. Como las probabilidades salen del propio mercado, el EV aquí viene sobre todo de que una casa paga más que el promedio; verifica la cuota en tu casa antes de apostar. Para decidir qué jugar, mira mejor <b>Picks</b>.</div>';
   h+='<div class="filters"><select id="fthr" aria-label="Umbral de valor"><option value="3"'+(thr==="3"?" selected":"")+'>Valor ≥ 3% (recomendado)</option><option value="1"'+(thr==="1"?" selected":"")+'>Valor ≥ 1%</option><option value="0"'+(thr==="0"?" selected":"")+'>Valor ≥ 0% (sin pérdida esperada vs. mercado)</option><option value="todas"'+(thr==="todas"?" selected":"")+'>Todas las selecciones (ordenadas por EV)</option></select></div>';
   if(thr!=="3")h+='<div class="notice"><b>Umbral bajado a '+(thr==="todas"?"todas las selecciones":"≥ "+esc(thr)+"%")+'.</b> Con menos filtro aparecen más cuotas, pero la ventaja sobre el mercado es menor o negativa: es para mirar, no para apostar a ciegas.</div>';
   if(sinCuotas)h+='<div class="notice">'+sinCuotas+(sinCuotas===1?' partido todavía no tiene':' partidos todavía no tienen')+' cuotas publicadas (se ven en <b>Partidos</b> con el modelo solo). Vuelve a correr el notebook más cerca del partido para que aparezcan sus cuotas.</div>';
@@ -1046,7 +1055,10 @@ var RK={liga:"",met:"tiros",ord:"favor"};
 var RK_M={tiros:"Remates",sot:"Tiros a puerta",corn:"Córners",tarj:"Tarjetas",faltas:"Faltas"};
 function viewEquipos(){
   var R=DATA.ranking_equipos;if(!R||!Object.keys(R).length)return '<div class="empty">El ranking de equipos aparece cuando corra el sistema con estadísticas (remates, faltas, tarjetas).</div>';
-  var ligas=Object.keys(R).sort();if(!RK.liga||!R[RK.liga])RK.liga=ligas[0];
+  var k0=RK.met,con=function(l){return (R[l]||[]).some(function(r){return r[k0]&&r[k0][0]!=null})};
+  var ligas=Object.keys(R).sort().filter(con);
+  if(!ligas.length)return '<div class="empty">Ninguna liga tiene estadísticas de '+esc(RK_M[k0]||k0)+' todavía. Prueba con otra estadística.</div>'+'<div class="filters"><select data-rk="met" aria-label="Estadística">'+Object.keys(RK_M).map(function(m){return '<option value="'+m+'"'+(m===k0?' selected':'')+'>'+RK_M[m]+'</option>'}).join("")+'</select></div>';
+  if(!RK.liga||ligas.indexOf(RK.liga)<0)RK.liga=ligas[0];
   var i=RK.ord==="favor"?0:1,k=RK.met;
   var rows=R[RK.liga].filter(function(r){return r[k]&&r[k][0]!=null}).slice().sort(function(a,b){return (b[k][i]||0)-(a[k][i]||0)});
   var mx=Math.max.apply(null,rows.map(function(r){return r[k][i]||0}).concat([1]));
@@ -1678,16 +1690,73 @@ function roiMercadoHTML(C){
     '<div class="tablewrap"><table><thead><tr><th>Grupo</th><th class="n">Apuestas</th><th class="n">Acierto</th><th class="n">ROI</th><th class="n">Rango 95%</th><th>Lectura</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
     '<p style="color:var(--muted);font-size:12px;max-width:72ch;margin-top:6px">'+esc(Q.nota||"")+'</p></section>';
   return h}
+/* ───────── REGISTRO EN GRÁFICAS ───────── */
+var RG={per:"todo",o:"todos"};
+function rgSerie(C){var S=(C.serie||[]).slice().sort(function(a,b){return a.f<b.f?-1:a.f>b.f?1:0});
+  if(RG.o==="viv")S=S.filter(function(x){return x.o!=="R"});if(RG.o==="rec")S=S.filter(function(x){return x.o==="R"});
+  if(RG.per!=="todo"&&S.length){var mx=S[S.length-1].f,d=new Date(mx+"T00:00:00");d.setDate(d.getDate()-Number(RG.per));var lim=d.toISOString().slice(0,10);S=S.filter(function(x){return x.f>=lim})}return S}
+function rgAvg(a,k){return a.length?a.reduce(function(s,x){return s+x[k]},0)/a.length:0}
+function rgLinea(S){
+  if(S.length<8)return '<div class="empty">Se necesitan al menos 8 consejos cerrados para dibujar la evolución.</div>';
+  var W=Math.min(40,Math.max(8,Math.round(S.length/4))),pts=[];
+  for(var i=W-1;i<S.length;i++){var w=S.slice(i-W+1,i+1);pts.push({a:rgAvg(w,"r"),p:rgAvg(w,"p"),f:S[i].f})}
+  var Wd=640,H=200,L=34,B=22,T=10,R=8,lo=Math.min.apply(null,pts.map(function(x){return Math.min(x.a,x.p)}))-.04,hi=Math.max.apply(null,pts.map(function(x){return Math.max(x.a,x.p)}))+.04;lo=Math.max(0,lo);hi=Math.min(1,hi);
+  var X=function(i){return L+(Wd-L-R)*i/Math.max(1,pts.length-1)},Y=function(v){return T+(H-T-B)*(1-(v-lo)/(hi-lo||1))};
+  var path=function(k){return pts.map(function(x,i){return (i?"L":"M")+X(i).toFixed(1)+","+Y(x[k]).toFixed(1)}).join("")};
+  var g="";for(var t=0;t<=4;t++){var v=lo+(hi-lo)*t/4;g+='<line x1="'+L+'" x2="'+(Wd-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(L-4)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="10" fill="var(--muted)">'+Math.round(v*100)+'%</text>'}
+  var u=pts[pts.length-1];
+  return '<svg viewBox="0 0 '+Wd+' '+H+'" style="width:100%;height:auto" role="img" aria-label="Acierto real y probabilidad dicha en el tiempo">'+g+
+    '<path d="'+path("p")+'" fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="5 4"/><path d="'+path("a")+'" fill="none" stroke="var(--accent)" stroke-width="2.5"/>'+
+    '<text x="'+L+'" y="'+(H-6)+'" font-size="10" fill="var(--muted)">'+esc(pts[0].f)+'</text><text x="'+(Wd-R)+'" y="'+(H-6)+'" text-anchor="end" font-size="10" fill="var(--muted)">'+esc(u.f)+'</text></svg>'+
+    '<div class="lg"><span><i style="background:var(--accent)"></i>Acierto real (media de los últimos '+W+')</span><span><i style="background:var(--warn)"></i>Lo que el sistema decía</span></div>'+
+    '<p class="hint">Si la línea verde está <b>por debajo</b> de la amarilla, el sistema es demasiado optimista; si está encima, es prudente. Hoy: '+pct(u.a)+' real contra '+pct(u.p)+' dicho.</p>'}
+function rgGrupos(S,k,min){var g={};S.forEach(function(x){(g[x[k]]=g[x[k]]||[]).push(x)});
+  return Object.keys(g).filter(function(n){return g[n].length>=min}).map(function(n){return {n:n,c:g[n].length,a:rgAvg(g[n],"r"),p:rgAvg(g[n],"p")}}).sort(function(a,b){return b.c-a.c})}
+function rgBarras(G){
+  if(!G.length)return '<div class="empty">Aún no hay grupos con suficientes consejos.</div>';
+  return '<div class="rgb">'+G.map(function(x){var d=x.a-x.p,col=d>=-.03?"var(--good)":d>=-.08?"var(--warn)":"var(--bad)";
+    return '<div class="rgr"><div class="rgn">'+esc(x.n)+' <small>n='+x.c+'</small></div><div class="rgt" title="Acierto real '+pct(x.a)+' · el sistema decía '+pct(x.p)+'"><i style="width:'+Math.round(x.a*100)+'%;background:'+col+'"></i><b style="left:'+Math.round(x.p*100)+'%"></b></div><div class="rgv" style="color:'+col+'">'+pct(x.a)+'</div></div>'}).join("")+
+    '</div><div class="lg"><span><i style="background:var(--good)"></i>Acierto real</span><span><i style="background:var(--fg);width:3px"></i>Lo que decía el sistema</span></div>'}
+function rgCalib(S){
+  var T=[[0,.6],[.6,.65],[.65,.7],[.7,.75],[.75,.8],[.8,1.01]],P=[];T.forEach(function(t){var g=S.filter(function(x){return x.p>=t[0]&&x.p<t[1]});if(g.length>=8)P.push({p:rgAvg(g,"p"),a:rgAvg(g,"r"),n:g.length})});
+  if(P.length<2)return '<div class="empty">Faltan consejos para calibrar por tramos.</div>';
+  var Sz=220,m=26,X=function(v){return m+(Sz-m-8)*(v-.4)/.6},Y=function(v){return Sz-m-(Sz-m-8)*(v-.4)/.6};
+  var h='<svg viewBox="0 0 '+Sz+' '+Sz+'" style="width:100%;max-width:300px;height:auto" role="img" aria-label="Calibración"><line x1="'+X(.4)+'" y1="'+Y(.4)+'" x2="'+X(1)+'" y2="'+Y(1)+'" stroke="var(--muted)" stroke-dasharray="4 4"/>';
+  [.5,.6,.7,.8,.9,1].forEach(function(v){h+='<text x="'+(X(v))+'" y="'+(Sz-10)+'" font-size="9" text-anchor="middle" fill="var(--muted)">'+Math.round(v*100)+'</text><text x="'+(m-4)+'" y="'+(Y(v)+3)+'" font-size="9" text-anchor="end" fill="var(--muted)">'+Math.round(v*100)+'</text>'});
+  P.forEach(function(q){h+='<circle cx="'+X(q.p)+'" cy="'+Y(Math.max(.4,Math.min(1,q.a)))+'" r="'+Math.min(11,4+Math.sqrt(q.n)/2)+'" fill="'+(q.a>=q.p-.03?"var(--good)":"var(--bad)")+'" opacity=".85"><title>Decía '+pct(q.p)+' · acertó '+pct(q.a)+' · n='+q.n+'</title></circle>'});
+  return h+'</svg><p class="hint">Eje horizontal: lo que decía el sistema. Vertical: lo que pasó. Un punto <b>sobre la línea</b> es honesto; <b>debajo</b>, optimista. El tamaño es la cantidad de consejos.</p>'}
+function rgPicksDia(){
+  var P=DATA.registro&&DATA.registro.consejos&&DATA.registro.consejos.picks_historial;if(!P||!P.lista.length)return "";
+  var d={};P.lista.forEach(function(x){var o=d[x.dia]=d[x.dia]||{ok:0,ko:0,pe:0};if(x.resultado===1)o.ok++;else if(x.resultado===0)o.ko++;else o.pe++});
+  var D=Object.keys(d).sort().slice(-14),mx=Math.max.apply(null,D.map(function(k){return d[k].ok+d[k].ko+d[k].pe}).concat([1]));
+  return '<div class="rgc"><h3>Picks recomendados por día</h3><div class="rgcol">'+D.map(function(k){var o=d[k],t=o.ok+o.ko+o.pe;return '<div class="rgd" title="'+esc(k)+': '+o.ok+' acertó, '+o.ko+' falló, '+o.pe+' pendientes"><div class="st" style="height:'+Math.round(90*t/mx)+'px"><i style="flex:'+o.ko+';background:var(--bad)"></i><i style="flex:'+o.pe+';background:var(--muted)"></i><i style="flex:'+o.ok+';background:var(--good)"></i></div><small>'+esc(k.slice(5))+'</small></div>'}).join("")+
+    '</div><div class="lg"><span><i style="background:var(--good)"></i>Acertó</span><span><i style="background:var(--bad)"></i>Falló</span><span><i style="background:var(--muted)"></i>Pendiente</span></div></div>'}
+function rgInner(C){
+  var S=rgSerie(C),n=S.length,a=rgAvg(S,"r"),p=rgAvg(S,"p"),d=a-p,Q=C.roi_mercado&&C.roi_mercado.estado==="OK"?C.roi_mercado.global:null,ph=C.picks_historial&&C.picks_historial.resumen;
+  var btn=function(k,v,t){return '<button type="button" class="'+(RG[k]===v?"on":"")+'" data-rg="'+k+':'+v+'">'+t+'</button>'};
+  var h='<div class="filters" style="margin-bottom:10px">'+btn("per","todo","Todo")+btn("per","30","Últimos 30 días")+btn("per","7","Últimos 7 días")+'<span style="width:10px"></span>'+btn("o","todos","Todos")+btn("o","viv","Solo en vivo")+btn("o","rec","Solo reconstruidos")+'</div>';
+  h+='<div class="rgk"><div class="card"><small>Consejos cerrados</small><b>'+n+'</b></div><div class="card"><small>Acierto real</small><b>'+(n?pct(a):"—")+'</b></div><div class="card"><small>El sistema decía</small><b>'+(n?pct(p):"—")+'</b></div>'+
+    '<div class="card"><small>Brecha</small><b class="'+(d>=-.03?"pos":"neg")+'">'+(n?(d>=0?"+":"")+num(d*100,1)+" pts":"—")+'</b></div>'+
+    (Q?'<div class="card"><small>ROI simulado</small><b class="'+(Q.roi>=0?"pos":"neg")+'">'+(Q.roi>0?"+":"")+num(Q.roi*100,1)+'%</b></div>':'')+
+    (ph&&ph.n?'<div class="card"><small>Picks cerrados</small><b>'+ph.ok+' de '+(ph.ok+ph.fallo)+'</b></div>':'')+'</div>';
+  if(n<100)h+='<div class="notice">Con '+n+' consejos el margen de error es de ±'+Math.round(100/Math.sqrt(Math.max(n,1)))+' puntos: mira la tendencia, no un número suelto.</div>';
+  h+='<div class="rgc"><h3>Evolución: ¿el sistema acierta lo que promete?</h3>'+rgLinea(S)+'</div>';
+  h+='<div class="rgg"><div class="rgc"><h3>Por tipo de línea</h3>'+rgBarras(rgGrupos(S,"g",12))+'</div><div class="rgc"><h3>Por liga</h3>'+rgBarras(rgGrupos(S,"l",12))+'</div></div>';
+  h+='<div class="rgg"><div class="rgc"><h3>Calibración</h3>'+rgCalib(S)+'</div>'+(rgPicksDia()||"")+'</div>';return h}
+function rgRender(){var el=document.getElementById("rgsec");if(el&&DATA.registro)el.innerHTML='<h2>Resumen en gráficas</h2>'+rgInner(DATA.registro.consejos)}
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-rg]");if(!b)return;var kv=b.getAttribute("data-rg").split(":");RG[kv[0]]=kv[1];rgRender()});
+
 function viewRegistro(){
   var R=DATA.registro;
   if(!R||(!R.consejos.total&&!(R.boletos||[]).length&&!(R.clv&&R.clv.total)))return '<div class="empty">Todavía no hay registro. Corre el cuaderno V4.6: la celda 29 guarda los consejos, la 49 crea boletos y la 50 los liquida y vuelve a generar este archivo.</div>';
-  var C=R.consejos, h='<div style="display:flex;flex-direction:column;gap:18px">';h+=optimHTML()+paramHTML();
+  var C=R.consejos, h='<div style="display:flex;flex-direction:column;gap:18px">';h+='<section id="rgsec"><h2>Resumen en gráficas</h2>'+rgInner(C)+'</section>';h+='<details class="det"><summary>Parámetros y optimización (técnico)</summary>'+optimHTML()+paramHTML()+'</details>';
   h+='<section><h2>Consejos del sistema ('+C.total+')</h2><div class="kv"><span>Cerrados</span><b>'+C.cerrados+'</b></div><div class="kv"><span>Pendientes</span><b>'+C.pendientes+'</b></div><div class="kv"><span>Anulados</span><b>'+C.anulados+'</b></div>';
   if(C.cerrados){h+='<div class="kv"><span>Acierto real vs probabilidad dicha</span><b>'+pct(C.acierto)+' vs '+pct(C.prob_dicha)+'</b></div>'+
     (C.cerrados<100?'<div class="notice">Solo '+C.cerrados+' consejos cerrados: con tan pocos, el porcentaje tiene un error de ±'+Math.round(100/Math.sqrt(C.cerrados))+' puntos. Sigue registrando antes de sacar conclusiones.</div>':'');}
+  h+='<details class="det"><summary>Tablas detalladas (por nivel, tipo, liga, mes, calibración, ROI)</summary>';
   h+=grpTable(C.por_nivel,"Por nivel")+grpTable(C.por_familia,"Por tipo de línea")+((C.por_liga||[]).length?grpTable(C.por_liga,"Por liga"):"")+calibFamHTML(C)+((C.por_mes||[]).length>1?grpTable(C.por_mes,"Por mes (¿mejora o empeora con el tiempo?)"):"")+((C.por_origen_prob||[]).length>1?grpTable(C.por_origen_prob,"Por origen de la probabilidad"):"")+((C.por_version_reglas||[]).length>1?grpTable(C.por_version_reglas,"Por versión de reglas"):"");
   h+='<p style="color:var(--muted);font-size:12.5px;max-width:72ch">ROI a cuota justa: lo que ganarías si te pagaran exactamente la cuota justa (0% = probabilidades bien calibradas). Las casas cobran margen, así que el ROI real será menor.</p></section>';
-  h+=roiMercadoHTML(C);h+=seguimientoHTML(C);
+  h+=roiMercadoHTML(C);h+=seguimientoHTML(C);h+='</details>';
   LM_S=C.serie||[];if(LM_S.length){h+='<section id="lmsec">'+lmInner()+'</section>';if((C.lista||[]).length)h+='<section id="clsec">'+clInner()+'</section>'}
   if(R.clv&&R.clv.total){var V=R.clv;
     h+='<section><h2>Cuota registrada contra cierre ('+V.total+' registradas)</h2><p style="color:var(--muted);font-size:12.5px;max-width:72ch;margin:2px 0 8px">Dos medidas distintas: <b>CLV de precio</b> = cuota registrada ÷ cuota de cierre − 1, y <b>EV contra cierre</b> = cuota registrada × probabilidad de cierre sin margen − 1. Positivas en promedio = compras más barato que el mercado final; se ven con ~100-200 selecciones. La cuota es la que mostró el sistema, no una que hayas tomado.</p>'+
