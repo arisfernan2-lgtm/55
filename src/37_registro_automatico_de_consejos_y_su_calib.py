@@ -272,7 +272,7 @@ def armar_registro(ultimos=60):
     lis = [c for c in C if c["resultado"] is None or c["fecha"] >= lim]
     out["consejos"]["lista"] = [[c["fecha"], c["partido"], c.get("liga", ""), c.get("familia", ""), c["mercado"], c.get("nivel", ""), round(c["prob"], 3), c.get("cuota_justa"), c.get("cuota_min"),
                                  c["resultado"], c.get("detalle", ""), c["match_id"]] for c in sorted(lis, key=lambda x: (x["fecha"], x["partido"]))][:6000]
-    out["consejos"]["serie"] = [{"f": c["fecha"], "l": c.get("liga", ""), "g": c.get("familia", ""), "n": c.get("nivel", ""), "p": c["prob"], "r": int(c["resultado"] == 1), "o": "R" if c.get("origen") == "Reconstruido" else "V"} for c in sorted(cer, key=lambda c: (c["fecha"], c.get("creado", "")))][-3000:]
+    out["consejos"]["serie"] = [{"f": c["fecha"], "l": c.get("liga", ""), "g": c.get("familia", ""), "n": c.get("nivel", ""), "p": c["prob"], "m": c.get("match_id", ""), "r": int(c["resultado"] == 1), "o": "R" if c.get("origen") == "Reconstruido" else "V"} for c in sorted(cer, key=lambda c: (c["fecha"], c.get("creado", "")))][-12000:]
     if cer:
         out["consejos"]["acierto"] = round(float(np.mean([c["resultado"] == 1 for c in cer])), 4)
         out["consejos"]["prob_dicha"] = round(float(np.mean([c["prob"] for c in cer])), 4)
