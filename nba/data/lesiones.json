@@ -564,9 +564,24 @@
  ],
  "Sacramento Kings": [
   {
+   "jugador": "Leaky Black",
+   "estado": "Day-To-Day",
+   "detalle": "Black (ankle) is listed as doubtful for Wednesday's game against Dallas."
+  },
+  {
+   "jugador": "Domantas Sabonis",
+   "estado": "Day-To-Day",
+   "detalle": "Sabonis (thigh) is listed as questionable for Wednesday's game against Dallas."
+  },
+  {
    "jugador": "Keegan Murray",
    "estado": "Out",
-   "detalle": "Murray (ankle) has been ruled out for Monday's game against the Magic."
+   "detalle": "Murray (ankle) has been ruled out for Wednesday's game against the Mavericks."
+  },
+  {
+   "jugador": "Daeqwon Plowden",
+   "estado": "Day-To-Day",
+   "detalle": "Plowden is questionable to play Wednesday against the Mavs due to left shoulder soreness."
   },
   {
    "jugador": "Ben Simmons",
