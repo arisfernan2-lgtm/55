@@ -1111,7 +1111,20 @@ function viewJugadores(){
 document.addEventListener("change",function(ev){var t=ev.target;if(t&&t.dataset&&t.dataset.jg&&t.tagName==="SELECT"){JG[t.dataset.jg]=t.value;if(t.dataset.jg==="liga")JG.eq="";render()}});
 document.addEventListener("input",function(ev){var t=ev.target;if(t&&t.dataset&&t.dataset.jg==="q"){JG.q=t.value;var p=t.selectionStart;render();var n=document.querySelector('[data-jg="q"]');if(n){n.focus();n.setSelectionRange(p,p)}}});
 
-function viewConsejos(){
+function obsJugHTML(){
+  var O=DATA.jugadores_obs;if(!O)return "";
+  var pc=O.cerrados?Math.round(1000*O.aciertos/O.cerrados)/10:null;
+  var h='<details class="det" open style="margin-top:18px"><summary><b>Jugadores · en observación</b> <span style="color:var(--muted);font-size:12px">(experimento, no es un consejo del sistema ni entra al registro)</span></summary>';
+  h+='<p style="color:var(--muted);font-size:12.5px;max-width:80ch;margin:8px 0">Cada día se anotan los jugadores de partidos de hoy y mañana que cumplen una regla fija: titular en '+O.regla.min_titular+'+ de sus últimos partidos, y la línea en el '+Math.round(O.regla.ult10*100)+'% o más de sus últimos 10 y el '+Math.round(O.regla.ult5*100)+'% o más de los últimos 5. Al terminar el partido se cierran con datos de ESPN. Si el jugador no juega se anota aparte y <b>no cuenta como fallo</b>. Sirve para comprobar si la racha predice algo: solo si acierta claramente más que la <b>tasa base</b> (cualquier titular) pasaría a ser consejo.</p>';
+  h+='<div class="rgk" style="display:flex;gap:10px;flex-wrap:wrap;margin:8px 0">'+[["Anotados",O.total],["Cerrados",O.cerrados],["Acierto",pc==null?"—":pc+"%"],["No jugaron",O.no_jugo],["Pendientes",O.pendientes]].map(function(k){return '<div class="jgc" style="min-width:110px"><small style="color:var(--muted)">'+k[0]+'</small><div style="font-size:20px;font-weight:700">'+k[1]+'</div></div>'}).join("")+'</div>';
+  h+='<div class="tablewrap"><table><thead><tr><th>Línea</th><th class="n">Cerrados</th><th class="n">Acierto de la racha</th><th class="n">Tasa base (titulares)</th><th class="n">Diferencia</th></tr></thead><tbody>'+O.por_linea.map(function(r){var d=r.acierto!=null&&r.base!=null?(r.acierto-r.base)*100:null;return '<tr><td>'+esc(r.met)+' · '+r.u+' o más</td><td class="n">'+r.n+'</td><td class="n">'+(r.acierto==null?"—":num(r.acierto*100,1)+"%")+'</td><td class="n">'+(r.base==null?"—":num(r.base*100,1)+"%")+'</td><td class="n">'+(d==null?"—":(d>0?"+":"")+num(d,1)+" pts")+'</td></tr>'}).join("")+'</tbody></table></div>';
+  h+='<p style="color:var(--muted);font-size:12px;margin:6px 0">Hacen falta unos 100 casos cerrados por línea para sacar conclusiones; con menos, la diferencia puede ser azar.</p>';
+  var L=(O.lista||[]).slice(0,80);
+  if(L.length)h+='<div class="tablewrap"><table><thead><tr><th>Fecha</th><th>Jugador</th><th>Partido</th><th>Línea</th><th class="n">Racha 10 / 5</th><th class="n">Resultado</th></tr></thead><tbody>'+L.map(function(r){var rs=r.r===1?'<span style="color:#3fb950">✔ '+r.val+'</span>':r.r===0?'<span style="color:#f85149">✘ '+r.val+'</span>':r.r==="nj"?'<span style="color:var(--muted)">no jugó</span>':'<span style="color:var(--muted)">pendiente</span>';return '<tr><td>'+esc(r.fecha)+'</td><td>'+esc(r.jugador)+'</td><td>'+esc(r.partido)+'</td><td>'+esc(({sh:"Tiros",sot:"A puerta",fc:"Faltas",yc:"Amarilla"})[r.met])+' '+r.u+'+</td><td class="n">'+r.k10+' / '+r.k5+'</td><td class="n">'+rs+'</td></tr>'}).join("")+'</tbody></table></div>';
+  return h+'</details>'}
+function viewConsejos(){return viewConsejos0()+obsJugHTML()}
+
+function viewConsejos0(){
   var L=(DATA.consejos||[]);
   if(!L.length)return '<div class="empty">Esta versión del archivo no trae consejos. Corre el cuaderno V4.4 (celda 45) y vuelve a cargar el JSON.</div>';
   var ligas=uniq(L.map(function(x){return x.liga}));

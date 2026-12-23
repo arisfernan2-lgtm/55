@@ -24,3 +24,15 @@ def test_resumen_pide_minimo_de_partidos_y_guarda_ultimos():
     f = E.resumen_jugadores(P)
     assert len(f) == 1 and f[0][0] == "X" and f[0][3] == [3, 3, 3]
     assert E.resumen_jugadores(P[:2]) == []
+
+def test_observacion_candidatos_y_cierre():
+    import observacion as O
+    fila = ["X", "A", "L", [3] * 10, [1] * 10, [2] * 10, [0] * 10, [0] * 10, [0] * 10, [1] * 10]
+    c = O.candidatos([fila], {"A": ("e1", "2026-12-23", "A vs B", "L")})
+    assert {x["met"] for x in c} == {"sh", "sot", "fc"} and all(x["k10"] == "10/10" for x in c)
+    assert O.candidatos([fila[:9] + [[1, 1, 1, 0, 0, 0, 0, 0, 0, 0]]], {"A": ("e1", "d", "p", "l")}) == []
+    P = [{"id": "e1", "j": [["X", "h", 1, 1, 1, 3, 0, 0, 0, 0, 0]]}]
+    O.cerrar(c, P)
+    assert {x["met"]: x["r"] for x in c} == {"sh": 0, "sot": 1, "fc": 1}
+    c2 = O.candidatos([fila], {"A": ("e2", "d", "p", "l")}); O.cerrar(c2, P + [{"id": "e2", "j": []}])
+    assert all(x["r"] == "nj" for x in c2)

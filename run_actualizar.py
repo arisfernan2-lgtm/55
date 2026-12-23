@@ -24,6 +24,9 @@ def cargar_motor():
             rj = ROOT / "data" / "espn_resumen.json"
             if rj.exists():
                 d = json.load(open(ruta, encoding="utf-8")); d["jugadores"] = json.load(open(rj, encoding="utf-8"))
+                ro = ROOT / "data" / "obs_resumen.json"
+                if ro.exists():
+                    d["jugadores_obs"] = json.load(open(ro, encoding="utf-8"))
                 json.dump(d, open(ruta, "w", encoding="utf-8"), ensure_ascii=False)
         except Exception as e:
             print("⚠ jugadores ESPN no agregados:", e)

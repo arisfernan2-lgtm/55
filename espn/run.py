@@ -8,3 +8,6 @@ a = ap.parse_args()
 n, tot = E.sincronizar(a.datos, dias=a.dias)
 o = E.escribir_resumen(a.datos, a.resumen)
 print(f"ESPN fútbol: {n} partidos nuevos, {tot} guardados, {len(o['jug'])} jugadores con >=3 partidos ({o['desde']} a {o['hasta']})")
+import observacion as O
+ob = O.actualizar(a.datos, "data/obs_jugadores.json", "data/obs_resumen.json")
+print(f"Observación jugadores: {ob['total']} registros, {ob['cerrados']} cerrados, {ob['pendientes']} pendientes")
