@@ -322,5 +322,17 @@
   "prob": 0.757,
   "cuota_min": 1.39,
   "stake_pct": 2.0
+ },
+ {
+  "dia": "2026-12-23",
+  "partido": "Olympiakos vs AEK",
+  "liga": "Super League (Grecia)",
+  "fecha": "2026-12-23",
+  "mercado": "Más de 1.5 goles",
+  "familia": "Goles",
+  "nivel": "Alta",
+  "prob": 0.774,
+  "cuota_min": 1.36,
+  "stake_pct": 2.0
  }
 ]

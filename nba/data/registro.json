@@ -133,7 +133,7 @@
   "cuota": 1.91,
   "ev_pct": 16.9,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 1
  },
  {
   "id": "401910169|Total|Menos",
@@ -150,7 +150,7 @@
   "cuota": 1.98,
   "ev_pct": 14.0,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 1
  },
  {
   "id": "401910170|Ganador|Oklahoma City Thunder",
@@ -167,6 +167,6 @@
   "cuota": 1.89,
   "ev_pct": 8.9,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 0
  }
 ]

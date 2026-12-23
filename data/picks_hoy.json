@@ -1,9 +1,28 @@
 {
- "generado": "2026-12-23 01:55",
- "fecha_colombia": "2026-12-22",
- "n_picks": 0,
- "picks": [],
- "descartados": {},
+ "generado": "2026-12-23 09:41",
+ "fecha_colombia": "2026-12-23",
+ "n_picks": 1,
+ "picks": [
+  {
+   "partido": "Olympiakos vs AEK",
+   "liga": "Super League (Grecia)",
+   "fecha": "2026-12-23",
+   "hora_utc": "18:00",
+   "mercado": "Más de 1.5 goles",
+   "familia": "Goles",
+   "nivel": "Alta",
+   "prob": 0.774,
+   "cuota_min": 1.36,
+   "cuota_justa": 1.29,
+   "cuota_mercado": null,
+   "ev_pct": null,
+   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
+   "stake_pct": 2.0
+  }
+ ],
+ "descartados": {
+  "prob o nivel insuficiente": 3
+ },
  "criterios": {
   "max": 3,
   "prob_min": 0.7,
@@ -24,5 +43,5 @@
   "tope_diario_pct": 6.0,
   "max_por_liga": 2
  },
- "mensaje": "Hoy no hay picks buenos. No apostar también es una decisión."
+ "mensaje": "Picks de hoy:\n• Olympiakos vs AEK (Super League (Grecia) · 18:00 UTC)\n  Más de 1.5 goles · 77% · cuota mínima 1.36 (compárala con tu casa)\nStake sugerido 2.0% de tu banca por pick (tope del día 6.0% en total). Es una probabilidad, no una garantía."
 }

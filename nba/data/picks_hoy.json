@@ -1,19 +1,5 @@
 {
- "generado": "2026-12-23 01:55 UTC",
+ "generado": "2026-12-23 09:42 UTC",
  "aviso": "Paper trading: el modelo NBA aún no demostró ventaja. Máx. 1% de banca por pick.",
- "picks": [
-  {
-   "mercado": "Hándicap",
-   "seleccion": "Dallas Mavericks",
-   "linea": 3.5,
-   "prob_modelo": 0.612,
-   "prob_mercado": 0.5096,
-   "cuota": 1.91,
-   "edge": 0.1023,
-   "ev_pct": 16.9,
-   "partido": "Golden State Warriors vs Dallas Mavericks",
-   "inicio": "2026-12-23T03:30Z",
-   "stake_pct": 1.0
-  }
- ]
+ "picks": []
 }

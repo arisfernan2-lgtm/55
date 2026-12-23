@@ -15034,27 +15034,27 @@
   "fecha": "2026-12-23T00:00Z",
   "local": "Washington Wizards",
   "visita": "Toronto Raptors",
-  "pl": null,
-  "pv": null,
-  "final": false
+  "pl": 109,
+  "pv": 102,
+  "final": true
  },
  {
   "id": "401910170",
   "fecha": "2026-12-23T01:00Z",
   "local": "Oklahoma City Thunder",
   "visita": "Detroit Pistons",
-  "pl": null,
-  "pv": null,
-  "final": false
+  "pl": 117,
+  "pv": 127,
+  "final": true
  },
  {
   "id": "401910171",
   "fecha": "2026-12-23T03:30Z",
   "local": "Golden State Warriors",
   "visita": "Dallas Mavericks",
-  "pl": null,
-  "pv": null,
-  "final": false
+  "pl": 118,
+  "pv": 128,
+  "final": true
  },
  {
   "id": "401910172",

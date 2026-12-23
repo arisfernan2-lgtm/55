@@ -103,19 +103,9 @@
    "detalle": "Biberovic (heel) is listed as out for Tuesday's game against the Warriors."
   },
   {
-   "jugador": "Naji Marshall",
-   "estado": "Day-To-Day",
-   "detalle": "Marshall (shoulder) is listed as questionable for Tuesday's game against the Warriors, Mike Curtis of The Dallas Morning News reports."
-  },
-  {
    "jugador": "Jett Howard",
    "estado": "Out",
    "detalle": "Howard (knee) will remain on the inactive list for Tuesday's game against the Warriors."
-  },
-  {
-   "jugador": "Sergio de Larrea",
-   "estado": "Out",
-   "detalle": "De Larrea (knee) is probable for Tuesday's game against the Warriors."
   },
   {
    "jugador": "Kyrie Irving",
@@ -159,6 +149,11 @@
  ],
  "Golden State Warriors": [
   {
+   "jugador": "De'Anthony Melton",
+   "estado": "Out",
+   "detalle": "Melton (knee) has been ruled out for Tuesday's game against the Mavericks."
+  },
+  {
    "jugador": "Al Horford",
    "estado": "Out",
    "detalle": "Horford (back) is out for Tuesday's game against the Mavericks."
@@ -172,16 +167,6 @@
    "jugador": "Stephen Curry",
    "estado": "Out",
    "detalle": "Curry (elbow) is out for Tuesday's game against the Mavericks, per Brett Siegel of ClutchPoints.com."
-  },
-  {
-   "jugador": "Gary Payton II",
-   "estado": "Day-To-Day",
-   "detalle": "Payton is questionable for Tuesday's game against the Mavericks due to a left ankle sprain."
-  },
-  {
-   "jugador": "De'Anthony Melton",
-   "estado": "Out",
-   "detalle": "Melton (knee) is questionable for Tuesday's game against the Mavericks, Anthony Slater of ESPN.com reports."
   },
   {
    "jugador": "Moses Moody",
