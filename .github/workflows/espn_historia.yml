@@ -1,0 +1,23 @@
+name: ESPN historia inicial
+on:
+  workflow_dispatch:
+    inputs:
+      dias:
+        description: "Días hacia atrás"
+        default: "75"
+permissions:
+  contents: write
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - run: python espn/run.py --dias ${{ inputs.dias }}
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "55-bot"; git config user.email "55-bot@users.noreply.github.com"
+          git add data/espn_futbol.json data/espn_resumen.json
+          git diff --cached --quiet || { git commit -m "ESPN fútbol: historia inicial"; git pull --rebase -q; git push; }
