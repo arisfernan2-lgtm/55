@@ -33,17 +33,17 @@
  ],
  "Boston Celtics": [
   {
+   "jugador": "Amari Williams",
+   "estado": "Out",
+   "detalle": "Williams (teeth) will not play Wednesday against Portland following wisdom teeth extraction, John Karalis of Boston Sports Journal reports."
+  },
+  {
    "jugador": "Neemias Queta",
    "estado": "Day-To-Day",
    "detalle": "Queta (right knee contusion) is listed as probable for Wednesday's game against Portland, per Taylor Snow of the Celtics' official site."
   }
  ],
  "Brooklyn Nets": [
-  {
-   "jugador": "Day'Ron Sharpe",
-   "estado": "Day-To-Day",
-   "detalle": "Sharpe (hip) is listed as questionable for Wednesday's game against the Spurs."
-  },
   {
    "jugador": "Nolan Traore",
    "estado": "Out",
@@ -64,14 +64,19 @@
  ],
  "Chicago Bulls": [
   {
-   "jugador": "Noa Essengue",
+   "jugador": "Patrick Williams",
    "estado": "Day-To-Day",
-   "detalle": "Essengue (hip) is questionable for Wednesday's game against Miami."
+   "detalle": "Williams (hamstring) has been downgraded to questionable for Wednesday's game at Miami."
   },
   {
    "jugador": "Caleb Wilson",
    "estado": "Out",
-   "detalle": "Wilson (right metacarpal fracture) is doubtful for Wednesday's game against the Heat."
+   "detalle": "Wilson (hand) has been ruled out for Wednesday's game against Miami."
+  },
+  {
+   "jugador": "Noa Essengue",
+   "estado": "Day-To-Day",
+   "detalle": "Essengue (hip) has been downgraded to doubtful for Wednesday's game against the Heat."
   },
   {
    "jugador": "Jalen Smith",
@@ -81,14 +86,14 @@
  ],
  "Cleveland Cavaliers": [
   {
+   "jugador": "Jaylon Tyson",
+   "estado": "Out",
+   "detalle": "Tyson is expected to miss at least the next 7-10 days while continuing treatment and rehabilitation of his right ankle."
+  },
+  {
    "jugador": "Peyton Watson",
    "estado": "Day-To-Day",
    "detalle": "Watson (back) is listed as questionable for Wednesday's game against the Wizards."
-  },
-  {
-   "jugador": "Jaylon Tyson",
-   "estado": "Day-To-Day",
-   "detalle": "Tyson (ankle management) is questionable for Wednesday's game against the Wizards."
   },
   {
    "jugador": "Nae'Qwan Tomlin",
@@ -149,24 +154,24 @@
  ],
  "Golden State Warriors": [
   {
+   "jugador": "Al Horford",
+   "estado": "Day-To-Day",
+   "detalle": "Horford (back) is out for Tuesday's game against the Mavericks."
+  },
+  {
+   "jugador": "Stephen Curry",
+   "estado": "Day-To-Day",
+   "detalle": "Curry (elbow) is out for Tuesday's game against the Mavericks, per Brett Siegel of ClutchPoints.com."
+  },
+  {
    "jugador": "De'Anthony Melton",
    "estado": "Out",
    "detalle": "Melton (knee) has been ruled out for Tuesday's game against the Mavericks."
   },
   {
-   "jugador": "Al Horford",
-   "estado": "Out",
-   "detalle": "Horford (back) is out for Tuesday's game against the Mavericks."
-  },
-  {
    "jugador": "Draymond Green",
    "estado": "Out",
    "detalle": "Green (left abdominal injury management) is out for Tuesday's game against the Mavericks."
-  },
-  {
-   "jugador": "Stephen Curry",
-   "estado": "Out",
-   "detalle": "Curry (elbow) is out for Tuesday's game against the Mavericks, per Brett Siegel of ClutchPoints.com."
   },
   {
    "jugador": "Moses Moody",
@@ -339,8 +344,8 @@
  "Minnesota Timberwolves": [
   {
    "jugador": "Terrence Shannon Jr.",
-   "estado": "Day-To-Day",
-   "detalle": "Shannon (wrist) is listed as questionable for Wednesday's game against the Bucks."
+   "estado": "Out",
+   "detalle": "Shannon (wrist) has been ruled out for Wednesday's game against Milwaukee, according to the Timberwolves' official injury report."
   },
   {
    "jugador": "Bones Hyland",
@@ -405,7 +410,7 @@
  "Oklahoma City Thunder": [
   {
    "jugador": "Jaylin Williams",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Williams (back) is out for Tuesday's game against the Pistons."
   },
   {
@@ -441,14 +446,19 @@
  ],
  "Orlando Magic": [
   {
-   "jugador": "Paolo Banchero",
+   "jugador": "Jase Richardson",
    "estado": "Out",
-   "detalle": "Banchero (ankle) has been ruled out for Monday's game against the Kings."
+   "detalle": "Richardson (concussion) has been ruled out for Wednesday's game against Charlotte."
   },
   {
    "jugador": "Franz Wagner",
    "estado": "Out",
-   "detalle": "Wagner (ankle) has been ruled out for Monday's game against Sacramento."
+   "detalle": "Wagner (ankle) is progressing well in his recovery and is expected to be back on the court some time next week, Philip Rossman-Reich of Orla"
+  },
+  {
+   "jugador": "Paolo Banchero",
+   "estado": "Out",
+   "detalle": "Banchero (ankle) has been ruled out for Monday's game against the Kings."
   },
   {
    "jugador": "Goga Bitadze",
@@ -473,14 +483,14 @@
  ],
  "Philadelphia 76ers": [
   {
+   "jugador": "Rayan Rupert",
+   "estado": "Day-To-Day",
+   "detalle": "Rupert (personal) has been upgraded to probable for Wednesday's game against Houston."
+  },
+  {
    "jugador": "LeBron James",
    "estado": "Out",
    "detalle": "James (back) won't play in Wednesday's game against the Rockets."
-  },
-  {
-   "jugador": "Rayan Rupert",
-   "estado": "Day-To-Day",
-   "detalle": "Rupert (personal) is doubtful to play Wednesday against the Rockets."
   },
   {
    "jugador": "Joel Embiid",
@@ -494,6 +504,11 @@
   }
  ],
  "Phoenix Suns": [
+  {
+   "jugador": "Miles Bridges",
+   "estado": "Day-To-Day",
+   "detalle": "Bridges (foot/ankle) is listed as questionable for Wednesday's game versus Indiana."
+  },
   {
    "jugador": "Dillon Brooks",
    "estado": "Out",
@@ -594,7 +609,7 @@
  "Toronto Raptors": [
   {
    "jugador": "Jakob Poeltl",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Poeltl (oblique) has been ruled out for Tuesday's game against the Wizards, Blake Murphy of Sportsnet.ca reports."
   },
   {
@@ -626,6 +641,11 @@
   }
  ],
  "Washington Wizards": [
+  {
+   "jugador": "Anthony Davis",
+   "estado": "Day-To-Day",
+   "detalle": "Davis (back) is listed as questionable for Wednesday's game against Cleveland."
+  },
   {
    "jugador": "Tristan Vukcevic",
    "estado": "Out",

@@ -1,5 +1,45 @@
 {
- "generado": "2026-12-23 13:01 UTC",
+ "generado": "2026-12-23 17:43 UTC",
  "aviso": "Paper trading: el modelo NBA aún no demostró ventaja. Máx. 1% de banca por pick.",
- "picks": []
+ "picks": [
+  {
+   "mercado": "Hándicap",
+   "seleccion": "New York Knicks",
+   "linea": -6.5,
+   "prob_modelo": 0.6059,
+   "prob_mercado": 0.4954,
+   "cuota": 2.0,
+   "edge": 0.1104,
+   "ev_pct": 21.2,
+   "partido": "New York Knicks vs Utah Jazz",
+   "inicio": "2026-12-24T00:30Z",
+   "stake_pct": 1.0
+  },
+  {
+   "mercado": "Ganador",
+   "seleccion": "LA Clippers",
+   "linea": null,
+   "prob_modelo": 0.468,
+   "prob_mercado": 0.387,
+   "cuota": 2.59,
+   "edge": 0.0809,
+   "ev_pct": 21.2,
+   "partido": "LA Clippers vs Golden State Warriors",
+   "inicio": "2026-12-24T03:30Z",
+   "stake_pct": 1.0
+  },
+  {
+   "mercado": "Ganador",
+   "seleccion": "Oklahoma City Thunder",
+   "linea": null,
+   "prob_modelo": 0.603,
+   "prob_mercado": 0.4981,
+   "cuota": 2.0,
+   "edge": 0.1049,
+   "ev_pct": 20.6,
+   "partido": "New Orleans Pelicans vs Oklahoma City Thunder",
+   "inicio": "2026-12-24T01:00Z",
+   "stake_pct": 1.0
+  }
+ ]
 }
