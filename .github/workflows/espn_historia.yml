@@ -19,5 +19,5 @@ jobs:
         if: always()
         run: |
           git config user.name "55-bot"; git config user.email "55-bot@users.noreply.github.com"
-          git add data/espn_futbol.json data/espn_resumen.json
+          git add data/espn_futbol.json data/espn_resumen.json data/obs_jugadores.json data/obs_resumen.json
           git diff --cached --quiet || { git commit -m "ESPN fútbol: historia inicial"; git pull --rebase -q; git push; }
