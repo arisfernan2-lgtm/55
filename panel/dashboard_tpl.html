@@ -1074,7 +1074,32 @@ function viewEquipos(){
   return h}
 document.addEventListener("change",function(ev){var t=ev.target;if(t&&t.dataset&&t.dataset.rk){RK[t.dataset.rk]=t.value;render()}});
 
-var JG={met:"sot",liga:"",eq:"",min:3,umbral:1,q:"",vista:"graf",ord:"pct"},JG_M={sh:["Tiros",0],sot:["Tiros a puerta",1],fc:["Faltas cometidas",2],fs:["Faltas recibidas",3],yc:["Amarillas",4],g:["Goles",5]};
+var JG={met:"sot",liga:"",eq:"",min:3,umbral:1,q:"",vista:"graf",ord:"pct",sel:"",n:10},JG_M={sh:["Tiros",0],sot:["Tiros a puerta",1],fc:["Faltas cometidas",2],fs:["Faltas recibidas",3],yc:["Amarillas",4],g:["Goles",5]};
+function jgDetalle(J,ix){
+  if(!JG.sel)return "";var p=JG.sel.split("||"),r=null;
+  for(var i=0;i<J.jug.length;i++){if(J.jug[i][0]===p[0]&&J.jug[i][1]===p[1]){r=J.jug[i];break}}
+  if(!r)return "";
+  var all=r[3+ix],fe=r[10]||[],ri=(r[11]||[]).map(function(k){return (J.equipos||[])[k]||"?"}),N=Math.min(JG.n,all.length),
+   v=all.slice(-N),f=fe.slice(-N),rv=ri.slice(-N),u=JG.umbral,ln=String(u-0.5).replace(".",","),
+   sum=function(a){return a.reduce(function(x,y){return x+y},0)},avg=sum(v)/v.length,ok=v.filter(function(x){return x>=u}).length,
+   win=function(k){var a=all.slice(-k);if(a.length<k)return null;return a.filter(function(x){return x>=u}).length},
+   mx=Math.max(u+1,Math.max.apply(null,v)),W=640,H=230,L=34,B=44,T=16,bw=(W-L)/Math.max(v.length,10),yy=function(x){return T+(H-T-B)*(1-x/mx)};
+  var ticks="";for(var t=0;t<=mx;t+=Math.max(1,Math.ceil(mx/5))){ticks+='<line x1="'+L+'" x2="'+W+'" y1="'+yy(t)+'" y2="'+yy(t)+'" stroke="rgba(139,148,158,.15)"/><text x="'+(L-6)+'" y="'+(yy(t)+3)+'" font-size="10" fill="#8b949e" text-anchor="end">'+t+'</text>'}
+  var bars=v.map(function(x,i){var X=L+i*bw+bw*0.15,w=bw*0.7,top=yy(x),ok1=x>=u,cx=X+w/2,
+    nm=(rv[i]||"").replace(/^(FC|CF|AC|AS|SC|SV|VfB|VfL|TSG|1\. FC|RC|UD|SD|CD)\s+/,"").slice(0,3).toUpperCase();
+    return '<rect x="'+X+'" y="'+top+'" width="'+w+'" height="'+Math.max(2,yy(0)-top)+'" rx="4" fill="'+(ok1?'#3fb950':'#f85149')+'" opacity="'+(ok1?1:.75)+'"><title>'+esc(f[i]||"")+' vs '+esc(rv[i]||"")+': '+x+'</title></rect>'+
+     '<text x="'+cx+'" y="'+(Math.min(top+14,yy(0)-4))+'" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">'+x+'</text>'+
+     '<text x="'+cx+'" y="'+(H-B+14)+'" font-size="10" fill="#c9d1d9" text-anchor="middle">'+esc(nm)+'</text><text x="'+cx+'" y="'+(H-B+27)+'" font-size="9" fill="#8b949e" text-anchor="middle">'+esc((f[i]||"").replace("-","/"))+'</text>'}).join("");
+  var line='<line x1="'+L+'" x2="'+W+'" y1="'+yy(u-0.5)+'" y2="'+yy(u-0.5)+'" stroke="#d29922" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="'+(L+2)+'" y="'+(yy(u-0.5)-9)+'" width="30" height="16" rx="4" fill="#d29922"/><text x="'+(L+17)+'" y="'+(yy(u-0.5)+3)+'" font-size="10" font-weight="700" fill="#0d1117" text-anchor="middle">'+ln+'</text>';
+  var tile=function(k){var a=win(k);return '<div class="jgc" style="text-align:center;min-width:92px;'+(k===N?'border-color:#3fb950':'')+'"><small style="color:var(--muted)">Últimos '+k+'</small><div style="font-size:18px;font-weight:700">'+(a==null?'—':a+'/'+k)+'</div><small>'+(a==null?'sin datos':Math.round(100*a/k)+'%')+'</small></div>'};
+  return '<div class="jgc" style="margin:12px 0;padding:14px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><div style="font-size:18px;font-weight:700">'+esc(r[0])+'</div><div style="color:var(--muted);font-size:12.5px">'+esc(r[1])+' · '+esc(r[2])+' · '+esc(JG_M[JG.met][0])+' · línea más de '+ln+'</div></div>'+
+   '<div style="display:flex;gap:18px;align-items:flex-start"><div><small style="color:var(--muted)">Promedio</small><div style="font-size:20px;font-weight:700">'+num(avg,1)+'</div></div><div><small style="color:var(--muted)">Tasa de acierto</small><div style="font-size:20px;font-weight:700;color:#3fb950">'+Math.round(100*ok/v.length)+'% ('+ok+'/'+v.length+')</div></div>'+
+   '<div><small style="color:var(--muted)">Mostrar</small><br><select data-jg="n">'+[5,10,20].map(function(k){return '<option value="'+k+'"'+(k===JG.n?' selected':'')+'>Últimos '+k+'</option>'}).join("")+'</select></div><button data-jgsel="" aria-label="Cerrar" style="background:none;border:1px solid rgba(139,148,158,.4);color:var(--muted);border-radius:6px;padding:2px 8px;cursor:pointer">✕</button></div></div>'+
+   '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Gráfica de '+esc(r[0])+'">'+ticks+bars+line+'</svg>'+
+   '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">'+tile(5)+tile(10)+tile(20)+'</div>'+
+   '<p style="color:var(--muted);font-size:11.5px;margin:8px 0 0">Cada barra es un partido (el más reciente a la derecha), con el rival y la fecha debajo. Verde = cumplió la línea; rojo = no. Solo cuentan los partidos en que jugó. No tenemos minutos jugados ni local/visitante.</p></div>'}
+document.addEventListener("click",function(ev){var t=ev.target&&ev.target.closest?ev.target.closest("[data-jgsel]"):null;if(t){JG.sel=t.getAttribute("data-jgsel")||"";render()}});
+
 function viewJugadores(){
   var J=DATA.jugadores;if(!J||!J.jug||!J.jug.length)return '<div class="empty">Las estadísticas por jugador (tiros, faltas, tarjetas) aparecen cuando corra la descarga de ESPN. Todavía no hay datos.</div>';
   var ix=JG_M[JG.met][1],ligas=uniq(J.jug.map(function(r){return r[2]}));
@@ -1082,33 +1107,34 @@ function viewJugadores(){
   var eqs=uniq(base.map(function(r){return r[1]}));if(JG.eq&&eqs.indexOf(JG.eq)<0)JG.eq="";
   var q=JG.q.toLowerCase();
   var rows=base.filter(function(r){return (!JG.eq||r[1]===JG.eq)&&(!q||r[0].toLowerCase().indexOf(q)>=0)&&r[3+ix].length>=JG.min}).map(function(r){
-    var v=r[3+ix],n=v.length,tit=r[9],avg=v.reduce(function(a,b){return a+b},0)/n,ok=v.filter(function(x){return x>=JG.umbral}).length,u5=v.slice(-5),ok5=u5.filter(function(x){return x>=JG.umbral}).length;
-    return {n:r[0],e:r[1],l:r[2],pj:n,tit:tit.reduce(function(a,b){return a+b},0),avg:avg,ok:ok,ok5:ok5,n5:u5.length,v:v}});
+    var v=r[3+ix].slice(-10),n=v.length,tit=r[9].slice(-10),avg=v.reduce(function(a,b){return a+b},0)/n,ok=v.filter(function(x){return x>=JG.umbral}).length,u5=v.slice(-5),ok5=u5.filter(function(x){return x>=JG.umbral}).length;
+    return {k:r[0]+'||'+r[1],n:r[0],e:r[1],l:r[2],pj:n,tit:tit.reduce(function(a,b){return a+b},0),avg:avg,ok:ok,ok5:ok5,n5:u5.length,v:v}});
   rows.sort(function(a,b){return JG.ord==="avg"?b.avg-a.avg:JG.ord==="r5"?b.ok5/(b.n5||1)-a.ok5/(a.n5||1)||b.ok/b.pj-a.ok/a.pj:b.ok/b.pj-a.ok/a.pj||b.avg-a.avg});rows=rows.slice(0,JG.vista==="graf"?36:150);
   var h='<div class="filters"><select data-jg="met" aria-label="Estadística">'+Object.keys(JG_M).map(function(k){return '<option value="'+k+'"'+(k===JG.met?' selected':'')+'>'+JG_M[k][0]+'</option>'}).join("")+'</select>'+
-   '<select data-jg="umbral" aria-label="Línea">'+[1,2,3,4].map(function(u){return '<option value="'+u+'"'+(u==JG.umbral?' selected':'')+'>'+u+' o más</option>'}).join("")+'</select>'+
+   '<select data-jg="umbral" aria-label="Línea">'+[1,2,3,4].map(function(u){return '<option value="'+u+'"'+(u==JG.umbral?' selected':'')+'>Más de '+String(u-0.5).replace(".",",")+'</option>'}).join("")+'</select>'+
    '<select data-jg="liga" aria-label="Liga"><option value="">Todas las ligas</option>'+ligas.map(function(l){return '<option'+(l===JG.liga?' selected':'')+'>'+esc(l)+'</option>'}).join("")+'</select>'+
    '<select data-jg="eq" aria-label="Equipo"><option value="">Todos los equipos</option>'+eqs.map(function(l){return '<option'+(l===JG.eq?' selected':'')+'>'+esc(l)+'</option>'}).join("")+'</select>'+
    '<select data-jg="ord" aria-label="Ordenar"><option value="pct"'+(JG.ord==="pct"?' selected':'')+'>Orden: % que cumple</option><option value="avg"'+(JG.ord==="avg"?' selected':'')+'>Orden: promedio</option><option value="r5"'+(JG.ord==="r5"?' selected':'')+'>Orden: últimos 5</option></select>'+
    '<select data-jg="vista" aria-label="Vista"><option value="graf"'+(JG.vista==="graf"?' selected':'')+'>Vista: gráficas</option><option value="tabla"'+(JG.vista==="tabla"?' selected':'')+'>Vista: tabla</option></select>'+
    '<input data-jg="q" placeholder="Buscar jugador" value="'+esc(JG.q)+'" aria-label="Buscar jugador" style="max-width:150px"></div>';
-  h+='<p style="color:var(--muted);font-size:12.5px;max-width:80ch;margin:8px 0">Estadísticas reales por partido (ESPN) de los últimos 10 partidos de cada jugador, con datos desde '+esc(J.desde||"")+'. <b>Cumple</b> = en cuántos de esos partidos hizo '+JG.umbral+' o más de <b>'+esc(JG_M[JG.met][0].toLowerCase())+'</b>. <b>Es información histórica, no un consejo del sistema</b>: todavía no hemos comprobado si esto predice el próximo partido, y la casa ya conoce estas cifras. Muestra pequeña (10 partidos) = mucho ruido.</p>';
+  h+=jgDetalle(J,ix);
+  h+='<p style="color:var(--muted);font-size:12.5px;max-width:80ch;margin:8px 0">Estadísticas reales por partido (ESPN) de los últimos 10 partidos de cada jugador, con datos desde '+esc(J.desde||"")+'. <b>Toca un jugador para ver su gráfica detallada.</b> <b>Cumple</b> = en cuántos de esos partidos hizo '+JG.umbral+' o más de <b>'+esc(JG_M[JG.met][0].toLowerCase())+'</b>. <b>Es información histórica, no un consejo del sistema</b>: todavía no hemos comprobado si esto predice el próximo partido, y la casa ya conoce estas cifras. Muestra pequeña (10 partidos) = mucho ruido.</p>';
   if(JG.vista==="graf"){
-    h+='<div class="jgrank">'+rows.slice(0,12).map(function(r){var p=Math.round(100*r.ok/r.pj);return '<div class="jgr"><span class="jgn" title="'+esc(r.e)+'">'+esc(r.n)+'</span><span class="jgb"><i style="width:'+p+'%"></i></span><b>'+p+'%</b><small>'+r.ok+'/'+r.pj+'</small></div>'}).join("")+'</div>';
+    h+='<div class="jgrank">'+rows.slice(0,12).map(function(r){var p=Math.round(100*r.ok/r.pj);return '<div class="jgr" data-jgsel="'+esc(r.k)+'" style="cursor:pointer"><span class="jgn" title="'+esc(r.e)+'">'+esc(r.n)+'</span><span class="jgb"><i style="width:'+p+'%"></i></span><b>'+p+'%</b><small>'+r.ok+'/'+r.pj+'</small></div>'}).join("")+'</div>';
     h+='<div class="jgrid">'+rows.map(function(r){
       var mx=Math.max(JG.umbral+1,Math.max.apply(null,r.v)),W=150,H=54,bw=W/10,y=function(x){return H-4-(H-14)*x/mx},bars=r.v.map(function(x,i){var hh=Math.max(1.5,(H-14)*x/mx),ok=x>=JG.umbral;return '<rect x="'+(i*bw+(10-r.v.length)*bw+2)+'" y="'+(H-4-hh)+'" width="'+(bw-4)+'" height="'+hh+'" rx="2" fill="'+(ok?'#3fb950':'#4b5563')+'"><title>'+x+'</title></rect>'+(x>0?'<text x="'+(i*bw+(10-r.v.length)*bw+bw/2)+'" y="'+(H-6-hh)+'" font-size="8" fill="#9aa4b2" text-anchor="middle">'+x+'</text>':'')}).join("");
       var pc=r.ok/r.pj,col=pc>=.7?'#3fb950':pc>=.5?'#d29922':'#8b949e';
-      return '<div class="jgc"><div class="jgt"><span><b>'+esc(r.n)+'</b><br><small>'+esc(r.e)+'</small></span><span class="jgk" style="color:'+col+'">'+r.ok+'/'+r.pj+'</span></div>'+
+      return '<div class="jgc" data-jgsel="'+esc(r.k)+'" style="cursor:pointer"><div class="jgt"><span><b>'+esc(r.n)+'</b><br><small>'+esc(r.e)+'</small></span><span class="jgk" style="color:'+col+'">'+r.ok+'/'+r.pj+'</span></div>'+
         '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Últimos partidos de '+esc(r.n)+'">'+bars+'<line x1="0" x2="'+W+'" y1="'+y(JG.umbral)+'" y2="'+y(JG.umbral)+'" stroke="#d29922" stroke-dasharray="3 3" stroke-width="1"/></svg>'+
         '<div class="jgf"><span>Prom. '+num(r.avg,1)+'</span><span>Últ. 5: '+r.ok5+'/'+r.n5+'</span></div></div>'}).join("")+'</div>';
     h+='<p style="color:var(--muted);font-size:12px;margin-top:8px">Cada barra es un partido (el más reciente a la derecha). <b style="color:#3fb950">Verde</b> = cumplió la línea; <b style="color:#d29922">línea punteada</b> = la línea elegida. Se muestran los 36 primeros según el orden.</p>';
     if(!rows.length)h+='<div class="empty">Ningún jugador cumple esos filtros.</div>';return h}
   h+='<div class="tablewrap"><table><thead><tr><th>Jugador</th><th>Equipo</th><th class="n">PJ</th><th class="n">Prom.</th><th class="n">Cumple (10)</th><th class="n">Cumple (5)</th><th>Últimos partidos</th></tr></thead><tbody>'+
    rows.map(function(r){var t=r.v.map(function(x){return '<span style="display:inline-block;min-width:14px;text-align:center;margin-right:2px;padding:0 2px;border-radius:3px;'+(x>=JG.umbral?'background:rgba(63,185,80,.25)':'background:rgba(139,148,158,.15)')+'">'+x+'</span>'}).join("");
-    return '<tr><td>'+esc(r.n)+'</td><td>'+esc(r.e)+'</td><td class="n">'+r.pj+'</td><td class="n">'+num(r.avg,1)+'</td><td class="n" style="font-weight:700">'+r.ok+'/'+r.pj+'</td><td class="n">'+r.ok5+'/'+r.n5+'</td><td>'+t+'</td></tr>'}).join("")+'</tbody></table></div>';
+    return '<tr data-jgsel="'+esc(r.k)+'" style="cursor:pointer"><td>'+esc(r.n)+'</td><td>'+esc(r.e)+'</td><td class="n">'+r.pj+'</td><td class="n">'+num(r.avg,1)+'</td><td class="n" style="font-weight:700">'+r.ok+'/'+r.pj+'</td><td class="n">'+r.ok5+'/'+r.n5+'</td><td>'+t+'</td></tr>'}).join("")+'</tbody></table></div>';
   if(!rows.length)h+='<div class="empty">Ningún jugador cumple esos filtros.</div>';
   return h}
-document.addEventListener("change",function(ev){var t=ev.target;if(t&&t.dataset&&t.dataset.jg&&t.tagName==="SELECT"){JG[t.dataset.jg]=t.value;if(t.dataset.jg==="liga")JG.eq="";render()}});
+document.addEventListener("change",function(ev){var t=ev.target;if(t&&t.dataset&&t.dataset.jg&&t.tagName==="SELECT"){JG[t.dataset.jg]=(t.dataset.jg==="n"||t.dataset.jg==="umbral")?+t.value:t.value;if(t.dataset.jg==="liga")JG.eq="";render()}});
 document.addEventListener("input",function(ev){var t=ev.target;if(t&&t.dataset&&t.dataset.jg==="q"){JG.q=t.value;var p=t.selectionStart;render();var n=document.querySelector('[data-jg="q"]');if(n){n.focus();n.setSelectionRange(p,p)}}});
 
 function obsJugHTML(){
