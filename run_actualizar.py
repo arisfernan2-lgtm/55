@@ -18,7 +18,17 @@ def cargar_motor():
     ns["DB_PATH"] = str(ROOT / "data" / "cache_tipster.db")
     ns["montar_drive"] = lambda ruta=None: None
     exp = ns["export_dashboard_v4"]
-    ns["export_dashboard_v4"] = lambda a, c=None, path=None: exp(a, c, str(ROOT / "site" / "dashboard_v4_data.json"))
+    def _exp(a, c=None, path=None):
+        ruta = str(ROOT / "site" / "dashboard_v4_data.json"); r = exp(a, c, ruta)
+        try:   # estadísticas por jugador de ESPN (data/espn_resumen.json), si existen; si fallan, el panel sale igual
+            rj = ROOT / "data" / "espn_resumen.json"
+            if rj.exists():
+                d = json.load(open(ruta, encoding="utf-8")); d["jugadores"] = json.load(open(rj, encoding="utf-8"))
+                json.dump(d, open(ruta, "w", encoding="utf-8"), ensure_ascii=False)
+        except Exception as e:
+            print("⚠ jugadores ESPN no agregados:", e)
+        return r
+    ns["export_dashboard_v4"] = _exp
     ns["_celda_final"] = final
     return ns
 

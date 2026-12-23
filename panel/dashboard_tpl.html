@@ -312,7 +312,7 @@ var SAMPLE = __DATA__;
 var DATA = SAMPLE, IS_SAMPLE = true, IS_V4 = !!(SAMPLE.meta&&SAMPLE.meta.version>=4), TAB = "hoy";
 var CF = {nivel:"",liga:""}, OF = {thr:"3"}, CMP = {a:"",b:"",sede:"a",modo:"clubes"};
 var F = {liga:"", q:""}, TSORT = {key:"over25", dir:-1}, TFILT = {liga:"", q:""};
-var TABS = [["hoy","Hoy"],["picks","Picks"],["partidos","Partidos"],["oportunidades","Oportunidades"],["tendencias","Tendencias"],["equipos","Equipos"],["consejos","Consejos"],["banca","Banca"],["registro","Registro"]];
+var TABS = [["hoy","Hoy"],["picks","Picks"],["partidos","Partidos"],["oportunidades","Oportunidades"],["tendencias","Tendencias"],["equipos","Equipos"],["jugadores","Jugadores"],["consejos","Consejos"],["banca","Banca"],["registro","Registro"]];
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function pct(x){return x==null||isNaN(x)?"—":Math.round(x*100)+"%"}
@@ -1071,6 +1071,31 @@ function viewEquipos(){
     rows.map(function(r,n){var v=r[k][i]||0;return '<tr><td class="n">'+(n+1)+'</td><td>'+esc(r.e)+(hoy[r.e]?' <span style="color:var(--accent)" title="Tiene partido próximo">●</span>':'')+'</td><td class="n"'+(i===0?' style="font-weight:700"':'')+'>'+num(r[k][0],1)+'</td><td class="n"'+(i===1?' style="font-weight:700"':'')+'>'+num(r[k][1],1)+'</td><td class="n">'+r.n+'</td><td><span class="gauge" style="width:100%"><i style="width:'+Math.round(100*v/mx)+'%"></i></span></td></tr>'}).join("")+'</tbody></table></div>';
   return h}
 document.addEventListener("change",function(ev){var t=ev.target;if(t&&t.dataset&&t.dataset.rk){RK[t.dataset.rk]=t.value;render()}});
+
+var JG={met:"sot",liga:"",eq:"",min:3,umbral:1,q:""},JG_M={sh:["Tiros",0],sot:["Tiros a puerta",1],fc:["Faltas cometidas",2],fs:["Faltas recibidas",3],yc:["Amarillas",4],g:["Goles",5]};
+function viewJugadores(){
+  var J=DATA.jugadores;if(!J||!J.jug||!J.jug.length)return '<div class="empty">Las estadísticas por jugador (tiros, faltas, tarjetas) aparecen cuando corra la descarga de ESPN. Todavía no hay datos.</div>';
+  var ix=JG_M[JG.met][1],ligas=uniq(J.jug.map(function(r){return r[2]}));
+  var base=J.jug.filter(function(r){return (!JG.liga||r[2]===JG.liga)&&r[3][0]!==undefined});
+  var eqs=uniq(base.map(function(r){return r[1]}));if(JG.eq&&eqs.indexOf(JG.eq)<0)JG.eq="";
+  var q=JG.q.toLowerCase();
+  var rows=base.filter(function(r){return (!JG.eq||r[1]===JG.eq)&&(!q||r[0].toLowerCase().indexOf(q)>=0)&&r[3+ix].length>=JG.min}).map(function(r){
+    var v=r[3+ix],n=v.length,tit=r[9],avg=v.reduce(function(a,b){return a+b},0)/n,ok=v.filter(function(x){return x>=JG.umbral}).length,u5=v.slice(-5),ok5=u5.filter(function(x){return x>=JG.umbral}).length;
+    return {n:r[0],e:r[1],l:r[2],pj:n,tit:tit.reduce(function(a,b){return a+b},0),avg:avg,ok:ok,ok5:ok5,n5:u5.length,v:v}});
+  rows.sort(function(a,b){return b.ok/b.pj-a.ok/a.pj||b.avg-a.avg});rows=rows.slice(0,150);
+  var h='<div class="filters"><select data-jg="met" aria-label="Estadística">'+Object.keys(JG_M).map(function(k){return '<option value="'+k+'"'+(k===JG.met?' selected':'')+'>'+JG_M[k][0]+'</option>'}).join("")+'</select>'+
+   '<select data-jg="umbral" aria-label="Línea">'+[1,2,3,4].map(function(u){return '<option value="'+u+'"'+(u==JG.umbral?' selected':'')+'>'+u+' o más</option>'}).join("")+'</select>'+
+   '<select data-jg="liga" aria-label="Liga"><option value="">Todas las ligas</option>'+ligas.map(function(l){return '<option'+(l===JG.liga?' selected':'')+'>'+esc(l)+'</option>'}).join("")+'</select>'+
+   '<select data-jg="eq" aria-label="Equipo"><option value="">Todos los equipos</option>'+eqs.map(function(l){return '<option'+(l===JG.eq?' selected':'')+'>'+esc(l)+'</option>'}).join("")+'</select>'+
+   '<input data-jg="q" placeholder="Buscar jugador" value="'+esc(JG.q)+'" aria-label="Buscar jugador" style="max-width:150px"></div>';
+  h+='<p style="color:var(--muted);font-size:12.5px;max-width:80ch;margin:8px 0">Estadísticas reales por partido (ESPN) de los últimos 10 partidos de cada jugador, con datos desde '+esc(J.desde||"")+'. <b>Cumple</b> = en cuántos de esos partidos hizo '+JG.umbral+' o más de <b>'+esc(JG_M[JG.met][0].toLowerCase())+'</b>. <b>Es información histórica, no un consejo del sistema</b>: todavía no hemos comprobado si esto predice el próximo partido, y la casa ya conoce estas cifras. Muestra pequeña (10 partidos) = mucho ruido.</p>';
+  h+='<div class="tablewrap"><table><thead><tr><th>Jugador</th><th>Equipo</th><th class="n">PJ</th><th class="n">Prom.</th><th class="n">Cumple (10)</th><th class="n">Cumple (5)</th><th>Últimos partidos</th></tr></thead><tbody>'+
+   rows.map(function(r){var t=r.v.map(function(x){return '<span style="display:inline-block;min-width:14px;text-align:center;margin-right:2px;padding:0 2px;border-radius:3px;'+(x>=JG.umbral?'background:rgba(63,185,80,.25)':'background:rgba(139,148,158,.15)')+'">'+x+'</span>'}).join("");
+    return '<tr><td>'+esc(r.n)+'</td><td>'+esc(r.e)+'</td><td class="n">'+r.pj+'</td><td class="n">'+num(r.avg,1)+'</td><td class="n" style="font-weight:700">'+r.ok+'/'+r.pj+'</td><td class="n">'+r.ok5+'/'+r.n5+'</td><td>'+t+'</td></tr>'}).join("")+'</tbody></table></div>';
+  if(!rows.length)h+='<div class="empty">Ningún jugador cumple esos filtros.</div>';
+  return h}
+document.addEventListener("change",function(ev){var t=ev.target;if(t&&t.dataset&&t.dataset.jg&&t.tagName==="SELECT"){JG[t.dataset.jg]=t.value;if(t.dataset.jg==="liga")JG.eq="";render()}});
+document.addEventListener("input",function(ev){var t=ev.target;if(t&&t.dataset&&t.dataset.jg==="q"){JG.q=t.value;var p=t.selectionStart;render();var n=document.querySelector('[data-jg="q"]');if(n){n.focus();n.setSelectionRange(p,p)}}});
 
 function viewConsejos(){
   var L=(DATA.consejos||[]);
@@ -1840,7 +1865,7 @@ function render(){
   var v=document.getElementById("view");
   v.setAttribute("role","tabpanel");v.setAttribute("aria-labelledby","tab-"+TAB);
   if(!TABS.some(function(t){return t[0]===TAB}))TAB="hoy";
-  v.innerHTML=TAB==="hoy"?viewHoy():TAB==="picks"?viewPicks():TAB==="equipos"?viewEquipos():TAB==="banca"?viewBanca():TAB==="partidos"?viewPartidos():TAB==="oportunidades"?viewOport():TAB==="tendencias"?viewTend():TAB==="consejos"?viewConsejos():TAB==="registro"?viewRegistro():viewHoy();
+  v.innerHTML=TAB==="hoy"?viewHoy():TAB==="picks"?viewPicks():TAB==="equipos"?viewEquipos():TAB==="jugadores"?viewJugadores():TAB==="banca"?viewBanca():TAB==="partidos"?viewPartidos():TAB==="oportunidades"?viewOport():TAB==="tendencias"?viewTend():TAB==="consejos"?viewConsejos():TAB==="registro"?viewRegistro():viewHoy();
   var e;
   if(e=document.getElementById("hf"))e.onchange=function(){HOYF.fecha=this.value;render()};
   if(e=document.getElementById("bk_ini"))e.onchange=function(){BANCA.inicial=this.value;saveBanca();render()};

@@ -35,6 +35,11 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - name: ESPN fútbol (estadísticas por jugador)
+        continue-on-error: true   # si ESPN falla, el panel sale igual con los datos que ya hay
+        timeout-minutes: 10
+        run: python espn/run.py --dias 3
+
       - name: Actualizar todo
         env:
           API_KEY_FD: ${{ secrets.API_KEY_FD }}
