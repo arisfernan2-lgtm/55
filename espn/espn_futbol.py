@@ -78,7 +78,7 @@ def _resumen(args):
         return None
 
 
-def sincronizar(ruta, dias=3, hoy=None, max_dias_guardados=130, ligas=None, hilos=6):
+def sincronizar(ruta, dias=3, hoy=None, max_dias_guardados=260, ligas=None, hilos=6):
     hoy = hoy or dt.date.today()
     datos = {}
     if os.path.exists(ruta):
@@ -98,26 +98,32 @@ def sincronizar(ruta, dias=3, hoy=None, max_dias_guardados=130, ligas=None, hilo
     return len(nuevos), len(datos)
 
 
-def resumen_jugadores(partidos, ultimos=10, min_pj=3):
-    """Una fila por jugador con sus últimos partidos (del más viejo al más nuevo): tiros, a puerta, faltas hechas, faltas recibidas, amarillas."""
-    ser = {}
+def resumen_jugadores(partidos, ultimos=20, min_pj=3):
+    """Una fila por jugador con sus últimos partidos (del más viejo al más nuevo): tiros, a puerta, faltas hechas, faltas recibidas,
+    amarillas, goles, titular, y fecha (MM-DD) y rival (índice en `equipos`) de cada partido."""
+    ser, eqs = {}, []
+    def ix(n):
+        if n not in eqs:
+            eqs.append(n)
+        return eqs.index(n)
     for p in sorted(partidos, key=lambda x: (x["f"], x["id"])):
         for n, lado, tit, sh, sot, fc, fs, yc, rc, g, a in p["j"]:
-            eq = p["h"] if lado == "h" else p["a"]
-            ser.setdefault((n, eq, p["l"]), []).append([sh, sot, fc, fs, yc, g, tit])
+            eq, riv = (p["h"], p["a"]) if lado == "h" else (p["a"], p["h"])
+            ser.setdefault((n, eq, p["l"]), []).append([sh, sot, fc, fs, yc, g, tit, p["f"][5:], riv])
     filas = []
     for (n, eq, lg), v in ser.items():
         if len(v) < min_pj:
             continue
         v = v[-ultimos:]
-        filas.append([n, eq, LIGAS.get(lg, lg)] + [[x[i] for x in v] for i in range(7)])
+        filas.append([n, eq, LIGAS.get(lg, lg)] + [[x[i] for x in v] for i in range(7)] + [[x[7] for x in v], [ix(x[8]) for x in v]])
     filas.sort(key=lambda r: (r[2], r[1], r[0]))
-    return filas
+    return filas, eqs
 
 
 def escribir_resumen(ruta_datos, ruta_resumen):
     d = json.load(open(ruta_datos)); P = d["partidos"]
     out = {"actualizado": d.get("actualizado"), "partidos": len(P), "desde": P[0]["f"] if P else None, "hasta": P[-1]["f"] if P else None,
-           "cols": ["tiros", "a_puerta", "faltas_hechas", "faltas_recibidas", "amarillas", "goles", "titular"], "jug": resumen_jugadores(P)}
+           "cols": ["tiros", "a_puerta", "faltas_hechas", "faltas_recibidas", "amarillas", "goles", "titular", "fechas", "rivales"]}
+    out["jug"], out["equipos"] = resumen_jugadores(P)
     json.dump(out, open(ruta_resumen, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     return out

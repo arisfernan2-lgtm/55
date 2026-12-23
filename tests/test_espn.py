@@ -21,9 +21,10 @@ def test_partido_compacto_ignora_suplentes_sin_minutos():
 
 def test_resumen_pide_minimo_de_partidos_y_guarda_ultimos():
     P = [_partido(i, f"2026-12-{10+i:02d}") for i in range(1, 4)]
-    f = E.resumen_jugadores(P)
+    f, eqs = E.resumen_jugadores(P)
     assert len(f) == 1 and f[0][0] == "X" and f[0][3] == [3, 3, 3]
-    assert E.resumen_jugadores(P[:2]) == []
+    assert E.resumen_jugadores(P[:2])[0] == []
+    assert f[0][10] == ['12-11', '12-12', '12-13'] and eqs[f[0][11][0]] == 'B'
 
 def test_observacion_candidatos_y_cierre():
     import observacion as O

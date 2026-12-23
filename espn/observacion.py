@@ -29,7 +29,7 @@ def candidatos(resumen_filas, equipos_hoy):
         n, eq, lg = fila[0], fila[1], fila[2]
         if eq not in equipos_hoy:
             continue
-        v = {m: fila[3 + IX[m]] for m in IX}; pj = len(v["sh"]); tit = fila[9]
+        v = {m: fila[3 + IX[m]][-10:] for m in IX}; pj = len(v["sh"]); tit = fila[9][-10:]
         if pj < REGLA["min_pj"] or sum(tit) < REGLA["min_titular"]:
             continue
         for m, u in REGLA["lineas"]:
