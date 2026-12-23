@@ -1,0 +1,20 @@
+name: Probar xG Understat
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - name: Bajar xG
+        run: python tools/probar_understat.py
+      - name: Guardar solo el archivo de xG
+        run: |
+          git config user.name "55-bot"; git config user.email "55-bot@users.noreply.github.com"
+          git add data/xg_understat.json
+          git diff --cached --quiet || git commit -m "xG Understat (sonda)"
+          git pull --rebase -q; git push
