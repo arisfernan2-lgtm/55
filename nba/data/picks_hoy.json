@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-22 17:51 UTC",
+ "generado": "2026-12-23 01:26 UTC",
  "aviso": "Paper trading: el modelo NBA aún no demostró ventaja. Máx. 1% de banca por pick.",
  "picks": [
   {
@@ -13,32 +13,6 @@
    "ev_pct": 16.9,
    "partido": "Golden State Warriors vs Dallas Mavericks",
    "inicio": "2026-12-23T03:30Z",
-   "stake_pct": 1.0
-  },
-  {
-   "mercado": "Total",
-   "seleccion": "Menos",
-   "linea": 221.5,
-   "prob_modelo": 0.5757,
-   "prob_mercado": 0.4927,
-   "cuota": 1.98,
-   "edge": 0.0829,
-   "ev_pct": 14.0,
-   "partido": "Washington Wizards vs Toronto Raptors",
-   "inicio": "2026-12-23T00:00Z",
-   "stake_pct": 1.0
-  },
-  {
-   "mercado": "Ganador",
-   "seleccion": "Oklahoma City Thunder",
-   "linea": null,
-   "prob_modelo": 0.5762,
-   "prob_mercado": 0.5268,
-   "cuota": 1.89,
-   "edge": 0.0494,
-   "ev_pct": 8.9,
-   "partido": "Oklahoma City Thunder vs Detroit Pistons",
-   "inicio": "2026-12-23T01:00Z",
    "stake_pct": 1.0
   }
  ]
