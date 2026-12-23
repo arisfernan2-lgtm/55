@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install requests
       - name: Bajar xG
-        run: python tools/probar_understat.py
+        run: python tools/diag_understat.py; python tools/probar_understat.py
       - name: Guardar solo el archivo de xG
         run: |
           git config user.name "55-bot"; git config user.email "55-bot@users.noreply.github.com"
