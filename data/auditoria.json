@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-24 09:57",
- "n_consejos": 6003,
+ "generado": "2026-12-24 17:33",
+ "n_consejos": 6191,
  "n_alertas": 5,
  "estado": "5 tipos de alerta",
  "alertas": [
@@ -36,17 +36,16 @@
    "tipo": "cambio_brusco_de_acierto",
    "gravedad": "media",
    "detalle": "El acierto de la liga cambió mucho de una semana a otra (puede ser azar con pocos partidos, o un dato malo).",
-   "n": 2,
+   "n": 1,
    "ejemplos": [
-    "2. Bundesliga: 58% → 76% (62 vs 62 cerrados)",
-    "Super League (Grecia): 78% → 61% (54 vs 51 cerrados)"
+    "2. Bundesliga: 58% → 76% (62 vs 62 cerrados)"
    ]
   },
   {
    "tipo": "cuota_atipica_vs_consenso",
    "gravedad": "media",
    "detalle": "La mejor cuota supera en más de 20% a la media de las casas (en tus datos eso pasa en ~1-2% de las selecciones). No apuestes a esa cuota sin verificarla en tu casa.",
-   "n": 9,
+   "n": 11,
    "ejemplos": [
     "T1_20261218_Amedspor_Goztep: mejor cuota 38% sobre la media",
     "T1_20261219_Konyaspor_Eyupspor: mejor cuota 20% sobre la media",
@@ -62,7 +61,7 @@
    "tipo": "muestra_pequena",
    "gravedad": "baja",
    "detalle": "Grupos con menos de 20 cerrados y acierto extremo: no son conclusiones.",
-   "n": 14,
+   "n": 13,
    "ejemplos": [
     "Süper Lig (Turquía) · Resultado: 15/18",
     "Super League (Grecia) · Resultado: 12/12",

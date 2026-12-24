@@ -215,6 +215,11 @@
  ],
  "LA Clippers": [
   {
+   "jugador": "Darius Garland",
+   "estado": "Day-To-Day",
+   "detalle": "Garland (ankle) appeared to tweak his ankle during Wednesday's 114-109 win over the Warriors, Farbod Esnaashari of SI.com reports."
+  },
+  {
    "jugador": "Keaton Wagler",
    "estado": "Out",
    "detalle": "Head coach Tyronn Lue said that Wagler is day-to-day due to groin soreness, Tomer Azarly of ClutchPoints.com reports."
@@ -311,11 +316,6 @@
    "jugador": "Anthony Edwards",
    "estado": "Out",
    "detalle": "Edwards (knee) has been ruled out for Monday's game against the Suns."
-  },
-  {
-   "jugador": "Donte DiVincenzo",
-   "estado": "Out",
-   "detalle": "Head coach Chris Finch said DiVincenzo (Achilles) was a full participant in Sunday's practice, Jack Azoulay-Haron of ClutchPoints.com report"
   },
   {
    "jugador": "Joan Beringer",
