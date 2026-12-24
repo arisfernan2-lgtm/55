@@ -99,7 +99,7 @@
   "cuota": 1.39,
   "ev_pct": 5.3,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 0
  },
  {
   "id": "401910177|Total|Más",
@@ -116,7 +116,7 @@
   "cuota": 1.99,
   "ev_pct": 10.3,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 1
  },
  {
   "id": "401910171|Hándicap|Dallas Mavericks",
@@ -184,7 +184,7 @@
   "cuota": 2.0,
   "ev_pct": 21.2,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 0
  },
  {
   "id": "401910186|Ganador|LA Clippers",
@@ -201,7 +201,7 @@
   "cuota": 2.59,
   "ev_pct": 21.2,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 1
  },
  {
   "id": "401910182|Ganador|Oklahoma City Thunder",
@@ -217,6 +217,57 @@
   "prob_mercado": 0.4981,
   "cuota": 2.0,
   "ev_pct": 20.6,
+  "stake_pct": 1.0,
+  "resultado": 1
+ },
+ {
+  "id": "401909099|Total|Menos",
+  "game_id": "401909099",
+  "dia": "2026-12-24",
+  "inicio": "2026-12-25T22:00Z",
+  "partido": "Los Angeles Lakers vs Philadelphia 76ers",
+  "local": "Los Angeles Lakers",
+  "mercado": "Total",
+  "seleccion": "Menos",
+  "linea": 227.5,
+  "prob_modelo": 0.6345,
+  "prob_mercado": 0.4984,
+  "cuota": 1.93,
+  "ev_pct": 22.5,
+  "stake_pct": 1.0,
+  "resultado": null
+ },
+ {
+  "id": "401909098|Hándicap|Boston Celtics",
+  "game_id": "401909098",
+  "dia": "2026-12-24",
+  "inicio": "2026-12-25T19:30Z",
+  "partido": "Boston Celtics vs Miami Heat",
+  "local": "Boston Celtics",
+  "mercado": "Hándicap",
+  "seleccion": "Boston Celtics",
+  "linea": -6.5,
+  "prob_modelo": 0.585,
+  "prob_mercado": 0.5037,
+  "cuota": 1.93,
+  "ev_pct": 12.9,
+  "stake_pct": 1.0,
+  "resultado": null
+ },
+ {
+  "id": "401909101|Hándicap|Denver Nuggets",
+  "game_id": "401909101",
+  "dia": "2026-12-24",
+  "inicio": "2026-12-26T03:30Z",
+  "partido": "Golden State Warriors vs Denver Nuggets",
+  "local": "Golden State Warriors",
+  "mercado": "Hándicap",
+  "seleccion": "Denver Nuggets",
+  "linea": 0.5,
+  "prob_modelo": 0.5954,
+  "prob_mercado": 0.5088,
+  "cuota": 1.87,
+  "ev_pct": 11.3,
   "stake_pct": 1.0,
   "resultado": null
  }

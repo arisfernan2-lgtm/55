@@ -36,11 +36,6 @@
    "jugador": "Amari Williams",
    "estado": "Out",
    "detalle": "Williams (teeth) will not play Wednesday against Portland following wisdom teeth extraction, John Karalis of Boston Sports Journal reports."
-  },
-  {
-   "jugador": "Neemias Queta",
-   "estado": "Day-To-Day",
-   "detalle": "Queta (right knee contusion) is listed as probable for Wednesday's game against Portland, per Taylor Snow of the Celtics' official site."
   }
  ],
  "Brooklyn Nets": [
@@ -51,6 +46,16 @@
   }
  ],
  "Charlotte Hornets": [
+  {
+   "jugador": "Coby White",
+   "estado": "Day-To-Day",
+   "detalle": "White won't return to Wednesday's game against the Magic due to a left groin injury."
+  },
+  {
+   "jugador": "Grayson Allen",
+   "estado": "Day-To-Day",
+   "detalle": "Allen won't return to Wednesday's game against the Magic due to a right knee injury. He'll finish with zero points (0-4 FG, 0-1 3Pt), one re"
+  },
   {
    "jugador": "Moussa Diabate",
    "estado": "Out",
@@ -65,18 +70,18 @@
  "Chicago Bulls": [
   {
    "jugador": "Patrick Williams",
-   "estado": "Day-To-Day",
-   "detalle": "Williams (hamstring) has been downgraded to questionable for Wednesday's game at Miami."
+   "estado": "Out",
+   "detalle": "Williams (hamstring) has been ruled out for Wednesday's game at Miami."
+  },
+  {
+   "jugador": "Noa Essengue",
+   "estado": "Out",
+   "detalle": "Essengue (hip) has been ruled out for Wednesday's game at Miami."
   },
   {
    "jugador": "Caleb Wilson",
    "estado": "Out",
    "detalle": "Wilson (hand) has been ruled out for Wednesday's game against Miami."
-  },
-  {
-   "jugador": "Noa Essengue",
-   "estado": "Day-To-Day",
-   "detalle": "Essengue (hip) has been downgraded to doubtful for Wednesday's game against the Heat."
   },
   {
    "jugador": "Jalen Smith",
@@ -91,11 +96,6 @@
    "detalle": "Tyson is expected to miss at least the next 7-10 days while continuing treatment and rehabilitation of his right ankle."
   },
   {
-   "jugador": "Peyton Watson",
-   "estado": "Day-To-Day",
-   "detalle": "Watson (back) is listed as questionable for Wednesday's game against the Wizards."
-  },
-  {
    "jugador": "Nae'Qwan Tomlin",
    "estado": "Out",
    "detalle": "Tomlin (back) has been ruled out for Tuesday's game against the Spurs."
@@ -105,12 +105,22 @@
   {
    "jugador": "Tarik Biberovic",
    "estado": "Out",
-   "detalle": "Biberovic (heel) is listed as out for Tuesday's game against the Warriors."
+   "detalle": "Biberovic (heel) has been ruled out for Wednesday's game against the Kings."
+  },
+  {
+   "jugador": "Naji Marshall",
+   "estado": "Out",
+   "detalle": "Marshall (shoulder) has been ruled out for Wednesday's game against the Kings."
+  },
+  {
+   "jugador": "Tobi Lawal",
+   "estado": "Out",
+   "detalle": "Lawal (ankle) has been ruled out for Wednesday's game against the Kings."
   },
   {
    "jugador": "Jett Howard",
    "estado": "Out",
-   "detalle": "Howard (knee) will remain on the inactive list for Tuesday's game against the Warriors."
+   "detalle": "Howard (knee) has been ruled out for Wednesday's game against the Kings."
   },
   {
    "jugador": "Kyrie Irving",
@@ -139,7 +149,7 @@
   {
    "jugador": "Jalen Duren",
    "estado": "Out",
-   "detalle": "Duren (hamstring) has been ruled out for Tuesday's game against the Thunder."
+   "detalle": "Duren (right hamstring injury management) is out for Wednesday's game against the Hawks."
   },
   {
    "jugador": "Cade Cunningham",
@@ -154,24 +164,9 @@
  ],
  "Golden State Warriors": [
   {
-   "jugador": "Al Horford",
-   "estado": "Day-To-Day",
-   "detalle": "Horford (back) is out for Tuesday's game against the Mavericks."
-  },
-  {
-   "jugador": "Stephen Curry",
-   "estado": "Day-To-Day",
-   "detalle": "Curry (elbow) is out for Tuesday's game against the Mavericks, per Brett Siegel of ClutchPoints.com."
-  },
-  {
    "jugador": "De'Anthony Melton",
    "estado": "Out",
-   "detalle": "Melton (knee) has been ruled out for Tuesday's game against the Mavericks."
-  },
-  {
-   "jugador": "Draymond Green",
-   "estado": "Out",
-   "detalle": "Green (left abdominal injury management) is out for Tuesday's game against the Mavericks."
+   "detalle": "Melton (left knee injury management) is out for Wednesday's game against the Clippers."
   },
   {
    "jugador": "Moses Moody",
@@ -191,16 +186,6 @@
  ],
  "Houston Rockets": [
   {
-   "jugador": "Marcus Smart",
-   "estado": "Day-To-Day",
-   "detalle": "Smart (back) is questionable for Wednesday's game against the 76ers."
-  },
-  {
-   "jugador": "Tari Eason",
-   "estado": "Day-To-Day",
-   "detalle": "Eason (right big toe inflammation) is questionable for Wednesday's game against the 76ers."
-  },
-  {
    "jugador": "Jabari Smith Jr.",
    "estado": "Out",
    "detalle": "Smith (ankle) has been ruled out for Wednesday's game against the 76ers, Varun Shankar of the Houston Chronicle reports."
@@ -208,24 +193,9 @@
  ],
  "Indiana Pacers": [
   {
-   "jugador": "T.J. McConnell",
-   "estado": "Day-To-Day",
-   "detalle": "McConnell (hamstring) is listed as questionable for Wednesday's game in Phoenix."
-  },
-  {
-   "jugador": "Johnny Furphy",
-   "estado": "Day-To-Day",
-   "detalle": "Furphy (knee) is listed as questionable for Wednesday's game against the Suns."
-  },
-  {
    "jugador": "Braden Smith",
-   "estado": "Day-To-Day",
+   "estado": "Out",
    "detalle": "Smith (illness) is listed as questionable for Wednesday's game against the Suns."
-  },
-  {
-   "jugador": "Ivica Zubac",
-   "estado": "Day-To-Day",
-   "detalle": "Zubac is questionable to face the Suns on Wednesday due to left ankle soreness."
   },
   {
    "jugador": "Tyrese Haliburton",
@@ -245,14 +215,14 @@
  ],
  "LA Clippers": [
   {
+   "jugador": "Keaton Wagler",
+   "estado": "Out",
+   "detalle": "Head coach Tyronn Lue said that Wagler is day-to-day due to groin soreness, Tomer Azarly of ClutchPoints.com reports."
+  },
+  {
    "jugador": "Isaiah Jackson",
    "estado": "Out",
    "detalle": "Jackson (illness) has been ruled out for Wednesday's game against the Warriors, NBA writer Justin Russo reports."
-  },
-  {
-   "jugador": "Keaton Wagler",
-   "estado": "Out",
-   "detalle": "Wagler (groin) has been ruled out for Wednesday's game against the Warriors, NBA writer Justin Russo reports."
   },
   {
    "jugador": "Bradley Beal",
@@ -267,26 +237,16 @@
  ],
  "Los Angeles Lakers": [
   {
-   "jugador": "Adou Thiero",
+   "jugador": "Luka Doncic",
    "estado": "Day-To-Day",
-   "detalle": "Thiero (face) is questionable for Wednesday's game versus the Nuggets."
+   "detalle": "Dave McMenamin of ESPN.com reports that no medical imaging is expected to be necessary for Doncic after he left Wednesday's game with a righ"
   }
  ],
  "Memphis Grizzlies": [
   {
-   "jugador": "Jaylen Wells",
-   "estado": "Day-To-Day",
-   "detalle": "Wells (neck) is doubtful for Wednesday's game against the Raptors."
-  },
-  {
    "jugador": "Quinten Post",
    "estado": "Out",
    "detalle": "Post (ankle) has been ruled out for Wednesday's game against the Raptors."
-  },
-  {
-   "jugador": "Cedric Coward",
-   "estado": "Day-To-Day",
-   "detalle": "Coward (neck) is questionable for Wednesday's game against the Raptors."
   },
   {
    "jugador": "Karim Lopez",
@@ -316,9 +276,14 @@
  ],
  "Milwaukee Bucks": [
   {
+   "jugador": "Nate Ament",
+   "estado": "Out",
+   "detalle": "Ament (back) has been ruled out for Wednesday's meeting with Minnesota, Cameron Ezeir of CBS 58 News reports."
+  },
+  {
    "jugador": "Tyler Herro",
    "estado": "Out",
-   "detalle": "Herro (back) is listed as questionable for Wednesday's game against the Timberwolves."
+   "detalle": "Herro (lumbar spine spasm) is out for Wednesday's game against the Timberwolves."
   },
   {
    "jugador": "Caris LeVert",
@@ -331,11 +296,6 @@
    "detalle": "Jaquez (ankle) is out for Wednesday's game against Minnesota."
   },
   {
-   "jugador": "Nate Ament",
-   "estado": "Day-To-Day",
-   "detalle": "Ament is questionable for Wednesday's game against the Timberwolves due to a lumbar spine spasm."
-  },
-  {
    "jugador": "Myles Turner",
    "estado": "Out",
    "detalle": "The Bucks announced Monday that Turner sustained a sprained right MCL sprain according to Marc J. Spears of ESPN.com during Saturday's 119-1"
@@ -346,11 +306,6 @@
    "jugador": "Terrence Shannon Jr.",
    "estado": "Out",
    "detalle": "Shannon (wrist) has been ruled out for Wednesday's game against Milwaukee, according to the Timberwolves' official injury report."
-  },
-  {
-   "jugador": "Bones Hyland",
-   "estado": "Day-To-Day",
-   "detalle": "Hyland (ankle) is questionable for Wednesday's game in Milwaukee."
   },
   {
    "jugador": "Anthony Edwards",
@@ -370,9 +325,14 @@
  ],
  "New Orleans Pelicans": [
   {
+   "jugador": "Zion Williamson",
+   "estado": "Out",
+   "detalle": "Williamson (personal) has been ruled out for Wednesday's game against Oklahoma City, according to the Pelicans."
+  },
+  {
    "jugador": "Karlo Matkovic",
    "estado": "Out",
-   "detalle": "Matkovic (Achilles) is listed as questionable for Wednesday's game against the Thunder."
+   "detalle": "Matkovic (Achilles) has been ruled out for Wednesday's game against the Thunder."
   },
   {
    "jugador": "Bennedict Mathurin",
@@ -392,11 +352,6 @@
    "detalle": "Shamet (calf) has been ruled out for Wednesday's game against the Jazz."
   },
   {
-   "jugador": "Jalen Brunson",
-   "estado": "Day-To-Day",
-   "detalle": "Brunson (wrist) is Ian Begley of SportsNet New York for Wednesday's game against the Jazz."
-  },
-  {
    "jugador": "Mohamed Diawara",
    "estado": "Out",
    "detalle": "Diawara (calf) will miss at least one week, Kristian Winfield of the New York Daily News reports."
@@ -410,13 +365,13 @@
  "Oklahoma City Thunder": [
   {
    "jugador": "Jaylin Williams",
-   "estado": "Day-To-Day",
-   "detalle": "Williams (back) is out for Tuesday's game against the Pistons."
+   "estado": "Out",
+   "detalle": "Williams (illness) is out for Wednesday's game against the Pelicans, per Rylan Stiles of SI.com."
   },
   {
    "jugador": "Alex Caruso",
    "estado": "Out",
-   "detalle": "Caruso (ankle) has been ruled out for Tuesday's game against Detroit."
+   "detalle": "Caruso (ankle) is out for Wednesday's game against the Pelicans, per Clemente Almanza of USA Today."
   },
   {
    "jugador": "Ajay Mitchell",
@@ -483,11 +438,6 @@
  ],
  "Philadelphia 76ers": [
   {
-   "jugador": "Rayan Rupert",
-   "estado": "Day-To-Day",
-   "detalle": "Rupert (personal) has been upgraded to probable for Wednesday's game against Houston."
-  },
-  {
    "jugador": "LeBron James",
    "estado": "Out",
    "detalle": "James (back) won't play in Wednesday's game against the Rockets."
@@ -505,24 +455,19 @@
  ],
  "Phoenix Suns": [
   {
-   "jugador": "Miles Bridges",
-   "estado": "Day-To-Day",
-   "detalle": "Bridges (foot/ankle) is listed as questionable for Wednesday's game versus Indiana."
-  },
-  {
    "jugador": "Dillon Brooks",
    "estado": "Out",
-   "detalle": "Brooks (knee) has been ruled out for Wednesday's game against the Pacers."
+   "detalle": "Brooks remains week-to-week in his recovery from a left knee strain, Hayden Cilley of ClutchPoints.com reports."
   },
   {
    "jugador": "Koa Peat",
    "estado": "Out",
-   "detalle": "Peat (ankle) has been ruled out for Wednesday's game against Pacers."
+   "detalle": "Peat (ankle) remains week-to-week in his recover from a left ankle boney edema, Hayden Cilley of ClutchPoints.com reports."
   },
   {
    "jugador": "Collin Gillespie",
    "estado": "Out",
-   "detalle": "Gillespie (ankle) is questionable for Wednesday's game against the Pacers."
+   "detalle": "Gillespie (ankle) won't suit up for Wednesday's game versus the Pacers, Dustin Dopirak of The Indianapolis Star reports."
   },
   {
    "jugador": "Mark Williams",
@@ -532,14 +477,9 @@
  ],
  "Portland Trail Blazers": [
   {
-   "jugador": "Robert Williams III",
-   "estado": "Day-To-Day",
-   "detalle": "Williams (knee) is questionable for Wednesday's game in Boston."
-  },
-  {
    "jugador": "Ja Morant",
-   "estado": "Day-To-Day",
-   "detalle": "Morant (nose) is doubtful for Wednesday's game against the Celtics."
+   "estado": "Out",
+   "detalle": "Morant (nose) is out for Wednesday's game against the Celtics."
   },
   {
    "jugador": "Damian Lillard",
@@ -559,24 +499,14 @@
  ],
  "Sacramento Kings": [
   {
-   "jugador": "Leaky Black",
-   "estado": "Day-To-Day",
-   "detalle": "Black (ankle) is listed as doubtful for Wednesday's game against Dallas."
-  },
-  {
-   "jugador": "Domantas Sabonis",
-   "estado": "Day-To-Day",
-   "detalle": "Sabonis (thigh) is listed as questionable for Wednesday's game against Dallas."
-  },
-  {
    "jugador": "Keegan Murray",
    "estado": "Out",
-   "detalle": "Murray (ankle) has been ruled out for Wednesday's game against the Mavericks."
+   "detalle": "Murray will miss at least one more week as he continues to recover from a left ankle injury, Sean Cunningham of Fox 40 Sacramento reports."
   },
   {
-   "jugador": "Daeqwon Plowden",
-   "estado": "Day-To-Day",
-   "detalle": "Plowden is questionable to play Wednesday against the Mavs due to left shoulder soreness."
+   "jugador": "Leaky Black",
+   "estado": "Out",
+   "detalle": "Black (ankle) is listed as out for Wednesday's game against Dallas."
   },
   {
    "jugador": "Ben Simmons",
@@ -608,9 +538,14 @@
  ],
  "Toronto Raptors": [
   {
+   "jugador": "Jamison Battle",
+   "estado": "Out",
+   "detalle": "Battle (ankle) is out for Wednesday's game in Memphis, Vivek Jacob of the Raptors' official site reports."
+  },
+  {
    "jugador": "Jakob Poeltl",
-   "estado": "Day-To-Day",
-   "detalle": "Poeltl (oblique) has been ruled out for Tuesday's game against the Wizards, Blake Murphy of Sportsnet.ca reports."
+   "estado": "Out",
+   "detalle": "Poeltl (oblique) has been ruled out for Wednesday's game at Memphis, Vivek Jacob of the Raptors' official site reports."
   },
   {
    "jugador": "Trayce Jackson-Davis",
@@ -643,8 +578,8 @@
  "Washington Wizards": [
   {
    "jugador": "Anthony Davis",
-   "estado": "Day-To-Day",
-   "detalle": "Davis (back) is listed as questionable for Wednesday's game against Cleveland."
+   "estado": "Out",
+   "detalle": "Davis (back) has been ruled out for Wednesday's game against Cleveland."
   },
   {
    "jugador": "Tristan Vukcevic",
