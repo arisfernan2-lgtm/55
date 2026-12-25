@@ -321,5 +321,39 @@
   "ev_pct": 12.5,
   "stake_pct": 1.0,
   "resultado": null
+ },
+ {
+  "id": "401909101|Ganador|Golden State Warriors",
+  "game_id": "401909101",
+  "dia": "2026-12-25",
+  "inicio": "2026-12-26T03:30Z",
+  "partido": "Golden State Warriors vs Denver Nuggets",
+  "local": "Golden State Warriors",
+  "mercado": "Ganador",
+  "seleccion": "Golden State Warriors",
+  "linea": null,
+  "prob_modelo": 0.4208,
+  "prob_mercado": 0.367,
+  "cuota": 2.83,
+  "ev_pct": 19.1,
+  "stake_pct": 1.0,
+  "resultado": null
+ },
+ {
+  "id": "401909099|Total|Más",
+  "game_id": "401909099",
+  "dia": "2026-12-25",
+  "inicio": "2026-12-25T22:00Z",
+  "partido": "Los Angeles Lakers vs Philadelphia 76ers",
+  "local": "Los Angeles Lakers",
+  "mercado": "Total",
+  "seleccion": "Más",
+  "linea": 219.5,
+  "prob_modelo": 0.54,
+  "prob_mercado": 0.5035,
+  "cuota": 1.94,
+  "ev_pct": 4.8,
+  "stake_pct": 1.0,
+  "resultado": null
  }
 ]

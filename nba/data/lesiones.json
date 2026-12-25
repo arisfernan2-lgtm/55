@@ -47,6 +47,11 @@
  ],
  "Charlotte Hornets": [
   {
+   "jugador": "Moussa Diabate",
+   "estado": "Day-To-Day",
+   "detalle": "Diabate (concussion) is out for Wednesday's game against the Magic."
+  },
+  {
    "jugador": "Coby White",
    "estado": "Day-To-Day",
    "detalle": "White won't return to Wednesday's game against the Magic due to a left groin injury."
@@ -57,11 +62,6 @@
    "detalle": "Allen won't return to Wednesday's game against the Magic due to a right knee injury. He'll finish with zero points (0-4 FG, 0-1 3Pt), one re"
   },
   {
-   "jugador": "Moussa Diabate",
-   "estado": "Out",
-   "detalle": "Diabate (concussion) is out for Wednesday's game against the Magic."
-  },
-  {
    "jugador": "Kon Knueppel",
    "estado": "Out",
    "detalle": "Knueppel (hamstring) is listed as out for Monday's game against the 76ers."
@@ -69,14 +69,14 @@
  ],
  "Chicago Bulls": [
   {
-   "jugador": "Patrick Williams",
-   "estado": "Out",
-   "detalle": "Williams (hamstring) has been ruled out for Wednesday's game at Miami."
+   "jugador": "Noa Essengue",
+   "estado": "Day-To-Day",
+   "detalle": "Essengue (hip) has been ruled out for Wednesday's game at Miami."
   },
   {
-   "jugador": "Noa Essengue",
-   "estado": "Out",
-   "detalle": "Essengue (hip) has been ruled out for Wednesday's game at Miami."
+   "jugador": "Patrick Williams",
+   "estado": "Day-To-Day",
+   "detalle": "Williams (hamstring) has been ruled out for Wednesday's game at Miami."
   },
   {
    "jugador": "Caleb Wilson",
@@ -103,19 +103,19 @@
  ],
  "Dallas Mavericks": [
   {
-   "jugador": "Tarik Biberovic",
-   "estado": "Out",
-   "detalle": "Biberovic (heel) has been ruled out for Wednesday's game against the Kings."
+   "jugador": "Tobi Lawal",
+   "estado": "Day-To-Day",
+   "detalle": "Lawal (ankle) has been ruled out for Wednesday's game against the Kings."
   },
   {
    "jugador": "Naji Marshall",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Marshall (shoulder) has been ruled out for Wednesday's game against the Kings."
   },
   {
-   "jugador": "Tobi Lawal",
+   "jugador": "Tarik Biberovic",
    "estado": "Out",
-   "detalle": "Lawal (ankle) has been ruled out for Wednesday's game against the Kings."
+   "detalle": "Biberovic (heel) has been ruled out for Wednesday's game against the Kings."
   },
   {
    "jugador": "Jett Howard",
@@ -214,7 +214,7 @@
  "Indiana Pacers": [
   {
    "jugador": "Braden Smith",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Smith (illness) is listed as questionable for Wednesday's game against the Suns."
   },
   {
@@ -235,19 +235,19 @@
  ],
  "LA Clippers": [
   {
-   "jugador": "Darius Garland",
+   "jugador": "Isaiah Jackson",
    "estado": "Day-To-Day",
-   "detalle": "Garland (ankle) appeared to tweak his ankle during Wednesday's 114-109 win over the Warriors, Farbod Esnaashari of SI.com reports."
+   "detalle": "Jackson (illness) has been ruled out for Wednesday's game against the Warriors, NBA writer Justin Russo reports."
   },
   {
    "jugador": "Keaton Wagler",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Head coach Tyronn Lue said that Wagler is day-to-day due to groin soreness, Tomer Azarly of ClutchPoints.com reports."
   },
   {
-   "jugador": "Isaiah Jackson",
-   "estado": "Out",
-   "detalle": "Jackson (illness) has been ruled out for Wednesday's game against the Warriors, NBA writer Justin Russo reports."
+   "jugador": "Darius Garland",
+   "estado": "Day-To-Day",
+   "detalle": "Garland (ankle) appeared to tweak his ankle during Wednesday's 114-109 win over the Warriors, Farbod Esnaashari of SI.com reports."
   },
   {
    "jugador": "Bradley Beal",
@@ -361,7 +361,7 @@
  "New Orleans Pelicans": [
   {
    "jugador": "Zion Williamson",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Williamson (personal) has been ruled out for Wednesday's game against Oklahoma City, according to the Pelicans."
   },
   {
@@ -385,11 +385,6 @@
    "jugador": "Landry Shamet",
    "estado": "Out",
    "detalle": "Shamet (calf) won't play Friday against the Spurs."
-  },
-  {
-   "jugador": "Jordan Clarkson",
-   "estado": "Out",
-   "detalle": "Clarkson (right plantar fasciitis) is questionable for Friday's game against the Spurs."
   },
   {
    "jugador": "Mohamed Diawara",
@@ -432,7 +427,7 @@
  "Orlando Magic": [
   {
    "jugador": "Jase Richardson",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Richardson (concussion) has been ruled out for Wednesday's game against Charlotte."
   },
   {
@@ -468,6 +463,11 @@
  ],
  "Philadelphia 76ers": [
   {
+   "jugador": "Joel Embiid",
+   "estado": "Out",
+   "detalle": "Embiid (ankle) has been ruled out for Friday's game against the Lakers, per the official NBA injury report."
+  },
+  {
    "jugador": "Adem Bona",
    "estado": "Day-To-Day",
    "detalle": "Bona (hamstring) is probable for Friday's game against the Lakers."
@@ -476,11 +476,6 @@
    "jugador": "LeBron James",
    "estado": "Day-To-Day",
    "detalle": "James (back) is probable for Friday's game against the Lakers."
-  },
-  {
-   "jugador": "Joel Embiid",
-   "estado": "Out",
-   "detalle": "Embiid will be re-evaluated in one week due to a left ankle sprain/bone bruise, Kris Rhim of ESPN reports."
   },
   {
    "jugador": "Ariel Hukporti",
@@ -513,7 +508,7 @@
  "Portland Trail Blazers": [
   {
    "jugador": "Ja Morant",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Morant (nose) is out for Wednesday's game against the Celtics."
   },
   {
@@ -574,7 +569,7 @@
  "Toronto Raptors": [
   {
    "jugador": "Jamison Battle",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Battle (ankle) is out for Wednesday's game in Memphis, Vivek Jacob of the Raptors' official site reports."
   },
   {
@@ -613,7 +608,7 @@
  "Washington Wizards": [
   {
    "jugador": "Anthony Davis",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Davis (back) has been ruled out for Wednesday's game against Cleveland."
   },
   {
