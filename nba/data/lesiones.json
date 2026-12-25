@@ -35,7 +35,7 @@
   {
    "jugador": "Amari Williams",
    "estado": "Out",
-   "detalle": "Williams (teeth) will not play Wednesday against Portland following wisdom teeth extraction, John Karalis of Boston Sports Journal reports."
+   "detalle": "Williams (teeth) is out for Friday's game against the Heat, Bobby Krivitsky of Forbes.com reports."
   }
  ],
  "Brooklyn Nets": [
@@ -140,9 +140,19 @@
  ],
  "Denver Nuggets": [
   {
+   "jugador": "Spencer Jones",
+   "estado": "Out",
+   "detalle": "Jones (thumb) has been ruled out for Friday's game against Golden State."
+  },
+  {
    "jugador": "Trevon Brazile",
    "estado": "Out",
-   "detalle": "Brazile (thumb) will remain on the inactive list for Wednesday's game against the Lakers."
+   "detalle": "Brazile (thumb) has been ruled out for Friday's game against Golden State."
+  },
+  {
+   "jugador": "DeMar DeRozan",
+   "estado": "Out",
+   "detalle": "DeRozan will be away from the Nuggets while both sides work through a potential separation, Shams Charania of ESPN reports."
   }
  ],
  "Detroit Pistons": [
@@ -166,7 +176,17 @@
   {
    "jugador": "De'Anthony Melton",
    "estado": "Out",
-   "detalle": "Melton (left knee injury management) is out for Wednesday's game against the Clippers."
+   "detalle": "Melton (knee) has been ruled out for Friday's game against Denver."
+  },
+  {
+   "jugador": "Draymond Green",
+   "estado": "Out",
+   "detalle": "Green (abdomen) is probable for Friday's game against the Nuggets."
+  },
+  {
+   "jugador": "Stephen Curry",
+   "estado": "Day-To-Day",
+   "detalle": "Curry (elbow) is questionable for Friday's game against Denver."
   },
   {
    "jugador": "Moses Moody",
@@ -243,8 +263,8 @@
  "Los Angeles Lakers": [
   {
    "jugador": "Luka Doncic",
-   "estado": "Day-To-Day",
-   "detalle": "Dave McMenamin of ESPN.com reports that no medical imaging is expected to be necessary for Doncic after he left Wednesday's game with a righ"
+   "estado": "Out",
+   "detalle": "Doncic (quadriceps) has been ruled out for Friday's game against the 76ers."
   }
  ],
  "Memphis Grizzlies": [
@@ -308,19 +328,34 @@
  ],
  "Minnesota Timberwolves": [
   {
-   "jugador": "Terrence Shannon Jr.",
+   "jugador": "Donte DiVincenzo",
    "estado": "Out",
-   "detalle": "Shannon (wrist) has been ruled out for Wednesday's game against Milwaukee, according to the Timberwolves' official injury report."
+   "detalle": "DiVincenzo (Achilles) is listed as questionable for Friday's game against Oklahoma City."
   },
   {
-   "jugador": "Anthony Edwards",
+   "jugador": "Terrence Shannon Jr.",
    "estado": "Out",
-   "detalle": "Edwards (knee) has been ruled out for Monday's game against the Suns."
+   "detalle": "Shannon (wrist) has been ruled out for Friday's game against Oklahoma City."
+  },
+  {
+   "jugador": "Bones Hyland",
+   "estado": "Out",
+   "detalle": "Hyland (right ankle sprain) is out for Friday's game against the Thunder."
   },
   {
    "jugador": "Joan Beringer",
    "estado": "Out",
-   "detalle": "Beringer has been diagnosed with a left knee posterior capsule sprain and will be re-evaluated in 7-10 days."
+   "detalle": "Beringer (knee) has been ruled out for Friday's game against Oklahoma City."
+  },
+  {
+   "jugador": "Jonathan Kuminga",
+   "estado": "Day-To-Day",
+   "detalle": "Kuminga (right foot / heel injury management) is questionable for Friday's game against the Thunder."
+  },
+  {
+   "jugador": "Anthony Edwards",
+   "estado": "Out",
+   "detalle": "Edwards (knee) is aiming for a mid-to-late January return, Shams Charania of ESPN reports."
   }
  ],
  "New Orleans Pelicans": [
@@ -344,34 +379,29 @@
   {
    "jugador": "Miles McBride",
    "estado": "Out",
-   "detalle": "McBride (groin) won't play in Wednesday's game against the Jazz."
+   "detalle": "McBride (groin) won't play in Friday's game against the Spurs."
   },
   {
    "jugador": "Landry Shamet",
    "estado": "Out",
-   "detalle": "Shamet (calf) has been ruled out for Wednesday's game against the Jazz."
+   "detalle": "Shamet (calf) won't play Friday against the Spurs."
+  },
+  {
+   "jugador": "Jordan Clarkson",
+   "estado": "Out",
+   "detalle": "Clarkson (right plantar fasciitis) is questionable for Friday's game against the Spurs."
   },
   {
    "jugador": "Mohamed Diawara",
    "estado": "Out",
    "detalle": "Diawara (calf) will miss at least one week, Kristian Winfield of the New York Daily News reports."
-  },
-  {
-   "jugador": "Jordan Clarkson",
-   "estado": "Out",
-   "detalle": "Clarkson (foot) will be re-evaluated in one week, Stefan Bondy of The New York Post reports."
   }
  ],
  "Oklahoma City Thunder": [
   {
    "jugador": "Jaylin Williams",
    "estado": "Out",
-   "detalle": "Williams (illness) is out for Wednesday's game against the Pelicans, per Rylan Stiles of SI.com."
-  },
-  {
-   "jugador": "Alex Caruso",
-   "estado": "Out",
-   "detalle": "Caruso (ankle) is out for Wednesday's game against the Pelicans, per Clemente Almanza of USA Today."
+   "detalle": "Williams (illness) is out for Friday's game against the Timberwolves, per Clemente Almanza of USA Today."
   },
   {
    "jugador": "Ajay Mitchell",
@@ -438,9 +468,14 @@
  ],
  "Philadelphia 76ers": [
   {
+   "jugador": "Adem Bona",
+   "estado": "Day-To-Day",
+   "detalle": "Bona (hamstring) is probable for Friday's game against the Lakers."
+  },
+  {
    "jugador": "LeBron James",
-   "estado": "Out",
-   "detalle": "James (back) won't play in Wednesday's game against the Rockets."
+   "estado": "Day-To-Day",
+   "detalle": "James (back) is probable for Friday's game against the Lakers."
   },
   {
    "jugador": "Joel Embiid",
