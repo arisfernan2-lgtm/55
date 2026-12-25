@@ -17,7 +17,7 @@ h2{font-size:16px;margin:18px 0 8px}select,input{background:var(--card);color:va
 var D=__DATA__,TAB="hoy";function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function pct(x){return Math.round(x*100)+"%"}function num(x,d){return x==null?"—":Number(x).toFixed(d==null?1:d)}
 function hora(s){try{return new Date(s).toLocaleString("es-CO",{weekday:"short",day:"numeric",hour:"2-digit",minute:"2-digit"})}catch(e){return s}}
-var TABS=[["hoy","Hoy"],["picks","Picks"],["equipos","Equipos"],["lesiones","Lesiones"],["jug","Jugadores"],["eval","Evaluación"]];
+var TABS=[["hoy","Hoy"],["cons","Consejos"],["picks","Picks"],["equipos","Equipos"],["lesiones","Lesiones"],["jug","Jugadores"],["eval","Evaluación"]];
 function aviso(){return '<div class="aviso"><b>Paper trading.</b> Este modelo NBA es nuevo y no tiene ventaja demostrada: el mercado de la NBA es muy eficiente. Mira la pestaña Evaluación antes de apostar dinero. Máx. '+D.cfg.stake_pct+'% de la banca por pick.</div>'}
 function juego(f){var m=f.mercado,l=f.pick;return '<div class="card'+(l?' pick':'')+'"><div class="row"><b>'+esc(f.visita)+' @ '+esc(f.local)+'</b><span class="mu">'+hora(f.inicio)+'</span></div>'+
  '<div class="mu">Modelo: gana '+esc(f.local)+' '+pct(f.p_local)+' · margen '+(f.margen>0?'+':'')+f.margen+' · total '+f.total+'</div><div class="bar"><i style="width:'+Math.round(f.p_local*100)+'%"></i></div>'+
@@ -77,8 +77,23 @@ function vJug(){var J=D.jug;if(!J||!J.filas||!J.filas.length)return aviso()+'<di
 document.addEventListener("click",function(e){var t=e.target.closest?e.target.closest("[data-jsel]"):null;if(t){JG.sel=t.getAttribute("data-jsel")||"";JG.lin=null;render()}});
 document.addEventListener("change",function(e){var t=e.target;if(t&&t.dataset&&t.dataset.j&&t.tagName==="SELECT"){var k=t.dataset.j;JG[k]=(k==="n")?+t.value:k==="lin"?+t.value:t.value;if(k==="met")JG.lin=null;render()}});
 document.addEventListener("input",function(e){var t=e.target;if(t&&t.dataset&&t.dataset.j==="q"){JG.q=t.value;var p=t.selectionStart;render();var n=document.querySelector('[data-j="q"]');if(n){n.focus();n.setSelectionRange(p,p)}}});
+
+function nivelJ(p){var q=Math.max(p,1-p);return q>=.75?["Alta","good"]:q>=.62?["Media","warn"]:["Parejo",""]}
+function vCons(){var F=D.fixtures.filter(function(f){return f.futuro}),b=D.backtest,O=(D.jug&&D.jug.obs)?D.jug.obs.lista:[];
+ var h=aviso()+'<p class="mu" style="max-width:80ch">Consejos orientativos del modelo para los próximos partidos. El modelo acertó '+(b.n?pct(b.acierto)+' del ganador en '+b.n+' partidos':'—')+' en su backtest, pero <b>todavía no demostró ventaja contra las cuotas</b>, así que son información y no una recomendación de apuesta. "Alta" = probabilidad 75% o más; "Media" = 62% a 75%.</p>';
+ if(!F.length)return h+'<div class="card">No hay partidos en las próximas 48 horas.</div>';
+ h+='<div class="grid">'+F.map(function(f){var fav=f.p_local>=.5?f.local:f.visita,pf=f.p_local>=.5?f.p_local:1-f.p_local,nv=nivelJ(f.p_local),m=Math.abs(f.margen),m2=f.mercado&&f.mercado.ml?(f.p_local>=.5?f.mercado.ml.p_local:1-f.mercado.ml.p_local):null,
+  jug=O.filter(function(r){return r.r===null&&r.partido===f.visita+" @ "+f.local}).slice(0,6);
+  return '<div class="card'+(f.pick?' pick':'')+'"><div class="row"><b>'+esc(f.visita)+' @ '+esc(f.local)+'</b><span class="mu">'+hora(f.inicio)+'</span></div>'+
+   '<div style="margin-top:6px"><span class="pill '+nv[1]+'">'+nv[0]+'</span> <b>Ganador: '+esc(fav)+' '+pct(pf)+'</b>'+(m2!=null?' <span class="mu">· mercado '+pct(m2)+'</span>':'')+'</div>'+
+   '<div class="bar"><i style="width:'+Math.round(pf*100)+'%"></i></div>'+
+   '<div class="mu">Margen esperado: '+esc(fav)+' por '+num(m,1)+' · Total esperado: '+f.total+' pts</div>'+
+   (f.pick?'<div style="margin-top:6px"><span class="pill good">Pick con cuota</span> '+esc(f.pick.mercado)+': '+esc(f.pick.seleccion)+(f.pick.linea!=null?' '+f.pick.linea:'')+' @ '+f.pick.cuota+' · EV '+f.pick.ev_pct+'%</div>':'')+
+   ((f.les_local.length||f.les_visita.length)?'<div class="mu" style="margin-top:4px">Fuera: '+f.les_local.concat(f.les_visita).map(function(x){return esc(x.jugador)}).join(", ")+' <b>(el modelo no ajusta por lesiones)</b></div>':'')+
+   (jug.length?'<div style="margin-top:6px" class="mu">Rachas de jugadores (en observación):</div>'+jug.map(function(r){return '<div class="row mu"><span>'+esc(r.jugador)+' · '+esc(D.jug.nombres[r.met])+' más de '+r.L+'</span><span>'+r.k10+' · '+r.k5+'</span></div>'}).join(""):'')+'</div>'}).join("")+'</div>';
+ return h}
 function render(){document.getElementById("sub").textContent="Actualizado "+D.generado+" · "+D.partidos_final+" partidos en la base";
  document.getElementById("nav").innerHTML=TABS.map(function(t){return '<button class="'+(t[0]==TAB?'on':'')+'" data-t="'+t[0]+'">'+t[1]+'</button>'}).join("");
- document.getElementById("app").innerHTML={hoy:vHoy,picks:vPicks,equipos:vEq,lesiones:vLes,jug:vJug,eval:vEval}[TAB]()}
+ document.getElementById("app").innerHTML={hoy:vHoy,picks:vPicks,equipos:vEq,lesiones:vLes,cons:vCons,jug:vJug,eval:vEval}[TAB]()}
 document.getElementById("nav").addEventListener("click",function(e){var t=e.target.getAttribute("data-t");if(t){TAB=t;render()}});render();
 </script></body></html>
