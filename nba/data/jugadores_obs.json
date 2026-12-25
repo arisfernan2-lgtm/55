@@ -11,7 +11,8 @@
   "k10": "7/10",
   "k5": "5/5",
   "min": 37.1,
-  "r": null
+  "r": 1,
+  "val": 30
  },
  {
   "id": "401909098|Derrick White|pts",
@@ -25,7 +26,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 32.6,
-  "r": null
+  "r": 1,
+  "val": 20
  },
  {
   "id": "401909098|Derrick White|pra",
@@ -39,7 +41,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 32.6,
-  "r": null
+  "r": 1,
+  "val": 28
  },
  {
   "id": "401909098|Baylor Scheierman|reb",
@@ -53,7 +56,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 23.2,
-  "r": null
+  "r": 0,
+  "val": 4
  },
  {
   "id": "401909100|Isaiah Hartenstein|pts",
@@ -207,6 +211,146 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 22.6,
+  "r": null
+ },
+ {
+  "id": "401910192|John Collins|pts",
+  "ev": "401910192",
+  "fecha": "2026-12-27",
+  "partido": "Detroit Pistons @ Chicago Bulls",
+  "jugador": "John Collins",
+  "equipo": "Detroit Pistons",
+  "met": "pts",
+  "L": 12.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 26.8,
+  "r": null
+ },
+ {
+  "id": "401910192|Ausar Thompson|pra",
+  "ev": "401910192",
+  "fecha": "2026-12-27",
+  "partido": "Detroit Pistons @ Chicago Bulls",
+  "jugador": "Ausar Thompson",
+  "equipo": "Detroit Pistons",
+  "met": "pra",
+  "L": 26.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 30.2,
+  "r": null
+ },
+ {
+  "id": "401910191|Jalen Suggs|pts",
+  "ev": "401910191",
+  "fecha": "2026-12-27",
+  "partido": "Toronto Raptors @ Orlando Magic",
+  "jugador": "Jalen Suggs",
+  "equipo": "Orlando Magic",
+  "met": "pts",
+  "L": 11.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 28.3,
+  "r": null
+ },
+ {
+  "id": "401910191|Jamal Shead|pra",
+  "ev": "401910191",
+  "fecha": "2026-12-27",
+  "partido": "Toronto Raptors @ Orlando Magic",
+  "jugador": "Jamal Shead",
+  "equipo": "Toronto Raptors",
+  "met": "pra",
+  "L": 13.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 25.6,
+  "r": null
+ },
+ {
+  "id": "401910193|Daniel Gafford|reb",
+  "ev": "401910193",
+  "fecha": "2026-12-27",
+  "partido": "Phoenix Suns @ Dallas Mavericks",
+  "jugador": "Daniel Gafford",
+  "equipo": "Dallas Mavericks",
+  "met": "reb",
+  "L": 6.5,
+  "k10": "8/10",
+  "k5": "4/5",
+  "min": 28.8,
+  "r": null
+ },
+ {
+  "id": "401910193|Daniel Gafford|pra",
+  "ev": "401910193",
+  "fecha": "2026-12-27",
+  "partido": "Phoenix Suns @ Dallas Mavericks",
+  "jugador": "Daniel Gafford",
+  "equipo": "Dallas Mavericks",
+  "met": "pra",
+  "L": 18.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 28.8,
+  "r": null
+ },
+ {
+  "id": "401910193|Cooper Flagg|pra",
+  "ev": "401910193",
+  "fecha": "2026-12-27",
+  "partido": "Phoenix Suns @ Dallas Mavericks",
+  "jugador": "Cooper Flagg",
+  "equipo": "Dallas Mavericks",
+  "met": "pra",
+  "L": 44.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 37.5,
+  "r": null
+ },
+ {
+  "id": "401910193|Morez Johnson Jr.|pts",
+  "ev": "401910193",
+  "fecha": "2026-12-27",
+  "partido": "Phoenix Suns @ Dallas Mavericks",
+  "jugador": "Morez Johnson Jr.",
+  "equipo": "Dallas Mavericks",
+  "met": "pts",
+  "L": 7.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 22.9,
+  "r": null
+ },
+ {
+  "id": "401910193|Devin Booker|pts",
+  "ev": "401910193",
+  "fecha": "2026-12-27",
+  "partido": "Phoenix Suns @ Dallas Mavericks",
+  "jugador": "Devin Booker",
+  "equipo": "Phoenix Suns",
+  "met": "pts",
+  "L": 27.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 35.4,
+  "r": null
+ },
+ {
+  "id": "401910193|Devin Booker|pra",
+  "ev": "401910193",
+  "fecha": "2026-12-27",
+  "partido": "Phoenix Suns @ Dallas Mavericks",
+  "jugador": "Devin Booker",
+  "equipo": "Phoenix Suns",
+  "met": "pra",
+  "L": 35.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 35.4,
   "r": null
  }
 ]

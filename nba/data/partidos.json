@@ -15196,18 +15196,18 @@
   "fecha": "2026-12-25T17:00Z",
   "local": "New York Knicks",
   "visita": "San Antonio Spurs",
-  "pl": null,
-  "pv": null,
-  "final": false
+  "pl": 91,
+  "pv": 93,
+  "final": true
  },
  {
   "id": "401909098",
   "fecha": "2026-12-25T19:30Z",
   "local": "Boston Celtics",
   "visita": "Miami Heat",
-  "pl": null,
-  "pv": null,
-  "final": false
+  "pl": 131,
+  "pv": 85,
+  "final": true
  },
  {
   "id": "401909099",
