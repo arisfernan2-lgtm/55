@@ -2,6 +2,7 @@
 import os, sys, json, argparse, datetime as dt, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import nba_core as N
+import jugadores as J
 
 def main(datos="nba/data", salida="site/nba/index.html", ahora=None, bajar=N.bajar_partidos, lesiones=N.bajar_lesiones, clave=None):
     ahora = ahora or dt.datetime.now(dt.timezone.utc); hoy = ahora.date(); D = lambda n: os.path.join(datos, n)
@@ -45,6 +46,9 @@ def main(datos="nba/data", salida="site/nba/index.html", ahora=None, bajar=N.baj
     data = {"generado": ahora.strftime("%Y-%m-%d %H:%M UTC"), "cfg": {k: N.CFG[k] for k in ("edge_min", "edge_max", "ev_min", "ev_max", "max_picks", "stake_pct")}, "partidos_final": sum(p["final"] for p in partidos),
             "odds": {"estado": estado_odds, "consultado": (cu or {}).get("consultado"), "creditos_restantes": (cu or {}).get("creditos_restantes")}, "fixtures": fx, "equipos": equipos, "backtest": back,
             "mercado": N.evaluar_vs_mercado(preds, partidos), "registro": sorted(reg, key=lambda r: r["inicio"], reverse=True)[:80], "roi": N.roi_registro(reg), "picks_hoy": picks_hoy["picks"]}
+    if bajar is N.bajar_partidos:   # solo en modo real (sin red en las pruebas); si falla, el panel sale igual
+        try: data["jug"] = J.actualizar(datos, partidos, les, ahora)
+        except Exception as e: print("⚠ jugadores NBA no agregados:", e)
     tpl = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "panel_tpl.html"), encoding="utf-8").read()
     os.makedirs(os.path.dirname(salida) or ".", exist_ok=True)
     open(salida, "w", encoding="utf-8").write(tpl.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")))
