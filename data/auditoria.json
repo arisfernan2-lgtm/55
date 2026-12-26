@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-25 23:33",
- "n_consejos": 6282,
- "n_alertas": 5,
- "estado": "5 tipos de alerta",
+ "generado": "2026-12-26 00:39",
+ "n_consejos": 6391,
+ "n_alertas": 4,
+ "estado": "4 tipos de alerta",
  "alertas": [
   {
    "tipo": "jugado_sin_liquidar",
@@ -30,15 +30,6 @@
     "UCL_20261209_PSV Eindhoven_Ath Madrid (2026-12-09)",
     "SEL_20261209_Peru_Panama (2026-12-09)",
     "UEL_20261210_Omonia_Celtic (2026-12-10)"
-   ]
-  },
-  {
-   "tipo": "cambio_brusco_de_acierto",
-   "gravedad": "media",
-   "detalle": "El acierto de la liga cambió mucho de una semana a otra (puede ser azar con pocos partidos, o un dato malo).",
-   "n": 1,
-   "ejemplos": [
-    "2. Bundesliga: 58% → 76% (62 vs 62 cerrados)"
    ]
   },
   {

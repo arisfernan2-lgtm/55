@@ -69,6 +69,11 @@
  ],
  "Chicago Bulls": [
   {
+   "jugador": "Caleb Wilson",
+   "estado": "Out",
+   "detalle": "Wilson (hand) is listed as questionable for Saturday's game against Detroit."
+  },
+  {
    "jugador": "Patrick Williams",
    "estado": "Day-To-Day",
    "detalle": "Williams (hamstring) is listed as questionable for Saturday's game against Detroit."
@@ -82,11 +87,6 @@
    "jugador": "Noa Essengue",
    "estado": "Day-To-Day",
    "detalle": "Essengue (hip) is questionable for Saturday's game against the Pistons."
-  },
-  {
-   "jugador": "Caleb Wilson",
-   "estado": "Out",
-   "detalle": "Wilson (hand) has been ruled out for Wednesday's game against Miami."
   }
  ],
  "Cleveland Cavaliers": [
@@ -105,27 +105,27 @@
   {
    "jugador": "Tobi Lawal",
    "estado": "Day-To-Day",
-   "detalle": "Lawal (ankle) has been ruled out for Wednesday's game against the Kings."
-  },
-  {
-   "jugador": "Naji Marshall",
-   "estado": "Day-To-Day",
-   "detalle": "Marshall (shoulder) has been ruled out for Wednesday's game against the Kings."
+   "detalle": "Lawal (ankle) is questionable for Saturday's game against the Suns."
   },
   {
    "jugador": "Tarik Biberovic",
    "estado": "Out",
-   "detalle": "Biberovic (heel) has been ruled out for Wednesday's game against the Kings."
+   "detalle": "Biberovic (heel) is questionable for Saturday's game against Phoenix."
+  },
+  {
+   "jugador": "Naji Marshall",
+   "estado": "Day-To-Day",
+   "detalle": "Marshall (shoulder) is questionable for Saturday's game against the Suns."
+  },
+  {
+   "jugador": "Kyrie Irving",
+   "estado": "Out",
+   "detalle": "Irving (knee) has been ruled out for Saturday's game against the Suns."
   },
   {
    "jugador": "Jett Howard",
    "estado": "Out",
    "detalle": "Howard (knee) has been ruled out for Wednesday's game against the Kings."
-  },
-  {
-   "jugador": "Kyrie Irving",
-   "estado": "Out",
-   "detalle": "Head coach Dusty May said Monday that Irving (knee) won't play in either leg of Dallas' upcoming back-to-back set Tuesday and Wednesday, Chr"
   },
   {
    "jugador": "Dereck Lively II",
@@ -368,11 +368,6 @@
    "jugador": "Bennedict Mathurin",
    "estado": "Out",
    "detalle": "Mathurin (foot) is questionable for Saturday's game against the Nets."
-  },
-  {
-   "jugador": "Zion Williamson",
-   "estado": "Day-To-Day",
-   "detalle": "Williamson (personal) has been ruled out for Wednesday's game against Oklahoma City, according to the Pelicans."
   }
  ],
  "New York Knicks": [
@@ -475,6 +470,11 @@
  ],
  "Phoenix Suns": [
   {
+   "jugador": "Collin Gillespie",
+   "estado": "Out",
+   "detalle": "Gillespie (ankle) is questionable for Saturday's game against the Mavericks."
+  },
+  {
    "jugador": "Dillon Brooks",
    "estado": "Out",
    "detalle": "Brooks remains week-to-week in his recovery from a left knee strain, Hayden Cilley of ClutchPoints.com reports."
@@ -483,11 +483,6 @@
    "jugador": "Koa Peat",
    "estado": "Out",
    "detalle": "Peat (ankle) remains week-to-week in his recover from a left ankle boney edema, Hayden Cilley of ClutchPoints.com reports."
-  },
-  {
-   "jugador": "Collin Gillespie",
-   "estado": "Out",
-   "detalle": "Gillespie (ankle) won't suit up for Wednesday's game versus the Pacers, Dustin Dopirak of The Indianapolis Star reports."
   },
   {
    "jugador": "Mark Williams",
@@ -579,6 +574,16 @@
   }
  ],
  "Utah Jazz": [
+  {
+   "jugador": "Lauri Markkanen",
+   "estado": "Day-To-Day",
+   "detalle": "Markkanen (calf) is listed as questionable for Saturday's game versus Indiana."
+  },
+  {
+   "jugador": "Jusuf Nurkic",
+   "estado": "Day-To-Day",
+   "detalle": "Nurkic is questionable for Saturday's game against the Pacers due to a right foot injury."
+  },
   {
    "jugador": "Josh Green",
    "estado": "Out",
