@@ -139940,8 +139940,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-0 · 2",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -139967,8 +139967,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-0 · 2",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -139995,7 +139995,7 @@
     "linea": 26.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-0 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -140022,7 +140022,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-0 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -140049,7 +140049,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-0 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -140076,7 +140076,7 @@
     "linea": 21.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-0 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -140103,7 +140103,7 @@
     "linea": 27.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-0 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -140129,8 +140129,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-1 · 3",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -140157,7 +140157,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -140184,7 +140184,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -140211,7 +140211,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -140238,7 +140238,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -140265,7 +140265,7 @@
     "linea": 22.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -140291,8 +140291,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-1 · 3",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -140318,8 +140318,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "1-0 · 1",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -140346,7 +140346,7 @@
     "linea": 24.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -140372,8 +140372,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-0 · 1",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -140400,7 +140400,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -140423,8 +140423,8 @@
     "tipo": "resultado",
     "res": "1X"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-0",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -140451,7 +140451,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -140478,7 +140478,7 @@
     "linea": 23.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -143615,8 +143615,8 @@
     "tipo": "btts",
     "si": true
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-1",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -143697,7 +143697,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-0 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -146241,7 +146241,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-0 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -146268,7 +146268,7 @@
     "linea": 23.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -146295,7 +146295,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-1 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -151049,8 +151049,8 @@
     "tipo": "resultado",
     "res": "X2"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "1-0",
    "origen": "En vivo",
    "fp": "M",
    "vr": "d68d4918"
@@ -161368,6 +161368,114 @@
     "ambito": "total",
     "op": "under",
     "linea": 3.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo",
+   "fp": null,
+   "vr": "d68d4918"
+  },
+  {
+   "creado": "2026-12-26 16:47",
+   "match_id": "E1_20261229_Burnley_Lincoln",
+   "fecha": "2026-12-29",
+   "partido": "Burnley vs Lincoln",
+   "local": "Burnley",
+   "visitante": "Lincoln",
+   "liga": "Championship",
+   "mercado": "Menos de 3.5 goles",
+   "familia": "Tendencias",
+   "nivel": "Alta",
+   "prob": 0.683,
+   "cuota_justa": 1.46,
+   "cuota_min": 1.55,
+   "spec": {
+    "tipo": "total",
+    "stat": "goles",
+    "ambito": "total",
+    "op": "under",
+    "linea": 3.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo",
+   "fp": null,
+   "vr": "d68d4918"
+  },
+  {
+   "creado": "2026-12-26 16:47",
+   "match_id": "E1_20261229_Middlesbrough_Bolton",
+   "fecha": "2026-12-29",
+   "partido": "Middlesbrough vs Bolton",
+   "local": "Middlesbrough",
+   "visitante": "Bolton",
+   "liga": "Championship",
+   "mercado": "Corners: más de 8.5 (total)",
+   "familia": "Tendencias",
+   "nivel": "Alta",
+   "prob": 0.732,
+   "cuota_justa": 1.37,
+   "cuota_min": 1.44,
+   "spec": {
+    "tipo": "total",
+    "stat": "corners",
+    "ambito": "total",
+    "op": "over",
+    "linea": 8.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo",
+   "fp": null,
+   "vr": "d68d4918"
+  },
+  {
+   "creado": "2026-12-26 16:47",
+   "match_id": "E1_20261229_Middlesbrough_Bolton",
+   "fecha": "2026-12-29",
+   "partido": "Middlesbrough vs Bolton",
+   "local": "Middlesbrough",
+   "visitante": "Bolton",
+   "liga": "Championship",
+   "mercado": "Middlesbrough: más de 5.5 corners",
+   "familia": "Corners",
+   "nivel": "Media",
+   "prob": 0.634,
+   "cuota_justa": 1.58,
+   "cuota_min": 1.68,
+   "spec": {
+    "tipo": "total",
+    "stat": "corners",
+    "ambito": "local",
+    "op": "over",
+    "linea": 5.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo",
+   "fp": "P",
+   "vr": "d68d4918"
+  },
+  {
+   "creado": "2026-12-26 16:47",
+   "match_id": "E1_20270101_Middlesbrough_Preston",
+   "fecha": "2027-01-01",
+   "partido": "Middlesbrough vs Preston",
+   "local": "Middlesbrough",
+   "visitante": "Preston",
+   "liga": "Championship",
+   "mercado": "Corners: más de 8.5 (total)",
+   "familia": "Tendencias",
+   "nivel": "Alta",
+   "prob": 0.766,
+   "cuota_justa": 1.31,
+   "cuota_min": 1.38,
+   "spec": {
+    "tipo": "total",
+    "stat": "corners",
+    "ambito": "total",
+    "op": "over",
+    "linea": 8.5
    },
    "resultado": null,
    "detalle": "",

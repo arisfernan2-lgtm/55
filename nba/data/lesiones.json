@@ -34,7 +34,7 @@
  "Boston Celtics": [
   {
    "jugador": "Amari Williams",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Williams (teeth) is out for Friday's game against the Heat, Bobby Krivitsky of Forbes.com reports."
   }
  ],
@@ -141,7 +141,7 @@
  "Denver Nuggets": [
   {
    "jugador": "Rui Hachimura",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Hachimura (illness) has been ruled out for Friday's game against the Warriors."
   },
   {
@@ -202,7 +202,7 @@
  "Houston Rockets": [
   {
    "jugador": "Jabari Smith Jr.",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Smith (ankle) has been ruled out for Wednesday's game against the 76ers, Varun Shankar of the Houston Chronicle reports."
   }
  ],
@@ -248,7 +248,7 @@
  "Los Angeles Lakers": [
   {
    "jugador": "Luka Doncic",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Doncic (quadriceps) has been ruled out for Friday's game against the 76ers."
   }
  ],
@@ -287,7 +287,7 @@
  "Milwaukee Bucks": [
   {
    "jugador": "Nate Ament",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Ament (back) has been ruled out for Wednesday's meeting with Minnesota, Cameron Ezeir of CBS 58 News reports."
   },
   {
@@ -494,14 +494,14 @@
  ],
  "Sacramento Kings": [
   {
+   "jugador": "Leaky Black",
+   "estado": "Day-To-Day",
+   "detalle": "Black (ankle) is listed as out for Wednesday's game against Dallas."
+  },
+  {
    "jugador": "Keegan Murray",
    "estado": "Out",
    "detalle": "Murray will miss at least one more week as he continues to recover from a left ankle injury, Sean Cunningham of Fox 40 Sacramento reports."
-  },
-  {
-   "jugador": "Leaky Black",
-   "estado": "Out",
-   "detalle": "Black (ankle) is listed as out for Wednesday's game against Dallas."
   },
   {
    "jugador": "Ben Simmons",

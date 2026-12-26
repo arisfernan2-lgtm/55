@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-26 09:33",
+ "generado": "2026-12-26 16:47",
  "fecha_colombia": "2026-12-26",
  "n_picks": 3,
  "picks": [
@@ -11,7 +11,7 @@
    "mercado": "Menos de 3.5 goles",
    "familia": "Tendencias",
    "nivel": "Alta",
-   "prob": 0.827,
+   "prob": 0.828,
    "cuota_min": 1.27,
    "cuota_justa": 1.21,
    "cuota_mercado": null,
@@ -53,7 +53,7 @@
   }
  ],
  "descartados": {
-  "prob o nivel insuficiente": 116
+  "prob o nivel insuficiente": 105
  },
  "criterios": {
   "max": 3,
