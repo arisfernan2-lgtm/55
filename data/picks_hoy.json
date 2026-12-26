@@ -1,9 +1,60 @@
 {
- "generado": "2026-12-26 00:39",
- "fecha_colombia": "2026-12-25",
- "n_picks": 0,
- "picks": [],
- "descartados": {},
+ "generado": "2026-12-26 09:33",
+ "fecha_colombia": "2026-12-26",
+ "n_picks": 3,
+ "picks": [
+  {
+   "partido": "Stoke vs Wrexham",
+   "liga": "Championship",
+   "fecha": "2026-12-26",
+   "hora_utc": "15:00",
+   "mercado": "Menos de 3.5 goles",
+   "familia": "Tendencias",
+   "nivel": "Alta",
+   "prob": 0.827,
+   "cuota_min": 1.27,
+   "cuota_justa": 1.21,
+   "cuota_mercado": null,
+   "ev_pct": null,
+   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
+   "stake_pct": 2.0
+  },
+  {
+   "partido": "Falkirk vs Dundee United",
+   "liga": "Scottish Premiership",
+   "fecha": "2026-12-26",
+   "hora_utc": "15:00",
+   "mercado": "Más de 1.5 goles",
+   "familia": "Tendencias",
+   "nivel": "Alta",
+   "prob": 0.826,
+   "cuota_min": 1.27,
+   "cuota_justa": 1.21,
+   "cuota_mercado": null,
+   "ev_pct": null,
+   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
+   "stake_pct": 2.0
+  },
+  {
+   "partido": "Celtic vs Motherwell",
+   "liga": "Scottish Premiership",
+   "fecha": "2026-12-26",
+   "hora_utc": "15:00",
+   "mercado": "Gana Celtic",
+   "familia": "Resultado",
+   "nivel": "Alta",
+   "prob": 0.822,
+   "cuota_min": 1.28,
+   "cuota_justa": 1.22,
+   "cuota_mercado": null,
+   "ev_pct": null,
+   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
+   "stake_pct": 2.0
+  }
+ ],
+ "descartados": {
+  "prob o nivel insuficiente": 116
+ },
  "criterios": {
   "max": 3,
   "prob_min": 0.7,
@@ -24,5 +75,5 @@
   "tope_diario_pct": 6.0,
   "max_por_liga": 2
  },
- "mensaje": "Hoy no hay picks buenos. No apostar también es una decisión."
+ "mensaje": "Picks de hoy:\n• Stoke vs Wrexham (Championship · 15:00 UTC)\n  Menos de 3.5 goles · 83% · cuota mínima 1.27 (compárala con tu casa)\n• Falkirk vs Dundee United (Scottish Premiership · 15:00 UTC)\n  Más de 1.5 goles · 83% · cuota mínima 1.27 (compárala con tu casa)\n• Celtic vs Motherwell (Scottish Premiership · 15:00 UTC)\n  Gana Celtic · 82% · cuota mínima 1.28 (compárala con tu casa)\nStake sugerido 2.0% de tu banca por pick (tope del día 6.0% en total). Es una probabilidad, no una garantía."
 }

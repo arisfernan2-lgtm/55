@@ -1,19 +1,5 @@
 {
- "generado": "2026-12-26 00:39 UTC",
+ "generado": "2026-12-26 09:33 UTC",
  "aviso": "Paper trading: el modelo NBA aún no demostró ventaja. Máx. 1% de banca por pick.",
- "picks": [
-  {
-   "mercado": "Ganador",
-   "seleccion": "Golden State Warriors",
-   "linea": null,
-   "prob_modelo": 0.4208,
-   "prob_mercado": 0.367,
-   "cuota": 2.83,
-   "edge": 0.0538,
-   "ev_pct": 19.1,
-   "partido": "Golden State Warriors vs Denver Nuggets",
-   "inicio": "2026-12-26T03:30Z",
-   "stake_pct": 1.0
-  }
- ]
+ "picks": []
 }

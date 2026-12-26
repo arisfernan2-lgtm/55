@@ -15214,27 +15214,27 @@
   "fecha": "2026-12-25T22:00Z",
   "local": "Los Angeles Lakers",
   "visita": "Philadelphia 76ers",
-  "pl": null,
-  "pv": null,
-  "final": false
+  "pl": 104,
+  "pv": 126,
+  "final": true
  },
  {
   "id": "401909100",
   "fecha": "2026-12-26T01:00Z",
   "local": "Minnesota Timberwolves",
   "visita": "Oklahoma City Thunder",
-  "pl": null,
-  "pv": null,
-  "final": false
+  "pl": 107,
+  "pv": 114,
+  "final": true
  },
  {
   "id": "401909101",
   "fecha": "2026-12-26T03:30Z",
   "local": "Golden State Warriors",
   "visita": "Denver Nuggets",
-  "pl": null,
-  "pv": null,
-  "final": false
+  "pl": 108,
+  "pv": 116,
+  "final": true
  },
  {
   "id": "401910187",

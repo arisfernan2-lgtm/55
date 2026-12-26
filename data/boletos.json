@@ -161320,6 +161320,60 @@
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
+  },
+  {
+   "creado": "2026-12-26 09:33",
+   "match_id": "E1_20270101_West Brom_Stoke",
+   "fecha": "2027-01-01",
+   "partido": "West Brom vs Stoke",
+   "local": "West Brom",
+   "visitante": "Stoke",
+   "liga": "Championship",
+   "mercado": "Corners: más de 8.5 (total)",
+   "familia": "Tendencias",
+   "nivel": "Alta",
+   "prob": 0.682,
+   "cuota_justa": 1.47,
+   "cuota_min": 1.56,
+   "spec": {
+    "tipo": "total",
+    "stat": "corners",
+    "ambito": "total",
+    "op": "over",
+    "linea": 8.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo",
+   "fp": null,
+   "vr": "d68d4918"
+  },
+  {
+   "creado": "2026-12-26 09:33",
+   "match_id": "F1_20270102_Brest_Marseille",
+   "fecha": "2027-01-02",
+   "partido": "Brest vs Marseille",
+   "local": "Brest",
+   "visitante": "Marseille",
+   "liga": "Ligue 1",
+   "mercado": "Menos de 3.5 goles",
+   "familia": "Tendencias",
+   "nivel": "Media",
+   "prob": 0.601,
+   "cuota_justa": 1.66,
+   "cuota_min": 1.78,
+   "spec": {
+    "tipo": "total",
+    "stat": "goles",
+    "ambito": "total",
+    "op": "under",
+    "linea": 3.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo",
+   "fp": null,
+   "vr": "d68d4918"
   }
  ],
  "recon_hecho": [

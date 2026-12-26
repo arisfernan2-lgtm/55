@@ -184,16 +184,6 @@
    "detalle": "Melton (knee) has been ruled out for Friday's game against Denver."
   },
   {
-   "jugador": "Draymond Green",
-   "estado": "Out",
-   "detalle": "Green (abdomen) is probable for Friday's game against the Nuggets."
-  },
-  {
-   "jugador": "Stephen Curry",
-   "estado": "Day-To-Day",
-   "detalle": "Curry (elbow) is questionable for Friday's game against Denver."
-  },
-  {
    "jugador": "Moses Moody",
    "estado": "Out",
    "detalle": "Moody (knee) participated in parts of Wednesday's practice and will continue to increase his on-court workload during practice in the coming"
@@ -218,11 +208,6 @@
  ],
  "Indiana Pacers": [
   {
-   "jugador": "Braden Smith",
-   "estado": "Day-To-Day",
-   "detalle": "Smith (illness) is listed as questionable for Wednesday's game against the Suns."
-  },
-  {
    "jugador": "Tyrese Haliburton",
    "estado": "Out",
    "detalle": "Haliburton (hamstring) will be re-evaluated in approximately three weeks, Tony East of Forbes.com reports."
@@ -240,19 +225,14 @@
  ],
  "LA Clippers": [
   {
-   "jugador": "Isaiah Jackson",
-   "estado": "Day-To-Day",
-   "detalle": "Jackson (illness) has been ruled out for Wednesday's game against the Warriors, NBA writer Justin Russo reports."
-  },
-  {
-   "jugador": "Keaton Wagler",
-   "estado": "Day-To-Day",
-   "detalle": "Head coach Tyronn Lue said that Wagler is day-to-day due to groin soreness, Tomer Azarly of ClutchPoints.com reports."
-  },
-  {
    "jugador": "Darius Garland",
-   "estado": "Day-To-Day",
-   "detalle": "Garland (ankle) appeared to tweak his ankle during Wednesday's 114-109 win over the Warriors, Farbod Esnaashari of SI.com reports."
+   "estado": "Out",
+   "detalle": "Garland (ankle) is listed as out for Saturday's game versus Memphis."
+  },
+  {
+   "jugador": "Isaiah Jackson",
+   "estado": "Out",
+   "detalle": "Jackson (illness) has been ruled out for Saturday's game against the Grizzlies."
   },
   {
    "jugador": "Bradley Beal",
@@ -276,7 +256,7 @@
   {
    "jugador": "Quinten Post",
    "estado": "Out",
-   "detalle": "Post (ankle) has been ruled out for Wednesday's game against the Raptors."
+   "detalle": "Post (ankle) is listed as out for Saturday's game versus the Clippers."
   },
   {
    "jugador": "Karim Lopez",
@@ -334,17 +314,22 @@
  "Minnesota Timberwolves": [
   {
    "jugador": "Jonathan Kuminga",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Kuminga (foot/heel) has been ruled out for Friday's game against the Thunder."
   },
   {
+   "jugador": "Jaylen Clark",
+   "estado": "Day-To-Day",
+   "detalle": "Clark (hamstring) won't return to Friday's game versus the Thunder. He finished with three points (1-6 FG, 1-5 3Pt), two rebounds, two assis"
+  },
+  {
    "jugador": "Terrence Shannon Jr.",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Shannon (wrist) has been ruled out for Friday's game against Oklahoma City."
   },
   {
    "jugador": "Bones Hyland",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Hyland (right ankle sprain) is out for Friday's game against the Thunder."
   },
   {

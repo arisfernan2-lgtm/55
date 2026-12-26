@@ -334,5 +334,41 @@
   "prob": 0.774,
   "cuota_min": 1.36,
   "stake_pct": 2.0
+ },
+ {
+  "dia": "2026-12-26",
+  "partido": "Stoke vs Wrexham",
+  "liga": "Championship",
+  "fecha": "2026-12-26",
+  "mercado": "Menos de 3.5 goles",
+  "familia": "Tendencias",
+  "nivel": "Alta",
+  "prob": 0.827,
+  "cuota_min": 1.27,
+  "stake_pct": 2.0
+ },
+ {
+  "dia": "2026-12-26",
+  "partido": "Falkirk vs Dundee United",
+  "liga": "Scottish Premiership",
+  "fecha": "2026-12-26",
+  "mercado": "Más de 1.5 goles",
+  "familia": "Tendencias",
+  "nivel": "Alta",
+  "prob": 0.826,
+  "cuota_min": 1.27,
+  "stake_pct": 2.0
+ },
+ {
+  "dia": "2026-12-26",
+  "partido": "Celtic vs Motherwell",
+  "liga": "Scottish Premiership",
+  "fecha": "2026-12-26",
+  "mercado": "Gana Celtic",
+  "familia": "Resultado",
+  "nivel": "Alta",
+  "prob": 0.822,
+  "cuota_min": 1.28,
+  "stake_pct": 2.0
  }
 ]

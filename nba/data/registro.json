@@ -235,7 +235,7 @@
   "cuota": 1.93,
   "ev_pct": 22.5,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 0
  },
  {
   "id": "401909098|Hándicap|Boston Celtics",
@@ -269,7 +269,7 @@
   "cuota": 1.87,
   "ev_pct": 11.3,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 1
  },
  {
   "id": "401909098|Ganador|Boston Celtics",
@@ -303,7 +303,7 @@
   "cuota": 2.96,
   "ev_pct": 12.9,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 1
  },
  {
   "id": "401909101|Total|Menos",
@@ -320,7 +320,7 @@
   "cuota": 2.01,
   "ev_pct": 12.5,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 1
  },
  {
   "id": "401909101|Ganador|Golden State Warriors",
@@ -337,7 +337,7 @@
   "cuota": 2.83,
   "ev_pct": 19.1,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 0
  },
  {
   "id": "401909099|Total|Más",
@@ -354,6 +354,6 @@
   "cuota": 1.94,
   "ev_pct": 4.8,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 1
  }
 ]
