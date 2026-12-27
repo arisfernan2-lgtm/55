@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-27 09:55",
+ "generado": "2026-12-27 17:03",
  "fecha_colombia": "2026-12-27",
  "n_picks": 3,
  "picks": [
@@ -53,7 +53,7 @@
   }
  ],
  "descartados": {
-  "prob o nivel insuficiente": 70
+  "prob o nivel insuficiente": 66
  },
  "criterios": {
   "max": 3,

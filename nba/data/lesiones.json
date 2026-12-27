@@ -47,6 +47,11 @@
  ],
  "Charlotte Hornets": [
   {
+   "jugador": "Coby White",
+   "estado": "Out",
+   "detalle": "White (groin) will be re-evaluated after Sunday's game at Miami, Owen Watterson of Buzz City Breakdown reports."
+  },
+  {
    "jugador": "Moussa Diabate",
    "estado": "Day-To-Day",
    "detalle": "Diabate (concussion) has been ruled out for Saturday's game against the Hawks."
@@ -55,11 +60,6 @@
    "jugador": "Grayson Allen",
    "estado": "Day-To-Day",
    "detalle": "Allen (knee) has been ruled out for Saturday's game at Atlanta."
-  },
-  {
-   "jugador": "Coby White",
-   "estado": "Day-To-Day",
-   "detalle": "White (groin) will be re-evaluated after Sunday's game at Miami, Owen Watterson of Buzz City Breakdown reports."
   },
   {
    "jugador": "Kon Knueppel",
@@ -120,6 +120,11 @@
  ],
  "Denver Nuggets": [
   {
+   "jugador": "Spencer Jones",
+   "estado": "Out",
+   "detalle": "Jones (thumb) has been ruled out for Sunday's game against Indiana."
+  },
+  {
    "jugador": "Trevon Brazile",
    "estado": "Out",
    "detalle": "Brazile (thumb) is out for Sunday's game against the Pacers."
@@ -128,11 +133,6 @@
    "jugador": "Rui Hachimura",
    "estado": "Day-To-Day",
    "detalle": "Hachimura (illness) is listed as doubtful for Sunday's game against the Pacers."
-  },
-  {
-   "jugador": "Spencer Jones",
-   "estado": "Out",
-   "detalle": "Jones (thumb) has been ruled out for Friday's game against Golden State."
   },
   {
    "jugador": "DeMar DeRozan",
@@ -294,11 +294,6 @@
    "jugador": "Ousmane Dieng",
    "estado": "Out",
    "detalle": "Dieng (finger) won't play in Sunday's game against the Magic."
-  },
-  {
-   "jugador": "Kel'el Ware",
-   "estado": "Day-To-Day",
-   "detalle": "Ware (hamstring) is listed as questionable for Sunday's game against the Magic."
   },
   {
    "jugador": "Jaime Jaquez Jr.",
@@ -569,7 +564,7 @@
  "Utah Jazz": [
   {
    "jugador": "Jusuf Nurkic",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Nurkic (foot) has been ruled out for Saturday's game against the Pacers."
   },
   {
