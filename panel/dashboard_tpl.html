@@ -1029,13 +1029,15 @@ function picksHistHTML(){
   return '<div class="card" style="margin-bottom:14px"><h3 style="margin:0 0 6px">Picks que recomendó el sistema y cómo les fue</h3><p style="color:var(--muted);font-size:12.5px;margin:0 0 8px">'+
     (cerr?('Cerrados: <b>'+r.ok+' de '+cerr+'</b> ('+Math.round(100*r.ok/cerr)+'%). '):'Aún no hay picks cerrados. ')+r.pend+' pendientes. Los de remates, faltas y tarjetas se cierran 2-5 días después, cuando la fuente publica esas estadísticas; los de goles y resultado, al terminar el partido. Muestra pequeña: no saques conclusiones con pocos picks.</p>'+
     '<div class="tablewrap"><table><thead><tr><th>Día</th><th>Partido</th><th>Pick</th><th class="n">Prob.</th><th>Resultado</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>'}
+var RESUMEN=null;try{fetch('resumen_diario.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.texto){RESUMEN=j;if(typeof TAB!=='undefined'&&TAB==='picks')render()}}).catch(function(){})}catch(e){}
+function resumenHTML(){if(!RESUMEN)return '';return '<div class="det" style="border:1px solid rgba(139,148,158,.3);border-radius:10px;padding:10px 14px;margin:0 0 12px"><b>Resumen del día</b> <span style="color:var(--muted);font-size:11.5px">('+esc(RESUMEN.origen)+')</span><div style="white-space:pre-line;font-size:13px;margin-top:6px">'+esc(RESUMEN.texto)+'</div></div>'}
 function viewPicks(){
-  var A=pkAll();if(!A.length)return picksHistHTML()+'<div class="empty">No hay consejos en este archivo todavía.</div>';
+  var A=pkAll();if(!A.length)return resumenHTML()+picksHistHTML()+'<div class="empty">No hay consejos en este archivo todavía.</div>';
   var ligas=uniq(A.map(function(r){return r.m.liga})),dias=uniq(A.map(function(r){return r.m.fecha})),mers=uniq(A.map(function(r){return pkMer(r.x)}));
   var list=A.filter(function(r){return r.x.prob*100>=PK.min&&(!PK.liga||r.m.liga===PK.liga)&&(!PK.dia||r.m.fecha===PK.dia)&&(!PK.mer||pkMer(r.x)===PK.mer)});
   list.sort(function(a,b){return b.x.prob-a.x.prob});
   var sel=function(id,val,ops,all){return '<select data-pk="'+id+'" aria-label="'+all+'"><option value="">'+all+'</option>'+ops.map(function(o){return '<option value="'+esc(o[0])+'"'+(String(o[0])===String(val)?" selected":"")+'>'+esc(o[1])+'</option>'}).join("")+'</select>'};
-  var h=picksHistHTML()+'<div class="filters">'+sel("dia",PK.dia,dias.map(function(d){return [d,d]}),"Todos los días")+sel("liga",PK.liga,ligas.map(function(d){return [d,d]}),"Todas las ligas")+
+  var h=resumenHTML()+picksHistHTML()+'<div class="filters">'+sel("dia",PK.dia,dias.map(function(d){return [d,d]}),"Todos los días")+sel("liga",PK.liga,ligas.map(function(d){return [d,d]}),"Todas las ligas")+
     sel("mer",PK.mer,mers.map(function(d){return [d,PK_MER[d]||d]}),"Todos los mercados")+
     '<select data-pk="min" aria-label="Puntaje mínimo">'+[60,65,70,75,80,85].map(function(v){return '<option value="'+v+'"'+(v===PK.min?" selected":"")+'>Puntaje ≥ '+v+'</option>'}).join("")+'</select></div>';
   h+='<p style="color:var(--muted);font-size:12.5px;max-width:78ch;margin:8px 0">El <b>puntaje</b> es la probabilidad que le da el modelo. Los chips muestran cuántos de los últimos partidos pasaron la línea (L8 = últimos 8 en esa sede; L5 = últimos 5) y lo que el rival permite. El EV solo aparece donde hay cuota de mercado real (1X2 y Over/Under 2.5).</p>';

@@ -54,6 +54,14 @@ jobs:
           API_KEY_ODDS: ${{ (github.event.schedule == '0 11 * * *' || inputs.con_odds) && secrets.API_KEY_ODDS || '' }}
         run: python nba/run.py --datos nba/data --salida site/nba/index.html
 
+      - name: Resumen diario (plantilla; con Gemini y Discord si hay claves)
+        continue-on-error: true   # si falla, el panel sale igual
+        timeout-minutes: 5
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python resumen/resumen_diario.py
+
       - name: Guardar registro, CLV y cachés en el repo
         if: always()
         run: |
