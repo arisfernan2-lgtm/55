@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-26 16:47",
- "n_consejos": 6397,
- "n_alertas": 4,
- "estado": "4 tipos de alerta",
+ "generado": "2026-12-27 09:55",
+ "n_consejos": 6569,
+ "n_alertas": 5,
+ "estado": "5 tipos de alerta",
  "alertas": [
   {
    "tipo": "jugado_sin_liquidar",
@@ -30,6 +30,17 @@
     "UCL_20261209_PSV Eindhoven_Ath Madrid (2026-12-09)",
     "SEL_20261209_Peru_Panama (2026-12-09)",
     "UEL_20261210_Omonia_Celtic (2026-12-10)"
+   ]
+  },
+  {
+   "tipo": "cambio_brusco_de_acierto",
+   "gravedad": "media",
+   "detalle": "El acierto de la liga cambió mucho de una semana a otra (puede ser azar con pocos partidos, o un dato malo).",
+   "n": 3,
+   "ejemplos": [
+    "Scottish Premiership: 71% → 86% (34 vs 14 cerrados)",
+    "Super League (Grecia): 75% → 54% (55 vs 37 cerrados)",
+    "Süper Lig (Turquía): 65% → 82% (68 vs 28 cerrados)"
    ]
   },
   {

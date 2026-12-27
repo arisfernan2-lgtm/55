@@ -1,45 +1,5 @@
 {
- "generado": "2026-12-26 16:47 UTC",
+ "generado": "2026-12-27 09:56 UTC",
  "aviso": "Paper trading: el modelo NBA aún no demostró ventaja. Máx. 1% de banca por pick.",
- "picks": [
-  {
-   "mercado": "Ganador",
-   "seleccion": "Brooklyn Nets",
-   "linea": null,
-   "prob_modelo": 0.6805,
-   "prob_mercado": 0.5515,
-   "cuota": 1.82,
-   "edge": 0.129,
-   "ev_pct": 23.8,
-   "partido": "Brooklyn Nets vs New Orleans Pelicans",
-   "inicio": "2026-12-26T23:00Z",
-   "stake_pct": 1.0
-  },
-  {
-   "mercado": "Ganador",
-   "seleccion": "LA Clippers",
-   "linea": null,
-   "prob_modelo": 0.2983,
-   "prob_mercado": 0.249,
-   "cuota": 4.1,
-   "edge": 0.0493,
-   "ev_pct": 22.3,
-   "partido": "LA Clippers vs Memphis Grizzlies",
-   "inicio": "2026-12-27T03:30Z",
-   "stake_pct": 1.0
-  },
-  {
-   "mercado": "Ganador",
-   "seleccion": "Orlando Magic",
-   "linea": null,
-   "prob_modelo": 0.7106,
-   "prob_mercado": 0.5968,
-   "cuota": 1.66,
-   "edge": 0.1138,
-   "ev_pct": 18.0,
-   "partido": "Orlando Magic vs Toronto Raptors",
-   "inicio": "2026-12-27T00:00Z",
-   "stake_pct": 1.0
-  }
- ]
+ "picks": []
 }

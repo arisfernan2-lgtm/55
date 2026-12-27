@@ -101,7 +101,8 @@
   "k10": "7/10",
   "k5": "5/5",
   "min": 30.5,
-  "r": null
+  "r": 1,
+  "val": 12
  },
  {
   "id": "401910188|Kingston Flemings|pra",
@@ -115,7 +116,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 30.5,
-  "r": null
+  "r": 1,
+  "val": 21
  },
  {
   "id": "401910190|Mikel Brown Jr.|pra",
@@ -129,7 +131,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 31.5,
-  "r": null
+  "r": 1,
+  "val": 33
  },
  {
   "id": "401909099|Jake LaRavia|pra",
@@ -158,7 +161,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 20.1,
-  "r": null
+  "r": 0,
+  "val": 2
  },
  {
   "id": "401910190|Trey Murphy III|tpm",
@@ -172,7 +176,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 33.6,
-  "r": null
+  "r": 1,
+  "val": 4
  },
  {
   "id": "401910189|Aaron Nesmith|pts",
@@ -186,7 +191,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 30.9,
-  "r": null
+  "r": 1,
+  "val": 18
  },
  {
   "id": "401910189|Aaron Nesmith|pra",
@@ -200,7 +206,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 30.9,
-  "r": null
+  "r": 1,
+  "val": 22
  },
  {
   "id": "401910187|Will Riley|pts",
@@ -214,7 +221,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 22.6,
-  "r": null
+  "r": 1,
+  "val": 24
  },
  {
   "id": "401910192|John Collins|pts",
@@ -228,7 +236,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 26.8,
-  "r": null
+  "r": 0,
+  "val": 0
  },
  {
   "id": "401910192|Ausar Thompson|pra",
@@ -242,7 +251,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 30.2,
-  "r": null
+  "r": 0,
+  "val": 20
  },
  {
   "id": "401910191|Jalen Suggs|pts",
@@ -256,7 +266,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 28.3,
-  "r": null
+  "r": 0,
+  "val": 8
  },
  {
   "id": "401910191|Jamal Shead|pra",
@@ -270,7 +281,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 25.6,
-  "r": null
+  "r": 0,
+  "val": 6
  },
  {
   "id": "401910193|Daniel Gafford|reb",
@@ -284,7 +296,8 @@
   "k10": "8/10",
   "k5": "4/5",
   "min": 28.8,
-  "r": null
+  "r": 1,
+  "val": 7
  },
  {
   "id": "401910193|Daniel Gafford|pra",
@@ -298,7 +311,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 28.8,
-  "r": null
+  "r": 0,
+  "val": 18
  },
  {
   "id": "401910193|Cooper Flagg|pra",
@@ -312,7 +326,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 37.5,
-  "r": null
+  "r": 1,
+  "val": 63
  },
  {
   "id": "401910193|Morez Johnson Jr.|pts",
@@ -326,7 +341,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 22.9,
-  "r": null
+  "r": 1,
+  "val": 8
  },
  {
   "id": "401910193|Devin Booker|pts",
@@ -340,7 +356,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 35.4,
-  "r": null
+  "r": 1,
+  "val": 31
  },
  {
   "id": "401910193|Devin Booker|pra",
@@ -354,7 +371,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 35.4,
-  "r": null
+  "r": 1,
+  "val": 40
  },
  {
   "id": "401910195|Fred VanVleet|reb",
@@ -396,6 +414,342 @@
   "k10": "7/10",
   "k5": "5/5",
   "min": 24.5,
+  "r": null
+ },
+ {
+  "id": "401910198|Josh Hart|pts",
+  "ev": "401910198",
+  "fecha": "2026-12-27",
+  "partido": "Brooklyn Nets @ New York Knicks",
+  "jugador": "Josh Hart",
+  "equipo": "New York Knicks",
+  "met": "pts",
+  "L": 8.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 33.1,
+  "r": null
+ },
+ {
+  "id": "401910202|Dylan Harper|pra",
+  "ev": "401910202",
+  "fecha": "2026-12-28",
+  "partido": "Atlanta Hawks @ San Antonio Spurs",
+  "jugador": "Dylan Harper",
+  "equipo": "San Antonio Spurs",
+  "met": "pra",
+  "L": 26.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 30.6,
+  "r": null
+ },
+ {
+  "id": "401910204|Rudy Gobert|pts",
+  "ev": "401910204",
+  "fecha": "2026-12-28",
+  "partido": "Minnesota Timberwolves @ Golden State Warriors",
+  "jugador": "Rudy Gobert",
+  "equipo": "Minnesota Timberwolves",
+  "met": "pts",
+  "L": 9.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 33.5,
+  "r": null
+ },
+ {
+  "id": "401910204|Rudy Gobert|pra",
+  "ev": "401910204",
+  "fecha": "2026-12-28",
+  "partido": "Minnesota Timberwolves @ Golden State Warriors",
+  "jugador": "Rudy Gobert",
+  "equipo": "Minnesota Timberwolves",
+  "met": "pra",
+  "L": 23.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 33.5,
+  "r": null
+ },
+ {
+  "id": "401910202|Onyeka Okongwu|pts",
+  "ev": "401910202",
+  "fecha": "2026-12-28",
+  "partido": "Atlanta Hawks @ San Antonio Spurs",
+  "jugador": "Onyeka Okongwu",
+  "equipo": "Atlanta Hawks",
+  "met": "pts",
+  "L": 16.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 29.9,
+  "r": null
+ },
+ {
+  "id": "401910202|Kingston Flemings|pra",
+  "ev": "401910202",
+  "fecha": "2026-12-28",
+  "partido": "Atlanta Hawks @ San Antonio Spurs",
+  "jugador": "Kingston Flemings",
+  "equipo": "Atlanta Hawks",
+  "met": "pra",
+  "L": 19.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 31.9,
+  "r": null
+ },
+ {
+  "id": "401910199|Jalen Suggs|pts",
+  "ev": "401910199",
+  "fecha": "2026-12-27",
+  "partido": "Milwaukee Bucks @ Orlando Magic",
+  "jugador": "Jalen Suggs",
+  "equipo": "Orlando Magic",
+  "met": "pts",
+  "L": 11.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 29.3,
+  "r": null
+ },
+ {
+  "id": "401910199|Kel'el Ware|pts",
+  "ev": "401910199",
+  "fecha": "2026-12-27",
+  "partido": "Milwaukee Bucks @ Orlando Magic",
+  "jugador": "Kel'el Ware",
+  "equipo": "Milwaukee Bucks",
+  "met": "pts",
+  "L": 11.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 30.3,
+  "r": null
+ },
+ {
+  "id": "401910199|Kel'el Ware|pra",
+  "ev": "401910199",
+  "fecha": "2026-12-27",
+  "partido": "Milwaukee Bucks @ Orlando Magic",
+  "jugador": "Kel'el Ware",
+  "equipo": "Milwaukee Bucks",
+  "met": "pra",
+  "L": 21.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 30.3,
+  "r": null
+ },
+ {
+  "id": "401910199|AJ Green|reb",
+  "ev": "401910199",
+  "fecha": "2026-12-27",
+  "partido": "Milwaukee Bucks @ Orlando Magic",
+  "jugador": "AJ Green",
+  "equipo": "Milwaukee Bucks",
+  "met": "reb",
+  "L": 1.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 20.8,
+  "r": null
+ },
+ {
+  "id": "401910199|AJ Green|pra",
+  "ev": "401910199",
+  "fecha": "2026-12-27",
+  "partido": "Milwaukee Bucks @ Orlando Magic",
+  "jugador": "AJ Green",
+  "equipo": "Milwaukee Bucks",
+  "met": "pra",
+  "L": 9.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 20.8,
+  "r": null
+ },
+ {
+  "id": "401910198|Julius Randle|reb",
+  "ev": "401910198",
+  "fecha": "2026-12-27",
+  "partido": "Brooklyn Nets @ New York Knicks",
+  "jugador": "Julius Randle",
+  "equipo": "Brooklyn Nets",
+  "met": "reb",
+  "L": 6.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 35.0,
+  "r": null
+ },
+ {
+  "id": "401910198|Mikel Brown Jr.|pts",
+  "ev": "401910198",
+  "fecha": "2026-12-27",
+  "partido": "Brooklyn Nets @ New York Knicks",
+  "jugador": "Mikel Brown Jr.",
+  "equipo": "Brooklyn Nets",
+  "met": "pts",
+  "L": 18.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 31.5,
+  "r": null
+ },
+ {
+  "id": "401910198|Mikel Brown Jr.|tpm",
+  "ev": "401910198",
+  "fecha": "2026-12-27",
+  "partido": "Brooklyn Nets @ New York Knicks",
+  "jugador": "Mikel Brown Jr.",
+  "equipo": "Brooklyn Nets",
+  "met": "tpm",
+  "L": 3.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 31.5,
+  "r": null
+ },
+ {
+  "id": "401910198|Mikel Brown Jr.|pra",
+  "ev": "401910198",
+  "fecha": "2026-12-27",
+  "partido": "Brooklyn Nets @ New York Knicks",
+  "jugador": "Mikel Brown Jr.",
+  "equipo": "Brooklyn Nets",
+  "met": "pra",
+  "L": 23.5,
+  "k10": "8/10",
+  "k5": "4/5",
+  "min": 31.5,
+  "r": null
+ },
+ {
+  "id": "401910206|Austin Reaves|ast",
+  "ev": "401910206",
+  "fecha": "2026-12-28",
+  "partido": "Memphis Grizzlies @ Los Angeles Lakers",
+  "jugador": "Austin Reaves",
+  "equipo": "Los Angeles Lakers",
+  "met": "ast",
+  "L": 5.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 35.9,
+  "r": null
+ },
+ {
+  "id": "401910206|Zach Edey|pts",
+  "ev": "401910206",
+  "fecha": "2026-12-28",
+  "partido": "Memphis Grizzlies @ Los Angeles Lakers",
+  "jugador": "Zach Edey",
+  "equipo": "Memphis Grizzlies",
+  "met": "pts",
+  "L": 8.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 21.4,
+  "r": null
+ },
+ {
+  "id": "401910201|Toumani Camara|pts",
+  "ev": "401910201",
+  "fecha": "2026-12-28",
+  "partido": "Portland Trail Blazers @ Detroit Pistons",
+  "jugador": "Toumani Camara",
+  "equipo": "Portland Trail Blazers",
+  "met": "pts",
+  "L": 15.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 35.8,
+  "r": null
+ },
+ {
+  "id": "401910201|Toumani Camara|pra",
+  "ev": "401910201",
+  "fecha": "2026-12-28",
+  "partido": "Portland Trail Blazers @ Detroit Pistons",
+  "jugador": "Toumani Camara",
+  "equipo": "Portland Trail Blazers",
+  "met": "pra",
+  "L": 21.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 35.8,
+  "r": null
+ },
+ {
+  "id": "401910205|Baba Miller|pts",
+  "ev": "401910205",
+  "fecha": "2026-12-28",
+  "partido": "Philadelphia 76ers @ LA Clippers",
+  "jugador": "Baba Miller",
+  "equipo": "LA Clippers",
+  "met": "pts",
+  "L": 4.5,
+  "k10": "7/10",
+  "k5": "5/5",
+  "min": 20.2,
+  "r": null
+ },
+ {
+  "id": "401910205|Baba Miller|pra",
+  "ev": "401910205",
+  "fecha": "2026-12-28",
+  "partido": "Philadelphia 76ers @ LA Clippers",
+  "jugador": "Baba Miller",
+  "equipo": "LA Clippers",
+  "met": "pra",
+  "L": 9.5,
+  "k10": "8/10",
+  "k5": "5/5",
+  "min": 20.2,
+  "r": null
+ },
+ {
+  "id": "401910203|Aaron Nesmith|tpm",
+  "ev": "401910203",
+  "fecha": "2026-12-28",
+  "partido": "Indiana Pacers @ Denver Nuggets",
+  "jugador": "Aaron Nesmith",
+  "equipo": "Indiana Pacers",
+  "met": "tpm",
+  "L": 2.5,
+  "k10": "7/10",
+  "k5": "5/5",
+  "min": 30.9,
+  "r": null
+ },
+ {
+  "id": "401910196|Will Riley|pts",
+  "ev": "401910196",
+  "fecha": "2026-12-27",
+  "partido": "Washington Wizards @ Cleveland Cavaliers",
+  "jugador": "Will Riley",
+  "equipo": "Washington Wizards",
+  "met": "pts",
+  "L": 5.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 24.7,
+  "r": null
+ },
+ {
+  "id": "401910196|Will Riley|ast",
+  "ev": "401910196",
+  "fecha": "2026-12-27",
+  "partido": "Washington Wizards @ Cleveland Cavaliers",
+  "jugador": "Will Riley",
+  "equipo": "Washington Wizards",
+  "met": "ast",
+  "L": 0.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 24.7,
   "r": null
  }
 ]

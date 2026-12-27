@@ -47,19 +47,19 @@
  ],
  "Charlotte Hornets": [
   {
-   "jugador": "Coby White",
-   "estado": "Out",
-   "detalle": "White (groin) has been ruled out for Saturday's game against the Hawks."
-  },
-  {
    "jugador": "Moussa Diabate",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Diabate (concussion) has been ruled out for Saturday's game against the Hawks."
   },
   {
    "jugador": "Grayson Allen",
    "estado": "Day-To-Day",
-   "detalle": "Allen (knee) is listed as questionable for Saturday's game against the Hawks."
+   "detalle": "Allen (knee) has been ruled out for Saturday's game at Atlanta."
+  },
+  {
+   "jugador": "Coby White",
+   "estado": "Day-To-Day",
+   "detalle": "White (groin) will be re-evaluated after Sunday's game at Miami, Owen Watterson of Buzz City Breakdown reports."
   },
   {
    "jugador": "Kon Knueppel",
@@ -69,24 +69,14 @@
  ],
  "Chicago Bulls": [
   {
-   "jugador": "Caleb Wilson",
-   "estado": "Out",
-   "detalle": "Wilson (hand) is listed as questionable for Saturday's game against Detroit."
-  },
-  {
    "jugador": "Patrick Williams",
    "estado": "Day-To-Day",
-   "detalle": "Williams (hamstring) is listed as questionable for Saturday's game against Detroit."
+   "detalle": "Williams (hamstring) has been ruled out for Saturday's game against Detroit."
   },
   {
    "jugador": "Jalen Smith",
    "estado": "Out",
-   "detalle": "Smith (calf) has been ruled out for Saturday's game against the Pistons."
-  },
-  {
-   "jugador": "Noa Essengue",
-   "estado": "Day-To-Day",
-   "detalle": "Essengue (hip) is questionable for Saturday's game against the Pistons."
+   "detalle": "Smith (calf) will be re-evaluated in one week, K.C. Johnson of Chicago Sports Network reports."
   }
  ],
  "Cleveland Cavaliers": [
@@ -105,17 +95,7 @@
   {
    "jugador": "Tobi Lawal",
    "estado": "Day-To-Day",
-   "detalle": "Lawal (ankle) is questionable for Saturday's game against the Suns."
-  },
-  {
-   "jugador": "Tarik Biberovic",
-   "estado": "Out",
-   "detalle": "Biberovic (heel) is questionable for Saturday's game against Phoenix."
-  },
-  {
-   "jugador": "Naji Marshall",
-   "estado": "Day-To-Day",
-   "detalle": "Marshall (shoulder) is questionable for Saturday's game against the Suns."
+   "detalle": "Lawal (ankle) is out for Saturday's game against the Suns."
   },
   {
    "jugador": "Kyrie Irving",
@@ -140,19 +120,19 @@
  ],
  "Denver Nuggets": [
   {
+   "jugador": "Trevon Brazile",
+   "estado": "Out",
+   "detalle": "Brazile (thumb) is out for Sunday's game against the Pacers."
+  },
+  {
    "jugador": "Rui Hachimura",
    "estado": "Day-To-Day",
-   "detalle": "Hachimura (illness) has been ruled out for Friday's game against the Warriors."
+   "detalle": "Hachimura (illness) is listed as doubtful for Sunday's game against the Pacers."
   },
   {
    "jugador": "Spencer Jones",
    "estado": "Out",
    "detalle": "Jones (thumb) has been ruled out for Friday's game against Golden State."
-  },
-  {
-   "jugador": "Trevon Brazile",
-   "estado": "Out",
-   "detalle": "Brazile (thumb) has been ruled out for Friday's game against Golden State."
   },
   {
    "jugador": "DeMar DeRozan",
@@ -162,14 +142,19 @@
  ],
  "Detroit Pistons": [
   {
-   "jugador": "Jalen Duren",
-   "estado": "Out",
-   "detalle": "Duren (hamstring) has been ruled out for Saturday's game against the Bulls"
+   "jugador": "John Collins",
+   "estado": "Day-To-Day",
+   "detalle": "Collins (ankle) won't return to Saturday's game versus the Bulls, Hunter Patterson of The Athletic reports."
   },
   {
    "jugador": "Cade Cunningham",
    "estado": "Out",
-   "detalle": "Cunningham (knee) will miss at least two more weeks, per Shams Charania of ESPN."
+   "detalle": "Cunningham (knee) has progressed to on-court basketball activity, and his status will be updated in two weeks."
+  },
+  {
+   "jugador": "Jalen Duren",
+   "estado": "Out",
+   "detalle": "Duren (hamstring) has been ruled out for Saturday's game against the Bulls"
   },
   {
    "jugador": "Taurean Prince",
@@ -181,7 +166,12 @@
   {
    "jugador": "De'Anthony Melton",
    "estado": "Out",
-   "detalle": "Melton (knee) has been ruled out for Friday's game against Denver."
+   "detalle": "Melton (knee) has been ruled out for Sunday's game against the Timberwolves."
+  },
+  {
+   "jugador": "Stephen Curry",
+   "estado": "Day-To-Day",
+   "detalle": "Curry is probable for Sunday's game against the Timberwolves due to right elbow injury management."
   },
   {
    "jugador": "Moses Moody",
@@ -203,7 +193,7 @@
   {
    "jugador": "Jabari Smith Jr.",
    "estado": "Day-To-Day",
-   "detalle": "Smith (ankle) has been ruled out for Wednesday's game against the 76ers, Varun Shankar of the Houston Chronicle reports."
+   "detalle": "Smith (ankle) is listed as probable for Sunday's game against the Thunder."
   }
  ],
  "Indiana Pacers": [
@@ -226,7 +216,7 @@
  "LA Clippers": [
   {
    "jugador": "Darius Garland",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Garland (ankle) is listed as out for Saturday's game versus Memphis."
   },
   {
@@ -247,9 +237,14 @@
  ],
  "Los Angeles Lakers": [
   {
+   "jugador": "Cameron Carr",
+   "estado": "Day-To-Day",
+   "detalle": "Carr (hip) is listed as questionable for Sunday's game against the Grizzlies."
+  },
+  {
    "jugador": "Luka Doncic",
    "estado": "Day-To-Day",
-   "detalle": "Doncic (quadriceps) has been ruled out for Friday's game against the 76ers."
+   "detalle": "Doncic (quadriceps) is listed as doubtful for Sunday's game against Memphis."
   }
  ],
  "Memphis Grizzlies": [
@@ -286,24 +281,29 @@
  ],
  "Milwaukee Bucks": [
   {
-   "jugador": "Nate Ament",
-   "estado": "Day-To-Day",
-   "detalle": "Ament (back) has been ruled out for Wednesday's meeting with Minnesota, Cameron Ezeir of CBS 58 News reports."
-  },
-  {
-   "jugador": "Tyler Herro",
+   "jugador": "Kyle Kuzma",
    "estado": "Out",
-   "detalle": "Herro (lumbar spine spasm) is out for Wednesday's game against the Timberwolves."
+   "detalle": "Kuzma (abdomen) has been ruled out for Sunday's game against the Magic."
   },
   {
    "jugador": "Caris LeVert",
    "estado": "Out",
-   "detalle": "LeVert (knee) has been ruled out for Wednesday's game against Minnesota."
+   "detalle": "LeVert (knee) is probable for Sunday's game against Orlando."
+  },
+  {
+   "jugador": "Ousmane Dieng",
+   "estado": "Out",
+   "detalle": "Dieng (finger) won't play in Sunday's game against the Magic."
+  },
+  {
+   "jugador": "Kel'el Ware",
+   "estado": "Day-To-Day",
+   "detalle": "Ware (hamstring) is listed as questionable for Sunday's game against the Magic."
   },
   {
    "jugador": "Jaime Jaquez Jr.",
    "estado": "Out",
-   "detalle": "Jaquez (ankle) is out for Wednesday's game against Minnesota."
+   "detalle": "Jaquez (ankle) has been ruled out for Sunday's game against the Magic."
   },
   {
    "jugador": "Myles Turner",
@@ -313,29 +313,34 @@
  ],
  "Minnesota Timberwolves": [
   {
-   "jugador": "Jonathan Kuminga",
-   "estado": "Day-To-Day",
-   "detalle": "Kuminga (foot/heel) has been ruled out for Friday's game against the Thunder."
-  },
-  {
-   "jugador": "Jaylen Clark",
-   "estado": "Day-To-Day",
-   "detalle": "Clark (hamstring) won't return to Friday's game versus the Thunder. He finished with three points (1-6 FG, 1-5 3Pt), two rebounds, two assis"
-  },
-  {
    "jugador": "Terrence Shannon Jr.",
-   "estado": "Day-To-Day",
-   "detalle": "Shannon (wrist) has been ruled out for Friday's game against Oklahoma City."
+   "estado": "Out",
+   "detalle": "Shannon (wrist) is listed as out for Sunday's game against the Warriors."
   },
   {
    "jugador": "Bones Hyland",
+   "estado": "Out",
+   "detalle": "Hyland (ankle) is listed as out for Sunday's game versus Golden State."
+  },
+  {
+   "jugador": "Donte DiVincenzo",
+   "estado": "Out",
+   "detalle": "DiVincenzo (Achilles) has been ruled out for Sunday's game against the Warriors."
+  },
+  {
+   "jugador": "Jonathan Kuminga",
    "estado": "Day-To-Day",
-   "detalle": "Hyland (right ankle sprain) is out for Friday's game against the Thunder."
+   "detalle": "Kuminga (foot) is questionable for Sunday's game against Golden State."
+  },
+  {
+   "jugador": "Jaylen Clark",
+   "estado": "Out",
+   "detalle": "Clark (hamstring) has been ruled out for Sunday's game against the Warriors."
   },
   {
    "jugador": "Joan Beringer",
    "estado": "Out",
-   "detalle": "Beringer (knee) has been ruled out for Friday's game against Oklahoma City."
+   "detalle": "Beringer (knee) has been ruled out for Sunday's game against the Warriors."
   },
   {
    "jugador": "Anthony Edwards",
@@ -343,40 +348,43 @@
    "detalle": "Edwards (knee) is aiming for a mid-to-late January return, Shams Charania of ESPN reports."
   }
  ],
- "New Orleans Pelicans": [
-  {
-   "jugador": "Karlo Matkovic",
-   "estado": "Out",
-   "detalle": "Matkovic (Achilles) is listed as questionable for Saturday's game against Brooklyn."
-  },
-  {
-   "jugador": "Bennedict Mathurin",
-   "estado": "Out",
-   "detalle": "Mathurin (foot) is questionable for Saturday's game against the Nets."
-  }
- ],
  "New York Knicks": [
   {
-   "jugador": "Miles McBride",
+   "jugador": "Mohamed Diawara",
    "estado": "Out",
-   "detalle": "McBride (groin) won't play in Friday's game against the Spurs."
+   "detalle": "Diawara (calf) has been ruled out for Sunday's game against the Nets."
   },
   {
    "jugador": "Landry Shamet",
    "estado": "Out",
-   "detalle": "Shamet (calf) won't play Friday against the Spurs."
+   "detalle": "Shamet (calf) is listed as questionable for Sunday's game against the Nets."
   },
   {
-   "jugador": "Mohamed Diawara",
+   "jugador": "Miles McBride",
    "estado": "Out",
-   "detalle": "Diawara (calf) will miss at least one week, Kristian Winfield of the New York Daily News reports."
+   "detalle": "McBride (groin) has been ruled out for Sunday's game against Brooklyn."
   }
  ],
  "Oklahoma City Thunder": [
   {
+   "jugador": "Isaiah Hartenstein",
+   "estado": "Out",
+   "detalle": "Hartenstein (back) has been ruled out for Sunday's game against the Rockets."
+  },
+  {
    "jugador": "Jaylin Williams",
    "estado": "Out",
-   "detalle": "Williams (illness) is out for Friday's game against the Timberwolves, per Clemente Almanza of USA Today."
+   "detalle": "Williams (illness) won't play in Sunday's game against the Rockets."
+  },
+  {
+   "jugador": "Alex Caruso",
+   "estado": "Out",
+   "detalle": "Caruso is out for Sunday's game against the Rockets due to left ankle soreness."
+  },
+  {
+   "jugador": "Shai Gilgeous-Alexander",
+   "estado": "Out",
+   "detalle": "Gilgeous-Alexander (ankle) has been ruled out for Sunday's game against the Rockets."
   },
   {
    "jugador": "Ajay Mitchell",
@@ -408,7 +416,12 @@
   {
    "jugador": "Jase Richardson",
    "estado": "Day-To-Day",
-   "detalle": "Richardson (concussion) is questionable for Saturday's game against the Raptors."
+   "detalle": "Richardson (concussion) has been ruled out for Saturday's game against Toronto."
+  },
+  {
+   "jugador": "Kevin Porter Jr.",
+   "estado": "Day-To-Day",
+   "detalle": "Porter (hip) won't return to Saturday's game against Toronto."
   },
   {
    "jugador": "Franz Wagner",
@@ -445,7 +458,7 @@
   {
    "jugador": "Joel Embiid",
    "estado": "Out",
-   "detalle": "Embiid (ankle) has been ruled out for Friday's game against the Lakers, per the official NBA injury report."
+   "detalle": "Embiid (ankle) is listed as questionable for Sunday's game versus the Clippers."
   },
   {
    "jugador": "Ariel Hukporti",
@@ -454,11 +467,6 @@
   }
  ],
  "Phoenix Suns": [
-  {
-   "jugador": "Collin Gillespie",
-   "estado": "Out",
-   "detalle": "Gillespie (ankle) is questionable for Saturday's game against the Mavericks."
-  },
   {
    "jugador": "Dillon Brooks",
    "estado": "Out",
@@ -495,8 +503,8 @@
  "Sacramento Kings": [
   {
    "jugador": "Leaky Black",
-   "estado": "Day-To-Day",
-   "detalle": "Black (ankle) is listed as out for Wednesday's game against Dallas."
+   "estado": "Out",
+   "detalle": "Black (ankle) won't play in Sunday's game against the Jazz."
   },
   {
    "jugador": "Keegan Murray",
@@ -510,6 +518,11 @@
   }
  ],
  "San Antonio Spurs": [
+  {
+   "jugador": "Victor Wembanyama",
+   "estado": "Day-To-Day",
+   "detalle": "Wembanyama (ankle) is listed as doubtful for Sunday's game against the Hawks, NBA reporter Matthew Tynan reports."
+  },
   {
    "jugador": "Maliq Brown",
    "estado": "Day-To-Day",
@@ -535,12 +548,7 @@
   {
    "jugador": "Jamison Battle",
    "estado": "Day-To-Day",
-   "detalle": "Battle (ankle) is considered questionable for Saturday's game against the Magic."
-  },
-  {
-   "jugador": "Jakob Poeltl",
-   "estado": "Out",
-   "detalle": "Poeltl (oblique) is questionable for Saturday's game against Orlando."
+   "detalle": "Battle (ankle) has been ruled out for Saturday's game against Orlando, Vivek Jacob of the Raptors' official site reports."
   },
   {
    "jugador": "Trayce Jackson-Davis",
@@ -560,36 +568,31 @@
  ],
  "Utah Jazz": [
   {
-   "jugador": "Lauri Markkanen",
-   "estado": "Day-To-Day",
-   "detalle": "Markkanen (calf) is listed as questionable for Saturday's game versus Indiana."
-  },
-  {
    "jugador": "Jusuf Nurkic",
-   "estado": "Day-To-Day",
-   "detalle": "Nurkic is questionable for Saturday's game against the Pacers due to a right foot injury."
+   "estado": "Out",
+   "detalle": "Nurkic (foot) has been ruled out for Saturday's game against the Pacers."
   },
   {
    "jugador": "Josh Green",
    "estado": "Out",
-   "detalle": "Green (ankle) was spotted participating in shooting drills during Tuesday's practice, per Shreyas Laddha of The Salt Lake Tribune."
+   "detalle": "Green (ankle) was cleared to return to practice Saturday."
   },
   {
    "jugador": "Darryn Peterson",
    "estado": "Out",
-   "detalle": "Peterson is expected to miss one to two weeks with a strained groin, Tim MacMahon of ESPN.com reports."
+   "detalle": "Peterson (adductor) will be re-evaluated in one week."
   }
  ],
  "Washington Wizards": [
   {
-   "jugador": "Anthony Davis",
-   "estado": "Day-To-Day",
-   "detalle": "Davis (back) is listed as questionable for Saturday's game against the Trail Blazers."
-  },
-  {
    "jugador": "Kyshawn George",
    "estado": "Day-To-Day",
-   "detalle": "George (groin) is questionable for Saturday's game against Portland."
+   "detalle": "George (groin) has been ruled out for Saturday's game against Portland."
+  },
+  {
+   "jugador": "Anthony Davis",
+   "estado": "Day-To-Day",
+   "detalle": "Davis (back) has been ruled out for Saturday's game against the Trail Blazers."
   },
   {
    "jugador": "Tristan Vukcevic",

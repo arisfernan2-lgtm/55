@@ -370,5 +370,41 @@
   "prob": 0.822,
   "cuota_min": 1.28,
   "stake_pct": 2.0
+ },
+ {
+  "dia": "2026-12-27",
+  "partido": "Man United vs Nott'm Forest",
+  "liga": "Premier League",
+  "fecha": "2026-12-27",
+  "mercado": "Más de 1.5 goles",
+  "familia": "Goles",
+  "nivel": "Alta",
+  "prob": 0.819,
+  "cuota_min": 1.28,
+  "stake_pct": 2.0
+ },
+ {
+  "dia": "2026-12-27",
+  "partido": "Mantova vs Padova",
+  "liga": "Serie B",
+  "fecha": "2026-12-27",
+  "mercado": "Más de 1.5 goles",
+  "familia": "Tendencias",
+  "nivel": "Alta",
+  "prob": 0.815,
+  "cuota_min": 1.29,
+  "stake_pct": 2.0
+ },
+ {
+  "dia": "2026-12-27",
+  "partido": "Catanzaro vs Empoli",
+  "liga": "Serie B",
+  "fecha": "2026-12-27",
+  "mercado": "Más de 1.5 goles",
+  "familia": "Tendencias",
+  "nivel": "Alta",
+  "prob": 0.797,
+  "cuota_min": 1.32,
+  "stake_pct": 2.0
  }
 ]

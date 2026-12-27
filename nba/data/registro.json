@@ -371,7 +371,7 @@
   "cuota": 1.82,
   "ev_pct": 23.8,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 1
  },
  {
   "id": "401910194|Ganador|LA Clippers",
@@ -388,7 +388,7 @@
   "cuota": 4.1,
   "ev_pct": 22.3,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 0
  },
  {
   "id": "401910191|Ganador|Orlando Magic",
@@ -405,6 +405,6 @@
   "cuota": 1.66,
   "ev_pct": 18.0,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 1
  }
 ]
