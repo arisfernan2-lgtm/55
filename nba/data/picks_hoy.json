@@ -1,5 +1,45 @@
 {
- "generado": "2026-12-27 17:03 UTC",
+ "generado": "2026-12-27 17:15 UTC",
  "aviso": "Paper trading: el modelo NBA aún no demostró ventaja. Máx. 1% de banca por pick.",
- "picks": []
+ "picks": [
+  {
+   "mercado": "Total",
+   "seleccion": "Más",
+   "linea": 219.5,
+   "prob_modelo": 0.6131,
+   "prob_mercado": 0.4986,
+   "cuota": 2.0,
+   "edge": 0.1145,
+   "ev_pct": 22.6,
+   "partido": "Houston Rockets vs Oklahoma City Thunder",
+   "inicio": "2026-12-27T20:30Z",
+   "stake_pct": 1.0
+  },
+  {
+   "mercado": "Total",
+   "seleccion": "Menos",
+   "linea": 212.5,
+   "prob_modelo": 0.6163,
+   "prob_mercado": 0.5027,
+   "cuota": 1.93,
+   "edge": 0.1136,
+   "ev_pct": 18.9,
+   "partido": "New York Knicks vs Brooklyn Nets",
+   "inicio": "2026-12-27T23:00Z",
+   "stake_pct": 1.0
+  },
+  {
+   "mercado": "Total",
+   "seleccion": "Menos",
+   "linea": 220.5,
+   "prob_modelo": 0.5944,
+   "prob_mercado": 0.4992,
+   "cuota": 2.0,
+   "edge": 0.0952,
+   "ev_pct": 18.9,
+   "partido": "Orlando Magic vs Milwaukee Bucks",
+   "inicio": "2026-12-27T23:00Z",
+   "stake_pct": 1.0
+  }
+ ]
 }

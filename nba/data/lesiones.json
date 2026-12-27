@@ -286,11 +286,6 @@
    "detalle": "Kuzma (abdomen) has been ruled out for Sunday's game against the Magic."
   },
   {
-   "jugador": "Caris LeVert",
-   "estado": "Out",
-   "detalle": "LeVert (knee) is probable for Sunday's game against Orlando."
-  },
-  {
    "jugador": "Ousmane Dieng",
    "estado": "Out",
    "detalle": "Dieng (finger) won't play in Sunday's game against the Magic."
@@ -410,13 +405,13 @@
  "Orlando Magic": [
   {
    "jugador": "Jase Richardson",
-   "estado": "Day-To-Day",
-   "detalle": "Richardson (concussion) has been ruled out for Saturday's game against Toronto."
+   "estado": "Out",
+   "detalle": "Richardson (concussion) has been ruled out for Sunday's game against the Bucks."
   },
   {
    "jugador": "Kevin Porter Jr.",
    "estado": "Day-To-Day",
-   "detalle": "Porter (hip) won't return to Saturday's game against Toronto."
+   "detalle": "Porter (hip) is listed as questionable for Sunday's game against the Bucks."
   },
   {
    "jugador": "Franz Wagner",
