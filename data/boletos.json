@@ -143966,8 +143966,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "4-0 · 4",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -143994,7 +143994,7 @@
     "linea": 1.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-0 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -144021,7 +144021,7 @@
     "linea": 1.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-0 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -144048,7 +144048,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-0 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -144075,7 +144075,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-0 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -144101,8 +144101,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "4-0 · 4",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -144129,7 +144129,7 @@
     "linea": 25.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-0 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -144825,7 +144825,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-2 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -144852,7 +144852,7 @@
     "linea": 1.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-2 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -144879,7 +144879,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-2 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -144906,7 +144906,7 @@
     "linea": 1.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-2 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -144932,8 +144932,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "0-2 · 2",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -144959,8 +144959,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "0-2 · 2",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -144987,7 +144987,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-2 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -145013,8 +145013,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-1 · 2",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -145041,7 +145041,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -145068,7 +145068,7 @@
     "linea": 22.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -145094,8 +145094,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-1 · 2",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -145122,7 +145122,7 @@
     "linea": 5.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -145145,8 +145145,8 @@
     "tipo": "resultado",
     "res": "1X"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-1",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -145173,7 +145173,7 @@
     "linea": 27.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -146457,7 +146457,7 @@
     "linea": 26.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-0 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -146538,7 +146538,7 @@
     "linea": 21.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -154995,7 +154995,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "4-0 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -155829,7 +155829,7 @@
     "linea": 10.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "0-2 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"

@@ -1,35 +1,19 @@
 {
- "generado": "2026-12-28 10:59",
+ "generado": "2026-12-28 21:19",
  "fecha_colombia": "2026-12-28",
- "n_picks": 2,
+ "n_picks": 1,
  "picks": [
   {
-   "partido": "Gil Vicente vs Arouca",
+   "partido": "Porto vs Nacional",
    "liga": "Primeira Liga",
    "fecha": "2026-12-28",
-   "hora_utc": "18:45",
-   "mercado": "Menos de 3.5 goles",
-   "familia": "Tendencias",
+   "hora_utc": "20:45",
+   "mercado": "Nacional: más de 1.5 tarjetas",
+   "familia": "Tarjetas",
    "nivel": "Alta",
-   "prob": 0.766,
-   "cuota_min": 1.38,
-   "cuota_justa": 1.31,
-   "cuota_mercado": null,
-   "ev_pct": null,
-   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
-   "stake_pct": 2.0
-  },
-  {
-   "partido": "Maritimo vs Sp Braga",
-   "liga": "Primeira Liga",
-   "fecha": "2026-12-28",
-   "hora_utc": "18:00",
-   "mercado": "Tarjetas: más de 3.5 (total)",
-   "familia": "Tendencias",
-   "nivel": "Alta",
-   "prob": 0.751,
-   "cuota_min": 1.41,
-   "cuota_justa": 1.33,
+   "prob": 0.745,
+   "cuota_min": 1.42,
+   "cuota_justa": 1.34,
    "cuota_mercado": null,
    "ev_pct": null,
    "tipo_cuota": "solo cuota mínima: compárala con tu casa",
@@ -37,8 +21,7 @@
   }
  ],
  "descartados": {
-  "prob o nivel insuficiente": 6,
-  "tope de picks por liga": 1
+  "prob o nivel insuficiente": 2
  },
  "criterios": {
   "max": 3,
@@ -60,5 +43,5 @@
   "tope_diario_pct": 6.0,
   "max_por_liga": 2
  },
- "mensaje": "Picks de hoy:\n• Gil Vicente vs Arouca (Primeira Liga · 18:45 UTC)\n  Menos de 3.5 goles · 77% · cuota mínima 1.38 (compárala con tu casa)\n• Maritimo vs Sp Braga (Primeira Liga · 18:00 UTC)\n  Tarjetas: más de 3.5 (total) · 75% · cuota mínima 1.41 (compárala con tu casa)\nStake sugerido 2.0% de tu banca por pick (tope del día 6.0% en total). Es una probabilidad, no una garantía."
+ "mensaje": "Picks de hoy:\n• Porto vs Nacional (Primeira Liga · 20:45 UTC)\n  Nacional: más de 1.5 tarjetas · 74% · cuota mínima 1.42 (compárala con tu casa)\nStake sugerido 2.0% de tu banca por pick (tope del día 6.0% en total). Es una probabilidad, no una garantía."
 }

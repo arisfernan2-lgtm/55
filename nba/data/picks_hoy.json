@@ -1,5 +1,45 @@
 {
- "generado": "2026-12-28 10:59 UTC",
+ "generado": "2026-12-28 21:19 UTC",
  "aviso": "Paper trading: el modelo NBA aún no demostró ventaja. Máx. 1% de banca por pick.",
- "picks": []
+ "picks": [
+  {
+   "mercado": "Total",
+   "seleccion": "Menos",
+   "linea": 222.5,
+   "prob_modelo": 0.6269,
+   "prob_mercado": 0.4942,
+   "cuota": 1.96,
+   "edge": 0.1327,
+   "ev_pct": 22.9,
+   "partido": "Toronto Raptors vs New Orleans Pelicans",
+   "inicio": "2026-12-29T00:30Z",
+   "stake_pct": 1.0
+  },
+  {
+   "mercado": "Hándicap",
+   "seleccion": "Golden State Warriors",
+   "linea": 9.5,
+   "prob_modelo": 0.6277,
+   "prob_mercado": 0.5032,
+   "cuota": 1.95,
+   "edge": 0.1245,
+   "ev_pct": 22.4,
+   "partido": "Phoenix Suns vs Golden State Warriors",
+   "inicio": "2026-12-29T02:00Z",
+   "stake_pct": 1.0
+  },
+  {
+   "mercado": "Hándicap",
+   "seleccion": "Boston Celtics",
+   "linea": -10.0,
+   "prob_modelo": 0.5721,
+   "prob_mercado": 0.4987,
+   "cuota": 2.0,
+   "edge": 0.0734,
+   "ev_pct": 14.4,
+   "partido": "Boston Celtics vs Cleveland Cavaliers",
+   "inicio": "2026-12-29T01:00Z",
+   "stake_pct": 1.0
+  }
+ ]
 }

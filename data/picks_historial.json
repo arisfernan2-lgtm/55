@@ -430,5 +430,17 @@
   "prob": 0.751,
   "cuota_min": 1.41,
   "stake_pct": 2.0
+ },
+ {
+  "dia": "2026-12-28",
+  "partido": "Porto vs Nacional",
+  "liga": "Primeira Liga",
+  "fecha": "2026-12-28",
+  "mercado": "Nacional: más de 1.5 tarjetas",
+  "familia": "Tarjetas",
+  "nivel": "Alta",
+  "prob": 0.745,
+  "cuota_min": 1.42,
+  "stake_pct": 2.0
  }
 ]

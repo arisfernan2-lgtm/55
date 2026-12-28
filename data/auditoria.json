@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-28 10:59",
+ "generado": "2026-12-28 21:19",
  "n_consejos": 6572,
- "n_alertas": 5,
- "estado": "5 tipos de alerta",
+ "n_alertas": 4,
+ "estado": "4 tipos de alerta",
  "alertas": [
   {
    "tipo": "jugado_sin_liquidar",
@@ -33,15 +33,6 @@
    ]
   },
   {
-   "tipo": "cambio_brusco_de_acierto",
-   "gravedad": "media",
-   "detalle": "El acierto de la liga cambió mucho de una semana a otra (puede ser azar con pocos partidos, o un dato malo).",
-   "n": 1,
-   "ejemplos": [
-    "Primeira Liga: 74% → 53% (46 vs 32 cerrados)"
-   ]
-  },
-  {
    "tipo": "cuota_atipica_vs_consenso",
    "gravedad": "media",
    "detalle": "La mejor cuota supera en más de 20% a la media de las casas (en tus datos eso pasa en ~1-2% de las selecciones). No apuestes a esa cuota sin verificarla en tu casa.",
@@ -65,7 +56,7 @@
    "ejemplos": [
     "Süper Lig (Turquía) · Resultado: 15/18",
     "Super League (Grecia) · Resultado: 12/12",
-    "Primeira Liga · Resultado: 10/10",
+    "Primeira Liga · Resultado: 11/11",
     "Pro League (Bélgica) · Resultado: 9/10",
     "Bundesliga · Faltas: 9/9",
     "Bundesliga · Tiros: 5/6",
