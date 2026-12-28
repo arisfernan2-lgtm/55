@@ -406,5 +406,29 @@
   "prob": 0.797,
   "cuota_min": 1.32,
   "stake_pct": 2.0
+ },
+ {
+  "dia": "2026-12-28",
+  "partido": "Gil Vicente vs Arouca",
+  "liga": "Primeira Liga",
+  "fecha": "2026-12-28",
+  "mercado": "Menos de 3.5 goles",
+  "familia": "Tendencias",
+  "nivel": "Alta",
+  "prob": 0.766,
+  "cuota_min": 1.38,
+  "stake_pct": 2.0
+ },
+ {
+  "dia": "2026-12-28",
+  "partido": "Maritimo vs Sp Braga",
+  "liga": "Primeira Liga",
+  "fecha": "2026-12-28",
+  "mercado": "Tarjetas: más de 3.5 (total)",
+  "familia": "Tendencias",
+  "nivel": "Alta",
+  "prob": 0.751,
+  "cuota_min": 1.41,
+  "stake_pct": 2.0
  }
 ]

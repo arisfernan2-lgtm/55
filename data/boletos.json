@@ -144449,8 +144449,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-0 · 2",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -144477,7 +144477,7 @@
     "linea": 7.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-0 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -144504,7 +144504,7 @@
     "linea": 24.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-0 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -144530,8 +144530,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "2-0 · 2",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -144558,7 +144558,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-0 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -144585,7 +144585,7 @@
     "linea": 8.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-0 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -144612,7 +144612,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "2-0 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -144635,8 +144635,8 @@
     "tipo": "resultado",
     "res": "DNB2"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 2,
+   "detalle": "1-1",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -144663,7 +144663,7 @@
     "linea": 11.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -144689,8 +144689,8 @@
     "op": "over",
     "linea": 1.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-1 · 2",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -144717,7 +144717,7 @@
     "linea": 24.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -144744,7 +144744,7 @@
     "linea": 9.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": "P",
    "vr": "d68d4918"
@@ -144770,8 +144770,8 @@
     "op": "under",
     "linea": 3.5
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 1,
+   "detalle": "1-1 · 2",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -144798,7 +144798,7 @@
     "linea": 3.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -155774,8 +155774,8 @@
     "tipo": "resultado",
     "res": "2"
    },
-   "resultado": null,
-   "detalle": "",
+   "resultado": 0,
+   "detalle": "1-1",
    "origen": "En vivo",
    "fp": "M",
    "vr": "d68d4918"
@@ -155802,7 +155802,7 @@
     "linea": 4.5
    },
    "resultado": null,
-   "detalle": "",
+   "detalle": "1-1 (esperando estadísticas)",
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
@@ -166129,6 +166129,57 @@
     "ambito": "total",
     "op": "over",
     "linea": 8.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo",
+   "fp": null,
+   "vr": "d68d4918"
+  },
+  {
+   "creado": "2026-12-28 10:59",
+   "match_id": "E0_20261230_Fulham_Arsenal",
+   "fecha": "2026-12-30",
+   "partido": "Fulham vs Arsenal",
+   "local": "Fulham",
+   "visitante": "Arsenal",
+   "liga": "Premier League",
+   "mercado": "Arsenal o empate",
+   "familia": "Resultado",
+   "nivel": "Media",
+   "prob": 0.805,
+   "cuota_justa": 1.24,
+   "cuota_min": 1.31,
+   "spec": {
+    "tipo": "resultado",
+    "res": "X2"
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo",
+   "fp": "P",
+   "vr": "d68d4918"
+  },
+  {
+   "creado": "2026-12-28 10:59",
+   "match_id": "E0_20270102_Arsenal_Ipswich",
+   "fecha": "2027-01-02",
+   "partido": "Arsenal vs Ipswich",
+   "local": "Arsenal",
+   "visitante": "Ipswich",
+   "liga": "Premier League",
+   "mercado": "Corners: menos de 10.5 (total)",
+   "familia": "Tendencias",
+   "nivel": "Media",
+   "prob": 0.652,
+   "cuota_justa": 1.53,
+   "cuota_min": 1.64,
+   "spec": {
+    "tipo": "total",
+    "stat": "corners",
+    "ambito": "total",
+    "op": "under",
+    "linea": 10.5
    },
    "resultado": null,
    "detalle": "",

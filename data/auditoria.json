@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-27 17:14",
- "n_consejos": 6570,
+ "generado": "2026-12-28 10:59",
+ "n_consejos": 6572,
  "n_alertas": 5,
  "estado": "5 tipos de alerta",
  "alertas": [
@@ -36,11 +36,9 @@
    "tipo": "cambio_brusco_de_acierto",
    "gravedad": "media",
    "detalle": "El acierto de la liga cambió mucho de una semana a otra (puede ser azar con pocos partidos, o un dato malo).",
-   "n": 3,
+   "n": 1,
    "ejemplos": [
-    "Scottish Premiership: 71% → 86% (34 vs 14 cerrados)",
-    "Super League (Grecia): 75% → 54% (55 vs 37 cerrados)",
-    "Süper Lig (Turquía): 65% → 82% (68 vs 28 cerrados)"
+    "Primeira Liga: 74% → 53% (46 vs 32 cerrados)"
    ]
   },
   {

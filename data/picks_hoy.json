@@ -1,51 +1,35 @@
 {
- "generado": "2026-12-27 17:14",
- "fecha_colombia": "2026-12-27",
- "n_picks": 3,
+ "generado": "2026-12-28 10:59",
+ "fecha_colombia": "2026-12-28",
+ "n_picks": 2,
  "picks": [
   {
-   "partido": "Man United vs Nott'm Forest",
-   "liga": "Premier League",
-   "fecha": "2026-12-27",
-   "hora_utc": "16:30",
-   "mercado": "Más de 1.5 goles",
-   "familia": "Goles",
+   "partido": "Gil Vicente vs Arouca",
+   "liga": "Primeira Liga",
+   "fecha": "2026-12-28",
+   "hora_utc": "18:45",
+   "mercado": "Menos de 3.5 goles",
+   "familia": "Tendencias",
    "nivel": "Alta",
-   "prob": 0.819,
-   "cuota_min": 1.28,
-   "cuota_justa": 1.22,
+   "prob": 0.766,
+   "cuota_min": 1.38,
+   "cuota_justa": 1.31,
    "cuota_mercado": null,
    "ev_pct": null,
    "tipo_cuota": "solo cuota mínima: compárala con tu casa",
    "stake_pct": 2.0
   },
   {
-   "partido": "Mantova vs Padova",
-   "liga": "Serie B",
-   "fecha": "2026-12-27",
-   "hora_utc": "14:00",
-   "mercado": "Más de 1.5 goles",
+   "partido": "Maritimo vs Sp Braga",
+   "liga": "Primeira Liga",
+   "fecha": "2026-12-28",
+   "hora_utc": "18:00",
+   "mercado": "Tarjetas: más de 3.5 (total)",
    "familia": "Tendencias",
    "nivel": "Alta",
-   "prob": 0.815,
-   "cuota_min": 1.29,
-   "cuota_justa": 1.23,
-   "cuota_mercado": null,
-   "ev_pct": null,
-   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
-   "stake_pct": 2.0
-  },
-  {
-   "partido": "Catanzaro vs Empoli",
-   "liga": "Serie B",
-   "fecha": "2026-12-27",
-   "hora_utc": "14:00",
-   "mercado": "Más de 1.5 goles",
-   "familia": "Tendencias",
-   "nivel": "Alta",
-   "prob": 0.797,
-   "cuota_min": 1.32,
-   "cuota_justa": 1.25,
+   "prob": 0.751,
+   "cuota_min": 1.41,
+   "cuota_justa": 1.33,
    "cuota_mercado": null,
    "ev_pct": null,
    "tipo_cuota": "solo cuota mínima: compárala con tu casa",
@@ -53,7 +37,8 @@
   }
  ],
  "descartados": {
-  "prob o nivel insuficiente": 70
+  "prob o nivel insuficiente": 6,
+  "tope de picks por liga": 1
  },
  "criterios": {
   "max": 3,
@@ -75,5 +60,5 @@
   "tope_diario_pct": 6.0,
   "max_por_liga": 2
  },
- "mensaje": "Picks de hoy:\n• Man United vs Nott'm Forest (Premier League · 16:30 UTC)\n  Más de 1.5 goles · 82% · cuota mínima 1.28 (compárala con tu casa)\n• Mantova vs Padova (Serie B · 14:00 UTC)\n  Más de 1.5 goles · 82% · cuota mínima 1.29 (compárala con tu casa)\n• Catanzaro vs Empoli (Serie B · 14:00 UTC)\n  Más de 1.5 goles · 80% · cuota mínima 1.32 (compárala con tu casa)\nStake sugerido 2.0% de tu banca por pick (tope del día 6.0% en total). Es una probabilidad, no una garantía."
+ "mensaje": "Picks de hoy:\n• Gil Vicente vs Arouca (Primeira Liga · 18:45 UTC)\n  Menos de 3.5 goles · 77% · cuota mínima 1.38 (compárala con tu casa)\n• Maritimo vs Sp Braga (Primeira Liga · 18:00 UTC)\n  Tarjetas: más de 3.5 (total) · 75% · cuota mínima 1.41 (compárala con tu casa)\nStake sugerido 2.0% de tu banca por pick (tope del día 6.0% en total). Es una probabilidad, no una garantía."
 }

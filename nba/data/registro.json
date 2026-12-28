@@ -422,7 +422,7 @@
   "cuota": 2.0,
   "ev_pct": 22.6,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 1
  },
  {
   "id": "401910198|Total|Menos",
@@ -439,7 +439,7 @@
   "cuota": 1.93,
   "ev_pct": 18.9,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 0
  },
  {
   "id": "401910199|Total|Menos",
@@ -456,6 +456,6 @@
   "cuota": 2.0,
   "ev_pct": 18.9,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 1
  }
 ]
