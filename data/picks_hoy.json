@@ -1,61 +1,9 @@
 {
- "generado": "2026-12-29 18:28",
+ "generado": "2026-12-29 23:28",
  "fecha_colombia": "2026-12-29",
- "n_picks": 3,
- "picks": [
-  {
-   "partido": "Norwich vs Charlton",
-   "liga": "Championship",
-   "fecha": "2026-12-29",
-   "hora_utc": "19:45",
-   "mercado": "Más de 1.5 goles",
-   "familia": "Goles",
-   "nivel": "Alta",
-   "prob": 0.812,
-   "cuota_min": 1.29,
-   "cuota_justa": 1.23,
-   "cuota_mercado": null,
-   "ev_pct": null,
-   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
-   "stake_pct": 2.0
-  },
-  {
-   "partido": "Swansea vs QPR",
-   "liga": "Championship",
-   "fecha": "2026-12-29",
-   "hora_utc": "19:45",
-   "mercado": "Más de 1.5 goles",
-   "familia": "Goles",
-   "nivel": "Alta",
-   "prob": 0.809,
-   "cuota_min": 1.3,
-   "cuota_justa": 1.24,
-   "cuota_mercado": null,
-   "ev_pct": null,
-   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
-   "stake_pct": 2.0
-  },
-  {
-   "partido": "Tottenham vs Brighton",
-   "liga": "Premier League",
-   "fecha": "2026-12-29",
-   "hora_utc": "19:30",
-   "mercado": "Más de 1.5 goles",
-   "familia": "Goles",
-   "nivel": "Alta",
-   "prob": 0.785,
-   "cuota_min": 1.34,
-   "cuota_justa": 1.27,
-   "cuota_mercado": null,
-   "ev_pct": null,
-   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
-   "stake_pct": 2.0
-  }
- ],
- "descartados": {
-  "prob o nivel insuficiente": 63,
-  "tope de picks por liga": 2
- },
+ "n_picks": 0,
+ "picks": [],
+ "descartados": {},
  "criterios": {
   "max": 3,
   "prob_min": 0.7,
@@ -76,5 +24,5 @@
   "tope_diario_pct": 6.0,
   "max_por_liga": 2
  },
- "mensaje": "Picks de hoy:\n• Norwich vs Charlton (Championship · 19:45 UTC)\n  Más de 1.5 goles · 81% · cuota mínima 1.29 (compárala con tu casa)\n• Swansea vs QPR (Championship · 19:45 UTC)\n  Más de 1.5 goles · 81% · cuota mínima 1.3 (compárala con tu casa)\n• Tottenham vs Brighton (Premier League · 19:30 UTC)\n  Más de 1.5 goles · 78% · cuota mínima 1.34 (compárala con tu casa)\nStake sugerido 2.0% de tu banca por pick (tope del día 6.0% en total). Es una probabilidad, no una garantía."
+ "mensaje": "Hoy no hay picks buenos. No apostar también es una decisión."
 }
