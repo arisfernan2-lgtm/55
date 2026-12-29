@@ -22,3 +22,11 @@ def test_si_falla_la_ia_queda_la_plantilla(tmp_path):
         status_code = 500
     o = R.generar(str(tmp_path), hoy="2026-12-27", clave="x", post=lambda *a, **k: Rsp())
     assert o["origen"] == "plantilla" and "A vs B" in o["texto"]
+
+def test_ideas_validar_y_compacto():
+    import ideas_gemini as I
+    assert I.validar("no es json") is None and I.validar('{"a":1}') is None
+    ok = I.validar('[{"titulo":"t","hipotesis":"h","como_probarla":"c"},{"x":1}]')
+    assert len(ok) == 1 and ok[0]["titulo"] == "t" and ok[0]["riesgo_de_autoengano"] == ""
+    c = I.compacto({"global": {"n": 1}, "por_familia": [{"grupo": "G", "n": 5, "acierto": .7, "prob_dicha": .7, "brecha": 0, "h1": {"brecha": .1}, "h2": {"brecha": .2}}], "celdas": []})
+    assert c["por_familia"][0]["brecha_h1"] == .1

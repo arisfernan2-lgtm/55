@@ -1,0 +1,25 @@
+name: Ideas de Gemini (semanal)
+on:
+  schedule:
+    - cron: "0 14 * * 0"   # domingos 09:00 Colombia
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: actualizar-55
+  cancel-in-progress: false
+jobs:
+  ideas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - run: python resumen/ideas_gemini.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Guardar ideas
+        run: |
+          git config user.name "55-bot"; git config user.email "55-bot@users.noreply.github.com"
+          git add data/ideas_gemini.json
+          git diff --cached --quiet || { git commit -m "Ideas de Gemini"; for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done; }
