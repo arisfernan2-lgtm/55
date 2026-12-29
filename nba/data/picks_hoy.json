@@ -1,5 +1,45 @@
 {
- "generado": "2026-12-29 10:35 UTC",
+ "generado": "2026-12-29 18:29 UTC",
  "aviso": "Paper trading: el modelo NBA aún no demostró ventaja. Máx. 1% de banca por pick.",
- "picks": []
+ "picks": [
+  {
+   "mercado": "Hándicap",
+   "seleccion": "Brooklyn Nets",
+   "linea": 9.5,
+   "prob_modelo": 0.649,
+   "prob_mercado": 0.5107,
+   "cuota": 1.92,
+   "edge": 0.1383,
+   "ev_pct": 24.6,
+   "partido": "Portland Trail Blazers vs Brooklyn Nets",
+   "inicio": "2026-12-30T03:00Z",
+   "stake_pct": 1.0
+  },
+  {
+   "mercado": "Hándicap",
+   "seleccion": "Sacramento Kings",
+   "linea": 8.5,
+   "prob_modelo": 0.6104,
+   "prob_mercado": 0.492,
+   "cuota": 2.0,
+   "edge": 0.1184,
+   "ev_pct": 22.1,
+   "partido": "Sacramento Kings vs Philadelphia 76ers",
+   "inicio": "2026-12-30T03:00Z",
+   "stake_pct": 1.0
+  },
+  {
+   "mercado": "Total",
+   "seleccion": "Más",
+   "linea": 230.5,
+   "prob_modelo": 0.6235,
+   "prob_mercado": 0.4987,
+   "cuota": 1.93,
+   "edge": 0.1248,
+   "ev_pct": 20.3,
+   "partido": "Dallas Mavericks vs Miami Heat",
+   "inicio": "2026-12-30T01:00Z",
+   "stake_pct": 1.0
+  }
+ ]
 }

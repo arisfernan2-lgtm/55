@@ -1232,5 +1232,19 @@
   "k5": "4/5",
   "min": 23.6,
   "r": null
+ },
+ {
+  "id": "401910220|Trey Murphy III|tpm",
+  "ev": "401910220",
+  "fecha": "2026-12-31",
+  "partido": "New Orleans Pelicans @ Detroit Pistons",
+  "jugador": "Trey Murphy III",
+  "equipo": "New Orleans Pelicans",
+  "met": "tpm",
+  "L": 2.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 33.6,
+  "r": null
  }
 ]
