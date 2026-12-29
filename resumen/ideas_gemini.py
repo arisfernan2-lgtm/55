@@ -43,13 +43,17 @@ def generar(clave, bt, post=requests.post, hoy=None):
     for m in MODELOS:
         try:
             r = post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", headers={"x-goog-api-key": clave, "Content-Type": "application/json"},
-                     json={"contents": [{"parts": [{"text": p}]}], "generationConfig": {"temperature": 0.9, "maxOutputTokens": 4000, "responseMimeType": "application/json"}}, timeout=120)
+                     json={"contents": [{"parts": [{"text": p}]}], "generationConfig": {"temperature": 0.9, "maxOutputTokens": 12000, "responseMimeType": "application/json"}}, timeout=120)
+            print("Gemini", m, "http", r.status_code, "" if r.status_code == 200 else r.text[:200].replace("\n", " "))
             if r.status_code == 200:
-                ideas = validar(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+                c0 = r.json()["candidates"][0]; txt = "".join(x.get("text", "") for x in c0.get("content", {}).get("parts", []))
+                ideas = validar(txt)
+                if not ideas:
+                    print("  respuesta no válida; finishReason:", c0.get("finishReason"), "inicio:", txt[:150].replace("\n", " "))
                 if ideas:
                     return {"fecha": hoy or dt.date.today().isoformat(), "modelo": m, "aviso": "Hipótesis generadas por IA: no son hechos ni consejos. Solo pasan al sistema si superan un backtest.", "ideas": ideas}
-        except Exception:
-            continue
+        except Exception as e:
+            print("  error:", type(e).__name__, str(e)[:120]); continue
     return None
 
 
