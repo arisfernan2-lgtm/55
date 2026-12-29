@@ -644,11 +644,22 @@ function whyHTML(x,liga){
   if(isSel(liga))c.push("En selecciones, sobre todo en amistosos, se rota mucho y hay pocos partidos de referencia.");
   return '<div class="why-box"><div class="why-t">¿Por qué lo aconsejamos?</div><ul>'+b.map(function(t){return '<li>'+t+'</li>'}).join("")+'</ul><div class="why-risk"><b>Qué puede fallar:</b> '+c.join(" ")+'</div></div>';
 }
+/* Árbitro en consejos de tarjetas: ajuste manual y conservador (mitad del efecto medido); no toca el registro */
+function arbAdvHTML(x){
+  var t=x.spec||{};if(t.stat!=="tarjetas"||t.tipo!=="total"||!x.partido)return "";
+  var m=(DATA.matches||[]).filter(function(q){return q.partido===x.partido})[0];if(!m||!(m.perfil||{}).cards)return "";
+  var A=(DATA.arbitros||[]).filter(function(a){return a.liga===m.liga});if(!A.length)return "";
+  var o=m.perfil.cards,mu=t.ambito==="local"?o.esperado_local:t.ambito==="total"?o.esperado_total:o.esperado_visit;if(!(mu>0))return "";
+  var a=arbFactor(m);
+  var h='<div class="arbadv"><select class="arbsel" data-p="'+esc(m.partido)+'" aria-label="Árbitro"><option value="">¿Quién pita? (opcional)</option>'+A.slice().sort(function(u,v){return u.nombre.localeCompare(v.nombre)}).map(function(u){return '<option value="'+esc(u.nombre)+'"'+(a&&a.nombre===u.nombre?" selected":"")+'>'+esc(u.nombre)+' · '+num(u.prom,1)+' tarj./partido</option>'}).join("")+'</select>';
+  if(a){var f=1+0.5*(a.factor-1),p0=x.prob,p1=t.op==="over"?shiftP(p0,mu,mu*f,t.linea):1-shiftP(1-p0,mu,mu*f,t.linea);
+    h+=' <span style="font-size:12.5px">con '+esc(a.nombre)+': <b>'+pct(p0)+' → <span class="'+(p1>=p0?"pos":"neg")+'">'+pct(p1)+'</span></b></span><div style="color:var(--muted);font-size:11.5px">Ajuste manual y prudente (mitad del efecto medido, factor ×'+num(a.factor,2)+'). Solo orientativo: confirma que el árbitro es el designado.</div>'}
+  return h+'</div>'}
 function adviceHTML(x,conPartido){
   var liga=x.liga||LIGA_ACT,cls=x.nivel==="Alta"?"alta":x.nivel==="Valor"?"valor":"media",pp=Math.max(0,Math.min(1,x.prob||0));
   return '<div class="adv-card '+cls+'"><div class="adv-top"><div>'+nivelPill(x.nivel)+'</div><div class="adv-main"><b class="adv-m">'+esc(x.mercado)+'</b>'+(conPartido?'<div class="mono adv-sub">'+esc(x.partido)+' · '+esc(x.fecha)+' '+esc(x.hora||"")+' · '+esc(x.liga)+'</div>':'')+'</div>'+
     '<div class="adv-prob"><span class="big">'+pct(x.prob)+'</span><span class="gauge"><i style="width:'+Math.round(pp*100)+'%"></i></span></div></div>'+
-    '<div class="adv-nums"><span><em>Cuota justa</em><b>'+num(x.cuota_justa)+'</b></span><span><em>'+(x.nivel==="Valor"?"Cuota del mercado":"Cuota mínima")+'</em><b>'+num(x.cuota_min)+'</b></span></div>'+whyHTML(x,liga)+'<div class="adv-act">'+advBtn(x,conPartido)+
+    '<div class="adv-nums"><span><em>Cuota justa</em><b>'+num(x.cuota_justa)+'</b></span><span><em>'+(x.nivel==="Valor"?"Cuota del mercado":"Cuota mínima")+'</em><b>'+num(x.cuota_min)+'</b></span></div>'+whyHTML(x,liga)+arbAdvHTML(x)+'<div class="adv-act">'+advBtn(x,conPartido)+
     
     '<label class="myodd">Cuota en tu casa'+(refPinn(x)?' <span style="color:var(--muted);font-weight:400">(se compara con '+esc(refPinn(x).f)+')</span>':'')+':'+' <input class="mo" type="number" inputmode="decimal" step="0.01" min="1.01" placeholder="ej. 1.85" data-k="'+esc((x.partido||PARTIDO_ACT)+"|"+x.mercado)+'" data-p="'+x.prob+'" data-m="'+x.cuota_min+'"'+(function(){var R=refPinn(x);return R?' data-r="'+R.p+'" data-rs="'+R.f+'"':''})()+' value="'+esc(getMO(((x.partido||PARTIDO_ACT)+"|"+x.mercado)))+'"><span class="mor" aria-live="polite">'+moRes(getMO(((x.partido||PARTIDO_ACT)+"|"+x.mercado)),x.prob,x.cuota_min,(refPinn(x)||{}).p,(refPinn(x)||{}).f)+'</span></label></div></div>';
 }
