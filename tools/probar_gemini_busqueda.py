@@ -21,3 +21,7 @@ for m in ("gemini-3.5-flash-lite", "gemini-3.5-flash"):
         print("RESULTADO fuentes:", [(x["web"].get("title"), x["web"].get("uri", "")[:70]) for x in g.get("groundingChunks", [])][:5], "consultas:", g.get("webSearchQueries"))
         break
     print("RESULTADO error:", r.text[:300].replace("\n", " "))
+
+r = requests.post("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent", headers={"x-goog-api-key": clave},
+                  json={"contents": [{"parts": [{"text": "Di hola en una palabra."}]}]}, timeout=60)
+print("RESULTADO control sin busqueda http", r.status_code, r.text[:120].replace("\n", " "))
