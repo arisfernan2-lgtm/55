@@ -1,0 +1,183 @@
+{
+ "generado": "2026-12-29 03:05 UTC",
+ "desde": "2025-08-01",
+ "n_consejos": 54115,
+ "n_emparejados": 54115,
+ "aviso": "SIMULACIÓN. Tres pruebas sobre la misma muestra: con 3 pruebas, un resultado 'significativo' puede ser azar. Hace falta que se repita en las dos mitades.",
+ "idea6_arbitro": {
+  "lectura": "pendiente>0 y t>2 en las dos mitades = el árbitro aporta información que el sistema no usa; terciles: el árbitro duro debería superar lo dicho en 'más de'.",
+  "tarjetas": {
+   "todo": {
+    "n": 1553,
+    "pendiente": 0.5734,
+    "t": 4.21
+   },
+   "h1": {
+    "n": 804,
+    "pendiente": 0.6537,
+    "t": 3.43
+   },
+   "h2": {
+    "n": 749,
+    "pendiente": 0.4933,
+    "t": 2.53
+   },
+   "terciles": {
+    "árbitro suave": {
+     "n": 518,
+     "mas_de_real": 0.2838,
+     "mas_de_dicho": 0.311
+    },
+    "medio": {
+     "n": 517,
+     "mas_de_real": 0.3656,
+     "mas_de_dicho": 0.3102
+    },
+    "árbitro duro": {
+     "n": 518,
+     "mas_de_real": 0.3803,
+     "mas_de_dicho": 0.3068
+    }
+   }
+  },
+  "faltas": {
+   "todo": {
+    "n": 844,
+    "pendiente": 0.9161,
+    "t": 2.88
+   },
+   "h1": {
+    "n": 443,
+    "pendiente": 1.1634,
+    "t": 2.87
+   },
+   "h2": {
+    "n": 401,
+    "pendiente": 0.5629,
+    "t": 1.11
+   },
+   "terciles": {
+    "árbitro suave": {
+     "n": 282,
+     "mas_de_real": 0.2695,
+     "mas_de_dicho": 0.3002
+    },
+    "medio": {
+     "n": 281,
+     "mas_de_real": 0.3238,
+     "mas_de_dicho": 0.2987
+    },
+    "árbitro duro": {
+     "n": 281,
+     "mas_de_real": 0.3665,
+     "mas_de_dicho": 0.2978
+    }
+   }
+  }
+ },
+ "idea1_congestion": {
+  "lectura": "dif>0 = con descanso <=3 días salen MÁS 'más de' de lo dicho (el sistema no ve la fatiga/rotación); <0 al revés.",
+  "goles": {
+   "n_congestion": 1313,
+   "n_normal": 11499,
+   "dif_mas_de": 0.0126,
+   "t": 1.0,
+   "por_mitad": {
+    "1": 0.035,
+    "2": -0.0127
+   }
+  },
+  "sot": {
+   "n_congestion": 753,
+   "n_normal": 6919,
+   "dif_mas_de": -0.0256,
+   "t": -1.47,
+   "por_mitad": {
+    "1": -0.0205,
+    "2": -0.0266
+   }
+  },
+  "tiros": {
+   "n_congestion": 460,
+   "n_normal": 4002,
+   "dif_mas_de": 0.0043,
+   "t": 0.19,
+   "por_mitad": {
+    "1": 0.0063,
+    "2": 0.0124
+   }
+  },
+  "corners": {
+   "n_congestion": 963,
+   "n_normal": 8331,
+   "dif_mas_de": -0.0121,
+   "t": -0.76,
+   "por_mitad": {
+    "1": -0.0189,
+    "2": -0.0039
+   }
+  },
+  "tarjetas": {
+   "n_congestion": 728,
+   "n_normal": 7352,
+   "dif_mas_de": -0.0195,
+   "t": -1.08,
+   "por_mitad": {
+    "1": -0.0503,
+    "2": 0.0106
+   }
+  },
+  "faltas": {
+   "n_congestion": 385,
+   "n_normal": 3453,
+   "dif_mas_de": -0.0108,
+   "t": -0.46,
+   "por_mitad": {
+    "1": -0.0154,
+    "2": -0.0105
+   }
+  }
+ },
+ "idea5_encoger_al_mercado": {
+  "lectura": "peso_del_modelo=1 es lo actual; 0 = solo mercado. Si el Brier baja al reducir el peso, conviene encoger. Brier menor = mejor.",
+  "valor_de_precio": {
+   "n": 130,
+   "acierto": 0.3154,
+   "prob_modelo": 0.3284,
+   "prob_mercado": 0.3288,
+   "brier_por_peso_del_modelo": {
+    "0": 0.19611,
+    "0.25": 0.19621,
+    "0.5": 0.19633,
+    "0.75": 0.19645,
+    "1": 0.19659
+   }
+  },
+  "resultado_1x2": {
+   "n": 409,
+   "acierto": 0.7922,
+   "prob_modelo": 0.7514,
+   "prob_mercado": 0.7194,
+   "brier_por_peso_del_modelo": {
+    "0": 0.16865,
+    "0.25": 0.16754,
+    "0.5": 0.16656,
+    "0.75": 0.16572,
+    "1": 0.165
+   }
+  },
+  "todos_1x2": {
+   "n": 539,
+   "acierto": 0.6772,
+   "prob_modelo": 0.6494,
+   "prob_mercado": 0.6252,
+   "brier_por_peso_del_modelo": {
+    "0": 0.17527,
+    "0.25": 0.17445,
+    "0.5": 0.17374,
+    "0.75": 0.17313,
+    "1": 0.17262
+   }
+  }
+ }
+}
