@@ -167692,6 +167692,57 @@
    "origen": "En vivo",
    "fp": null,
    "vr": "d68d4918"
+  },
+  {
+   "creado": "2026-12-29 10:34",
+   "match_id": "I1_20270102_Cagliari_Genoa",
+   "fecha": "2027-01-02",
+   "partido": "Cagliari vs Genoa",
+   "local": "Cagliari",
+   "visitante": "Genoa",
+   "liga": "Serie A",
+   "mercado": "Más de 1.5 goles",
+   "familia": "Tendencias",
+   "nivel": "Media",
+   "prob": 0.658,
+   "cuota_justa": 1.52,
+   "cuota_min": 1.62,
+   "spec": {
+    "tipo": "total",
+    "stat": "goles",
+    "ambito": "total",
+    "op": "over",
+    "linea": 1.5
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo",
+   "fp": null,
+   "vr": "d68d4918"
+  },
+  {
+   "creado": "2026-12-29 10:34",
+   "match_id": "I1_20270103_Bologna_Juventus",
+   "fecha": "2027-01-03",
+   "partido": "Bologna vs Juventus",
+   "local": "Bologna",
+   "visitante": "Juventus",
+   "liga": "Serie A",
+   "mercado": "Juventus o empate",
+   "familia": "Resultado",
+   "nivel": "Media",
+   "prob": 0.674,
+   "cuota_justa": 1.48,
+   "cuota_min": 1.58,
+   "spec": {
+    "tipo": "resultado",
+    "res": "X2"
+   },
+   "resultado": null,
+   "detalle": "",
+   "origen": "En vivo",
+   "fp": "P",
+   "vr": "d68d4918"
   }
  ],
  "recon_hecho": [

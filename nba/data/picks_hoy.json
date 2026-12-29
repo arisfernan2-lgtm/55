@@ -1,32 +1,5 @@
 {
- "generado": "2026-12-29 01:31 UTC",
+ "generado": "2026-12-29 10:35 UTC",
  "aviso": "Paper trading: el modelo NBA aún no demostró ventaja. Máx. 1% de banca por pick.",
- "picks": [
-  {
-   "mercado": "Hándicap",
-   "seleccion": "Golden State Warriors",
-   "linea": 9.5,
-   "prob_modelo": 0.6277,
-   "prob_mercado": 0.5032,
-   "cuota": 1.95,
-   "edge": 0.1245,
-   "ev_pct": 22.4,
-   "partido": "Phoenix Suns vs Golden State Warriors",
-   "inicio": "2026-12-29T02:00Z",
-   "stake_pct": 1.0
-  },
-  {
-   "mercado": "Hándicap",
-   "seleccion": "Minnesota Timberwolves",
-   "linea": 5.5,
-   "prob_modelo": 0.5291,
-   "prob_mercado": 0.4917,
-   "cuota": 2.03,
-   "edge": 0.0374,
-   "ev_pct": 7.4,
-   "partido": "Denver Nuggets vs Minnesota Timberwolves",
-   "inicio": "2026-12-29T03:30Z",
-   "stake_pct": 1.0
-  }
- ]
+ "picks": []
 }

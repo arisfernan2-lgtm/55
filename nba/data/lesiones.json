@@ -118,6 +118,16 @@
  ],
  "Denver Nuggets": [
   {
+   "jugador": "Derrick Jones Jr.",
+   "estado": "Day-To-Day",
+   "detalle": "Jones is questionable to return to Monday's game against the Timberwolves due to a right adductor strain, Brendan Vogt of TheDNVR.com report"
+  },
+  {
+   "jugador": "Rui Hachimura",
+   "estado": "Out",
+   "detalle": "Hachimura (illness) is out for Monday's matchup with Minnesota."
+  },
+  {
    "jugador": "Trevon Brazile",
    "estado": "Out",
    "detalle": "Brazile (thumb) has been ruled out for Monday's game against Minnesota."
@@ -126,11 +136,6 @@
    "jugador": "Spencer Jones",
    "estado": "Out",
    "detalle": "Jones (thumb) has been ruled out for Monday's game against the Timberwolves."
-  },
-  {
-   "jugador": "Rui Hachimura",
-   "estado": "Day-To-Day",
-   "detalle": "Hachimura (illness) is doubtful for Monday's game against Minnesota, per Vinny Benedetto of The Denver Gazette."
   }
  ],
  "Detroit Pistons": [
@@ -161,6 +166,11 @@
   }
  ],
  "Golden State Warriors": [
+  {
+   "jugador": "Will Richard",
+   "estado": "Out",
+   "detalle": "Richard won't return to Monday's game against the Suns due to lower back soreness."
+  },
   {
    "jugador": "Stephen Curry",
    "estado": "Out",
@@ -253,14 +263,14 @@
  ],
  "Los Angeles Lakers": [
   {
+   "jugador": "Luka Doncic",
+   "estado": "Day-To-Day",
+   "detalle": "Doncic (quadriceps) is listed as questionable for Tuesday's game against the Rockets."
+  },
+  {
    "jugador": "Cameron Carr",
    "estado": "Out",
    "detalle": "Carr (hip) is out for Tuesday's game against the Rockets."
-  },
-  {
-   "jugador": "Luka Doncic",
-   "estado": "Day-To-Day",
-   "detalle": "Doncic (quadriceps) has been ruled out for Sunday's game against the Grizzlies, Thuc Nhi Nguyen of the Los Angeles Times reports."
   }
  ],
  "Memphis Grizzlies": [
@@ -473,12 +483,12 @@
   {
    "jugador": "Donovan Clingan",
    "estado": "Day-To-Day",
-   "detalle": "Clingan will not return to Sunday's game against the Pistons due to a right ankle injury."
+   "detalle": "Clingan (ankle) is listed as questionable for Tuesday's game against the Nets."
   },
   {
    "jugador": "Damian Lillard",
    "estado": "Out",
-   "detalle": "Lillard (calf) is under review by the NBA's fitness-to-play panel over the possibility of a new blood clot in the same calf he dealt with in"
+   "detalle": "Lillard (calf) is questionable to play in Tuesday's game against the Nets."
   },
   {
    "jugador": "Vit Krejci",

@@ -442,5 +442,41 @@
   "prob": 0.745,
   "cuota_min": 1.42,
   "stake_pct": 2.0
+ },
+ {
+  "dia": "2026-12-29",
+  "partido": "West Brom vs Preston",
+  "liga": "Championship",
+  "fecha": "2026-12-29",
+  "mercado": "Tarjetas: menos de 5.5 (total)",
+  "familia": "Tarjetas",
+  "nivel": "Alta",
+  "prob": 0.799,
+  "cuota_min": 1.32,
+  "stake_pct": 2.0
+ },
+ {
+  "dia": "2026-12-29",
+  "partido": "Tottenham vs Brighton",
+  "liga": "Premier League",
+  "fecha": "2026-12-29",
+  "mercado": "Más de 1.5 goles",
+  "familia": "Goles",
+  "nivel": "Alta",
+  "prob": 0.796,
+  "cuota_min": 1.32,
+  "stake_pct": 2.0
+ },
+ {
+  "dia": "2026-12-29",
+  "partido": "Middlesbrough vs Bolton",
+  "liga": "Championship",
+  "fecha": "2026-12-29",
+  "mercado": "Tarjetas: menos de 4.5 (total)",
+  "familia": "Tendencias",
+  "nivel": "Alta",
+  "prob": 0.79,
+  "cuota_min": 1.33,
+  "stake_pct": 2.0
  }
 ]

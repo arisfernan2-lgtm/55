@@ -1,9 +1,60 @@
 {
- "generado": "2026-12-29 01:31",
- "fecha_colombia": "2026-12-28",
- "n_picks": 0,
- "picks": [],
- "descartados": {},
+ "generado": "2026-12-29 10:35",
+ "fecha_colombia": "2026-12-29",
+ "n_picks": 3,
+ "picks": [
+  {
+   "partido": "West Brom vs Preston",
+   "liga": "Championship",
+   "fecha": "2026-12-29",
+   "hora_utc": "19:45",
+   "mercado": "Tarjetas: menos de 5.5 (total)",
+   "familia": "Tarjetas",
+   "nivel": "Alta",
+   "prob": 0.799,
+   "cuota_min": 1.32,
+   "cuota_justa": 1.25,
+   "cuota_mercado": null,
+   "ev_pct": null,
+   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
+   "stake_pct": 2.0
+  },
+  {
+   "partido": "Tottenham vs Brighton",
+   "liga": "Premier League",
+   "fecha": "2026-12-29",
+   "hora_utc": "19:30",
+   "mercado": "Más de 1.5 goles",
+   "familia": "Goles",
+   "nivel": "Alta",
+   "prob": 0.796,
+   "cuota_min": 1.32,
+   "cuota_justa": 1.26,
+   "cuota_mercado": null,
+   "ev_pct": null,
+   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
+   "stake_pct": 2.0
+  },
+  {
+   "partido": "Middlesbrough vs Bolton",
+   "liga": "Championship",
+   "fecha": "2026-12-29",
+   "hora_utc": "19:45",
+   "mercado": "Tarjetas: menos de 4.5 (total)",
+   "familia": "Tendencias",
+   "nivel": "Alta",
+   "prob": 0.79,
+   "cuota_min": 1.33,
+   "cuota_justa": 1.27,
+   "cuota_mercado": null,
+   "ev_pct": null,
+   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
+   "stake_pct": 2.0
+  }
+ ],
+ "descartados": {
+  "prob o nivel insuficiente": 55
+ },
  "criterios": {
   "max": 3,
   "prob_min": 0.7,
@@ -24,5 +75,5 @@
   "tope_diario_pct": 6.0,
   "max_por_liga": 2
  },
- "mensaje": "Hoy no hay picks buenos. No apostar también es una decisión."
+ "mensaje": "Picks de hoy:\n• West Brom vs Preston (Championship · 19:45 UTC)\n  Tarjetas: menos de 5.5 (total) · 80% · cuota mínima 1.32 (compárala con tu casa)\n• Tottenham vs Brighton (Premier League · 19:30 UTC)\n  Más de 1.5 goles · 80% · cuota mínima 1.32 (compárala con tu casa)\n• Middlesbrough vs Bolton (Championship · 19:45 UTC)\n  Tarjetas: menos de 4.5 (total) · 79% · cuota mínima 1.33 (compárala con tu casa)\nStake sugerido 2.0% de tu banca por pick (tope del día 6.0% en total). Es una probabilidad, no una garantía."
 }

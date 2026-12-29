@@ -473,7 +473,7 @@
   "cuota": 1.96,
   "ev_pct": 22.9,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 1
  },
  {
   "id": "401910209|Hándicap|Golden State Warriors",
@@ -490,7 +490,7 @@
   "cuota": 1.95,
   "ev_pct": 22.4,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 1
  },
  {
   "id": "401910208|Hándicap|Boston Celtics",
@@ -507,7 +507,7 @@
   "cuota": 2.0,
   "ev_pct": 14.4,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 1
  },
  {
   "id": "401910210|Hándicap|Minnesota Timberwolves",
@@ -524,6 +524,6 @@
   "cuota": 2.03,
   "ev_pct": 7.4,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 1
  }
 ]

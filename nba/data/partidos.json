@@ -15421,36 +15421,36 @@
   "fecha": "2026-12-29T00:30Z",
   "local": "Toronto Raptors",
   "visita": "New Orleans Pelicans",
-  "pl": null,
-  "pv": null,
-  "final": false
+  "pl": 108,
+  "pv": 95,
+  "final": true
  },
  {
   "id": "401910208",
   "fecha": "2026-12-29T01:00Z",
   "local": "Boston Celtics",
   "visita": "Cleveland Cavaliers",
-  "pl": null,
-  "pv": null,
-  "final": false
+  "pl": 134,
+  "pv": 120,
+  "final": true
  },
  {
   "id": "401910209",
   "fecha": "2026-12-29T02:00Z",
   "local": "Phoenix Suns",
   "visita": "Golden State Warriors",
-  "pl": null,
-  "pv": null,
-  "final": false
+  "pl": 110,
+  "pv": 107,
+  "final": true
  },
  {
   "id": "401910210",
   "fecha": "2026-12-29T03:30Z",
   "local": "Denver Nuggets",
   "visita": "Minnesota Timberwolves",
-  "pl": null,
-  "pv": null,
-  "final": false
+  "pl": 101,
+  "pv": 113,
+  "final": true
  },
  {
   "id": "401910211",
