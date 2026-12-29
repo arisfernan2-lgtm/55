@@ -1,0 +1,15 @@
+name: Probar árbitros antes del partido
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - run: python tools/probar_arbitros.py
+        env:
+          API_KEY_FD: ${{ secrets.API_KEY_FD }}
