@@ -1,29 +1,29 @@
 {
  "Atlanta Hawks": [
   {
-   "jugador": "CJ McCollum",
-   "estado": "Out",
-   "detalle": "Atlanta recalled McCollum (calf) from the G League's College Park Skyhawks on Sunday."
-  },
-  {
-   "jugador": "Corey Kispert",
-   "estado": "Day-To-Day",
-   "detalle": "Kispert (personal) has been ruled out for Sunday's game against the Spurs."
-  },
-  {
    "jugador": "Mouhamed Gueye",
    "estado": "Out",
-   "detalle": "Atlanta recalled Gueye (foot) from the G League's College Park Skyhawks on Sunday."
+   "detalle": "Gueye (foot) will be re-evaluated in approximately two weeks, Brad Rowland of the Locked On Podcast Network reports."
   },
   {
    "jugador": "Aaron Wiggins",
    "estado": "Out",
-   "detalle": "Wiggins has been diagnosed with left Achilles tendinitis and will be re-evaluated in 10-14 days, Brad Rowland of the Locked On Podcast Netwo"
+   "detalle": "Wiggins (left Achilles tendinitis) is progressing in his rehabilitation and will be re-evaluated in approximately seven to 10 days, per Brad"
   },
   {
    "jugador": "Jalen Johnson",
    "estado": "Out",
-   "detalle": "Johnson will be re-evaluated in approximately 10-14 days due to a sprained left ankle, Kevin Chouinard of the Hawks' official site reports."
+   "detalle": "Johnson (ankle) has progressed to on-court activities and he'll be re-evaluated in 7-10 days, Brad Rowland of the Locked On Podcast Network "
+  },
+  {
+   "jugador": "Corey Kispert",
+   "estado": "Day-To-Day",
+   "detalle": "Kispert (personal) is listed as questionable for Tuesday's game against Chicago."
+  },
+  {
+   "jugador": "CJ McCollum",
+   "estado": "Out",
+   "detalle": "McCollum (calf) is listed as questionable for Tuesday's game against the Bulls."
   },
   {
    "jugador": "Asa Newell",
@@ -45,19 +45,19 @@
  ],
  "Charlotte Hornets": [
   {
+   "jugador": "Moussa Diabate",
+   "estado": "Out",
+   "detalle": "Diabate (concussion-like symptoms) is listed as probable for Tuesday's game against Orlando."
+  },
+  {
    "jugador": "Coby White",
-   "estado": "Day-To-Day",
-   "detalle": "White (groin) will be re-evaluated after Sunday's game at Miami, Owen Watterson of Buzz City Breakdown reports."
+   "estado": "Out",
+   "detalle": "White (groin) won't play Tuesday against the Magic."
   },
   {
    "jugador": "Naz Reid",
    "estado": "Day-To-Day",
-   "detalle": "Reid (knee) has been ruled out for Sunday's game against the Heat."
-  },
-  {
-   "jugador": "Moussa Diabate",
-   "estado": "Out",
-   "detalle": "Diabate (concussion-like symptoms) has been ruled out for Sunday's game against Miami."
+   "detalle": "Reid (right patellar tendinopathy) is probable for Tuesday's game against Orlando."
   },
   {
    "jugador": "Kon Knueppel",
@@ -91,9 +91,19 @@
  ],
  "Dallas Mavericks": [
   {
+   "jugador": "Tobi Lawal",
+   "estado": "Out",
+   "detalle": "Lawal (ankle) has been ruled out for Tuesday's game against the Heat."
+  },
+  {
+   "jugador": "P.J. Washington",
+   "estado": "Out",
+   "detalle": "Washington (finger) will remain on the inactive list for Tuesday's game against the Heat."
+  },
+  {
    "jugador": "Kyrie Irving",
    "estado": "Out",
-   "detalle": "Head coach Dusty May said Monday that Irving (knee) is moving well and can be considered day-to-day, Ron Harrod Jr. of DLLS Sports reports."
+   "detalle": "Irving (left knee injury management) is out for Tuesday's game against the Heat."
   },
   {
    "jugador": "Dereck Lively II",
@@ -101,19 +111,9 @@
    "detalle": "Dallas recalled Lively (foot) from the G League's Texas Legends on Sunday."
   },
   {
-   "jugador": "Tobi Lawal",
-   "estado": "Day-To-Day",
-   "detalle": "Lawal (ankle) is out for Saturday's game against the Suns."
-  },
-  {
    "jugador": "Jett Howard",
    "estado": "Out",
    "detalle": "Howard (knee) has been ruled out for Wednesday's game against the Kings."
-  },
-  {
-   "jugador": "P.J. Washington",
-   "estado": "Out",
-   "detalle": "Washington (finger) will miss at least one week, Mike Curtis of The Dallas Morning News reports."
   }
  ],
  "Denver Nuggets": [
@@ -162,6 +162,11 @@
  ],
  "Golden State Warriors": [
   {
+   "jugador": "Stephen Curry",
+   "estado": "Out",
+   "detalle": "The Warriors announced Monday that Curry has been diagnosed with a right knee bone bruise and is considered day-to-day."
+  },
+  {
    "jugador": "Draymond Green",
    "estado": "Out",
    "detalle": "Green will not play in Monday's game against the Suns, Danny Emerman of SFStandard.com reports."
@@ -175,11 +180,6 @@
    "jugador": "Al Horford",
    "estado": "Out",
    "detalle": "Horford will not play in Monday's game against the Suns for rest purposes, Nick Friedell of The Athletic reports."
-  },
-  {
-   "jugador": "Stephen Curry",
-   "estado": "Out",
-   "detalle": "Curry hyperextended his right knee during Sunday's game against the Timberwolves and is out for Monday's game against the Suns, Anthony Slat"
   },
   {
    "jugador": "Moses Moody",
@@ -199,19 +199,14 @@
  ],
  "Indiana Pacers": [
   {
+   "jugador": "Jarace Walker",
+   "estado": "Day-To-Day",
+   "detalle": "Walker (illness) is listed as questionable for Tuesday's game against the Clippers."
+  },
+  {
    "jugador": "Pascal Siakam",
    "estado": "Day-To-Day",
-   "detalle": "Siakam (personal) has been ruled out for Sunday's game at Denver."
-  },
-  {
-   "jugador": "Aaron Nesmith",
-   "estado": "Day-To-Day",
-   "detalle": "Nesmith (ankle) has been ruled out for Sunday's game against the Nuggets."
-  },
-  {
-   "jugador": "Johnny Furphy",
-   "estado": "Day-To-Day",
-   "detalle": "Furphy (knee) is out for Sunday's game against the Nuggets, Jeremiah Johnson of FanDuel Sports Network Indiana reports."
+   "detalle": "Siakam (personal reasons) is questionable for Tuesday's game against the Clippers."
   },
   {
    "jugador": "Tyrese Haliburton",
@@ -231,24 +226,19 @@
  ],
  "LA Clippers": [
   {
-   "jugador": "Baba Miller",
-   "estado": "Day-To-Day",
-   "detalle": "Miller (foot) has been ruled out for Sunday's game against the 76ers, Tomer Azarly of ClutchPoints.com reports."
+   "jugador": "Isaiah Jackson",
+   "estado": "Out",
+   "detalle": "Jackson (illness) is listed as questionable for Tuesday's game against the Pacers, per Tomer Azarly of ClutchPoints.com."
   },
   {
-   "jugador": "Brandon Ingram",
+   "jugador": "Baba Miller",
    "estado": "Day-To-Day",
-   "detalle": "Ingram (heel injury management) has been ruled out for Sunday's game against the 76ers."
+   "detalle": "Miller (foot) is questionable for Tuesday's game against Indiana, per Tomer Azarly of ClutchPoints.com."
   },
   {
    "jugador": "Darius Garland",
    "estado": "Day-To-Day",
-   "detalle": "Garland (ankle) has been ruled out for Sunday's game against Philadelphia."
-  },
-  {
-   "jugador": "Isaiah Jackson",
-   "estado": "Out",
-   "detalle": "Jackson (illness) has been ruled out for Sunday's game against Philadelphia."
+   "detalle": "Garland (ankle) is questionable for Tuesday's game against Indiana, per Tomer Azarly of ClutchPoints.com."
   },
   {
    "jugador": "Bradley Beal",
@@ -264,8 +254,8 @@
  "Los Angeles Lakers": [
   {
    "jugador": "Cameron Carr",
-   "estado": "Day-To-Day",
-   "detalle": "Carr (hip) is out for Sunday's game against the Grizzlies, Thuc Nhi Nguyen of the Los Angeles Times reports."
+   "estado": "Out",
+   "detalle": "Carr (hip) is out for Tuesday's game against the Rockets."
   },
   {
    "jugador": "Luka Doncic",
@@ -275,14 +265,14 @@
  ],
  "Memphis Grizzlies": [
   {
-   "jugador": "Kris Murray",
-   "estado": "Day-To-Day",
-   "detalle": "Murray (back) is out for Sunday's game against the Lakers."
-  },
-  {
    "jugador": "Quinten Post",
    "estado": "Out",
-   "detalle": "Post (ankle) has been ruled out for Sunday's game against the Lakers."
+   "detalle": "Post (ankle) has been ruled out for Tuesday's game against the Spurs."
+  },
+  {
+   "jugador": "Kris Murray",
+   "estado": "Day-To-Day",
+   "detalle": "Murray (back) is questionable for Tuesday's game versus the Spurs."
   },
   {
    "jugador": "Karim Lopez",
@@ -329,6 +319,11 @@
  ],
  "Minnesota Timberwolves": [
   {
+   "jugador": "Jonathan Kuminga",
+   "estado": "Out",
+   "detalle": "Kuminga (right shoulder AC joint sprain) is expected to miss three to four weeks, per Shams Charania of ESPN."
+  },
+  {
    "jugador": "Joan Beringer",
    "estado": "Out",
    "detalle": "Beringer (knee) has been ruled out for Monday's game at Denver."
@@ -342,11 +337,6 @@
    "jugador": "Terrence Shannon Jr.",
    "estado": "Out",
    "detalle": "Shannon (wrist) remains out for Monday's game against Minnesota, per Vinny Benedetto of The Denver Gazette."
-  },
-  {
-   "jugador": "Jonathan Kuminga",
-   "estado": "Out",
-   "detalle": "Kuminga (shoulder) has been ruled out for Monday's game at Denver."
   },
   {
    "jugador": "Bones Hyland",
@@ -378,24 +368,9 @@
  ],
  "Oklahoma City Thunder": [
   {
-   "jugador": "Isaiah Hartenstein",
-   "estado": "Day-To-Day",
-   "detalle": "Hartenstein (back) has been ruled out for Sunday's game against the Rockets."
-  },
-  {
-   "jugador": "Shai Gilgeous-Alexander",
-   "estado": "Day-To-Day",
-   "detalle": "Gilgeous-Alexander (ankle) has been ruled out for Sunday's game against the Rockets."
-  },
-  {
-   "jugador": "Alex Caruso",
-   "estado": "Day-To-Day",
-   "detalle": "Caruso is out for Sunday's game against the Rockets due to left ankle soreness."
-  },
-  {
    "jugador": "Jaylin Williams",
    "estado": "Out",
-   "detalle": "Williams (illness) won't play in Sunday's game against the Rockets."
+   "detalle": "Williams (illness) is out for Tuesday's game against the Bucks."
   },
   {
    "jugador": "Ajay Mitchell",
@@ -462,9 +437,14 @@
  ],
  "Philadelphia 76ers": [
   {
+   "jugador": "Joel Embiid",
+   "estado": "Day-To-Day",
+   "detalle": "Embiid (ankle) is listed as questionable for Tuesday's game against the Kings."
+  },
+  {
    "jugador": "LeBron James",
    "estado": "Day-To-Day",
-   "detalle": "James (back) has been ruled out for Sunday's game against the Clippers."
+   "detalle": "James (back) is listed as questionable for Tuesday's game against the Kings."
   },
   {
    "jugador": "Ariel Hukporti",
@@ -491,11 +471,6 @@
  ],
  "Portland Trail Blazers": [
   {
-   "jugador": "Robert Williams III",
-   "estado": "Day-To-Day",
-   "detalle": "Williams (rest) has been ruled out for Sunday's game against Detroit."
-  },
-  {
    "jugador": "Donovan Clingan",
    "estado": "Day-To-Day",
    "detalle": "Clingan will not return to Sunday's game against the Pistons due to a right ankle injury."
@@ -519,8 +494,8 @@
  "Sacramento Kings": [
   {
    "jugador": "Leaky Black",
-   "estado": "Day-To-Day",
-   "detalle": "Black (ankle) won't play in Sunday's game against the Jazz."
+   "estado": "Out",
+   "detalle": "Black (ankle) won't play in Tuesday's game against the 76ers."
   },
   {
    "jugador": "Keegan Murray",
@@ -535,14 +510,14 @@
  ],
  "San Antonio Spurs": [
   {
-   "jugador": "Victor Wembanyama",
-   "estado": "Day-To-Day",
-   "detalle": "Wembanyama (ankle) has been ruled out for Sunday's game against the Hawks, Matt Guzman of SI.com reports."
-  },
-  {
    "jugador": "Jordan McLaughlin",
    "estado": "Day-To-Day",
-   "detalle": "McLaughlin (illness) has been ruled out for Sunday's game against Atlanta."
+   "detalle": "McLaughlin (illness) is questionable for Tuesday's game against the Grizzlies."
+  },
+  {
+   "jugador": "Victor Wembanyama",
+   "estado": "Day-To-Day",
+   "detalle": "Wembanyama (left ankle sprain) is questionable for Tuesday's game against the Grizzlies."
   },
   {
    "jugador": "Maliq Brown",
@@ -570,16 +545,6 @@
    "jugador": "Scottie Barnes",
    "estado": "Out",
    "detalle": "Barnes (right knee strain) has resumed on-court activities as part of his return-to-play progression and will be re-evaluated in one week, p"
-  },
-  {
-   "jugador": "Nate Bittle",
-   "estado": "Day-To-Day",
-   "detalle": "Bittle (shin) has been downgraded to probable for Monday's game against New Orleans."
-  },
-  {
-   "jugador": "Jamison Battle",
-   "estado": "Day-To-Day",
-   "detalle": "Battle (ankle) is listed as questionable for Monday's game against the Pelicans, Vivek Jacob of the Raptors' official site reports."
   },
   {
    "jugador": "Trayce Jackson-Davis",

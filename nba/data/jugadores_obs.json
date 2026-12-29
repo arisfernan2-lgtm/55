@@ -1181,5 +1181,47 @@
   "k5": "5/5",
   "min": 21.8,
   "r": null
+ },
+ {
+  "id": "401910219|Austin Reaves|ast",
+  "ev": "401910219",
+  "fecha": "2026-12-30",
+  "partido": "Houston Rockets @ Los Angeles Lakers",
+  "jugador": "Austin Reaves",
+  "equipo": "Los Angeles Lakers",
+  "met": "ast",
+  "L": 5.5,
+  "k10": "8/10",
+  "k5": "4/5",
+  "min": 35.7,
+  "r": null
+ },
+ {
+  "id": "401910219|Amen Thompson|tpm",
+  "ev": "401910219",
+  "fecha": "2026-12-30",
+  "partido": "Houston Rockets @ Los Angeles Lakers",
+  "jugador": "Amen Thompson",
+  "equipo": "Houston Rockets",
+  "met": "tpm",
+  "L": 0.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 32.0,
+  "r": null
+ },
+ {
+  "id": "401910219|Marcus Smart|pra",
+  "ev": "401910219",
+  "fecha": "2026-12-30",
+  "partido": "Houston Rockets @ Los Angeles Lakers",
+  "jugador": "Marcus Smart",
+  "equipo": "Houston Rockets",
+  "met": "pra",
+  "L": 10.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 23.6,
+  "r": null
  }
 ]

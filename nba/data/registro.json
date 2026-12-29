@@ -508,5 +508,22 @@
   "ev_pct": 14.4,
   "stake_pct": 1.0,
   "resultado": null
+ },
+ {
+  "id": "401910210|Hándicap|Minnesota Timberwolves",
+  "game_id": "401910210",
+  "dia": "2026-12-29",
+  "inicio": "2026-12-29T03:30Z",
+  "partido": "Denver Nuggets vs Minnesota Timberwolves",
+  "local": "Denver Nuggets",
+  "mercado": "Hándicap",
+  "seleccion": "Minnesota Timberwolves",
+  "linea": 5.5,
+  "prob_modelo": 0.5291,
+  "prob_mercado": 0.4917,
+  "cuota": 2.03,
+  "ev_pct": 7.4,
+  "stake_pct": 1.0,
+  "resultado": null
  }
 ]
