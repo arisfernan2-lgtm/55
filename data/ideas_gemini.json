@@ -1,0 +1,49 @@
+{
+ "fecha": "2026-12-29",
+ "modelo": "gemini-3.5-flash",
+ "aviso": "Hipótesis generadas por IA: no son hechos ni consejos. Solo pasan al sistema si superan un backtest.",
+ "ideas": [
+  {
+   "titulo": "Ajuste dinámico de la tasa de decaimiento temporal ($ξ$) según densidad de calendario",
+   "hipotesis": "Los datos históricos lejanos de un equipo pierden relevancia predictiva mucho más rápido cuando el equipo atraviesa periodos de alta densidad de partidos (≥3 partidos en 8 días).",
+   "por_que_podria_funcionar": "El parámetro de decaimiento en Dixon-Coles suele tratarse como constante, pero la fatiga y las rotaciones forzadas cambian la tasa a la que la forma previa de un equipo deja de ser representativa.",
+   "como_probarla": "Calcular un índice de densidad de partidos por equipo basado únicamente en las fechas del calendario histórico. Ajustar el parámetro de peso temporal $ξ$ como una función lineal de dicho índice utilizando una ventana expandible (rolling backtest) y medir la mejora en el Brier Score global.",
+   "riesgo_de_autoengano": "Confundir el ruido propio de las rotaciones de plantilla con una señal estructural de fatiga, sobreajustando el factor de decaimiento a rachas puntuales."
+  },
+  {
+   "titulo": "Normalización de promedios de córners por 'estado de marcador' implícito del mercado",
+   "hipotesis": "La brecha negativa en córners (-0.0123) se debe a que el modelo no corrige los promedios históricos por el tiempo estimado que cada equipo pasa ganando o perdiendo.",
+   "por_que_podria_funcionar": "Los equipos que pasan mucho tiempo perdiendo acumulan un volumen artificialmente alto de disparos y córners al final de los partidos; si el modelo asume ese volumen como su nivel base neutral, sobreestime sus córners futuros.",
+   "como_probarla": "Usar las cuotas de cierre 1X2 y Over/Under pasadas junto con los resultados finales para imputar el tiempo medio en ventaja/desventaja. Ponderar el promedio de córners históricos según el sesgo del marcador en esos partidos pasados antes de alimentar el modelo Poisson.",
+   "riesgo_de_autoengano": "Crear un modelo de corrección del estado del partido demasiado complejo que termine introduciendo varianza adicional en ligas con pocos partidos jugados."
+  },
+  {
+   "titulo": "Índice de Entropía de Agresividad del Jugador para el mercado de tarjetas y faltas",
+   "hipotesis": "Los equipos cuyas faltas están altamente concentradas en 2 o 3 jugadores sufren desviaciones drásticas en tarjetas ante árbitros estrictos en comparación con equipos con indisciplina distribuida.",
+   "por_que_podria_funcionar": "Aprovechando los datos de ESPN a nivel de jugador desde octubre de 2026, se puede calcular el coeficiente de Gini de faltas/tarjetas por equipo. Un árbitro riguroso sancionará más rápido a un equipo con un 'foco' claro de faltas que a uno donde las faltas se reparten entre 10 jugadores.",
+   "como_probarla": "Calcular el Gini de faltas por equipo utilizando exclusivamente partidos pasados de ESPN. Incluir una interacción multiplicativa entre el Gini del equipo y la media histórica de tarjetas del árbitro registrado en football-data, evaluando el sesgo en celdas como La Liga 2 o Süper Lig.",
+   "riesgo_de_autoengano": "El horizonte corto de datos de jugadores (desde octubre 2026) puede generar coeficientes de Gini ruidosos que no reflejen el comportamiento real a largo plazo."
+  },
+  {
+   "titulo": "Modelo bivariado de conversión lineal Tiro a Puerta -> Córner por arquitectura de liga",
+   "hipotesis": "El mercado de córners comete errores sistemáticos por liga porque la tasa de conversión de tiros a puerta a córners depende del estilo táctico predominante de cada competición.",
+   "por_que_podria_funcionar": "En ligas con juego más directo o centros al área (e.g., Primeira Liga), la proporción de disparos bloqueados o desviados a córner es estructuralmente diferente a ligas de posesión interna. La brecha en Primeira Liga (-0.0981 en h2) sugiere este desacoplamiento.",
+   "como_probarla": "Modelar conjuntamente los tiros a puerta y córners usando una cópula o distribución de Poisson bivariada parametrizada específicamente por liga con datos históricos de football-data. Comparar el Brier Score frente al modelo Dixon-Coles independiente.",
+   "riesgo_de_autoengano": "Propagación de errores en cascada si la predicción previa de tiros a puerta falla y distorsiona la predicción de córners."
+  },
+  {
+   "titulo": "Shrinkage Bayesiano de 'Valor de Precio' condicionado a la liquidez implícita del 1X2",
+   "hipotesis": "El pobre rendimiento en la familia 'Valor de Precio' (brecha -0.0427) se debe a selección adversaria en cuotas donde el modelo discrepa fuertemente del mercado de cierre.",
+   "por_que_podria_funcionar": "Cuando el modelo difiere mucho de la cuota de cierre 1X2/Totales, suele ser porque el mercado procesó información no estructurada que el modelo no ve. Aplicar un encogimiento (shrinkage) de la probabilidad del modelo hacia la del mercado reduce el sesgo de selección adversaria.",
+   "como_probarla": "Aplicar una regresión isotónica o ajuste Platt que pondere la probabilidad predicha en función de la distancia absoluta respecto a la probabilidad implícita del mercado de cierre, evaluando la calibración resultante en la submuestra de 'Valor de precio'.",
+   "riesgo_de_autoengano": "Destruir la poca ventaja (alpha) genuina del modelo al encoger excesivamente todas las predicciones hacia un mercado que no siempre es 100% eficiente en mercados secundarios."
+  },
+  {
+   "titulo": "Interacción entre la 'Tasa de Provocación' visitante y la severidad del árbitro",
+   "hipotesis": "El número total de faltas y tarjetas en un partido depende fuertemente de la interacción no lineal entre la tasa de faltas recibidas por el visitante fuera de casa y el perfil del árbitro.",
+   "por_que_podria_funcionar": "Los equipos visitantes que tienden a recibir muchas faltas fuerzan al árbitro a tomar decisiones tempranas. Si el árbitro asignado tiene una media alta de tarjetas per cápita, el límite de tolerancia se rompe antes, generando un salto discreto en la distribución de tarjetas.",
+   "como_probarla": "Construir un modelo de regresión Binomial Negativa para faltas y tarjetas donde la variable explicativa clave sea el término de interacción `(faltas_recibidas_visitante_rolling) * (media_tarjetas_arbitro_rolling)`. Evaluar el impacto en ligas de alta volatilidad como la Super League de Grecia.",
+   "riesgo_de_autoengano": "Encontrar falsas interacciones significativas debido al tamaño reducido de muestra por árbitro en ligas pequeñas."
+  }
+ ]
+}
