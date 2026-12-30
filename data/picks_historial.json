@@ -538,5 +538,17 @@
   "prob": 0.8,
   "cuota_min": 1.32,
   "stake_pct": 2.0
+ },
+ {
+  "dia": "2026-12-30",
+  "partido": "Dundee United vs Celtic",
+  "liga": "Scottish Premiership",
+  "fecha": "2026-12-30",
+  "mercado": "Celtic (empate no apuesta)",
+  "familia": "Resultado",
+  "nivel": "Alta",
+  "prob": 0.795,
+  "cuota_min": 1.32,
+  "stake_pct": 2.0
  }
 ]

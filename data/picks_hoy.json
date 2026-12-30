@@ -1,40 +1,8 @@
 {
- "generado": "2026-12-30 10:25",
+ "generado": "2026-12-30 23:07",
  "fecha_colombia": "2026-12-30",
- "n_picks": 3,
+ "n_picks": 2,
  "picks": [
-  {
-   "partido": "Ipswich vs Chelsea",
-   "liga": "Premier League",
-   "fecha": "2026-12-30",
-   "hora_utc": "20:15",
-   "mercado": "Más de 1.5 goles",
-   "familia": "Tendencias",
-   "nivel": "Alta",
-   "prob": 0.826,
-   "cuota_min": 1.27,
-   "cuota_justa": 1.21,
-   "cuota_mercado": null,
-   "ev_pct": null,
-   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
-   "stake_pct": 2.0
-  },
-  {
-   "partido": "Crystal Palace vs Bournemouth",
-   "liga": "Premier League",
-   "fecha": "2026-12-30",
-   "hora_utc": "19:30",
-   "mercado": "Más de 1.5 goles",
-   "familia": "Goles",
-   "nivel": "Alta",
-   "prob": 0.816,
-   "cuota_min": 1.29,
-   "cuota_justa": 1.23,
-   "cuota_mercado": null,
-   "ev_pct": null,
-   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
-   "stake_pct": 2.0
-  },
   {
    "partido": "Kilmarnock vs Falkirk",
    "liga": "Scottish Premiership",
@@ -50,11 +18,27 @@
    "ev_pct": null,
    "tipo_cuota": "solo cuota mínima: compárala con tu casa",
    "stake_pct": 2.0
+  },
+  {
+   "partido": "Dundee United vs Celtic",
+   "liga": "Scottish Premiership",
+   "fecha": "2026-12-30",
+   "hora_utc": "19:45",
+   "mercado": "Celtic (empate no apuesta)",
+   "familia": "Resultado",
+   "nivel": "Alta",
+   "prob": 0.795,
+   "cuota_min": 1.32,
+   "cuota_justa": 1.26,
+   "cuota_mercado": null,
+   "ev_pct": null,
+   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
+   "stake_pct": 2.0
   }
  ],
  "descartados": {
-  "prob o nivel insuficiente": 49,
-  "tope de picks por liga": 2
+  "prob o nivel insuficiente": 20,
+  "tope de picks por liga": 4
  },
  "criterios": {
   "max": 3,
@@ -76,5 +60,5 @@
   "tope_diario_pct": 6.0,
   "max_por_liga": 2
  },
- "mensaje": "Picks de hoy:\n• Ipswich vs Chelsea (Premier League · 20:15 UTC)\n  Más de 1.5 goles · 83% · cuota mínima 1.27 (compárala con tu casa)\n• Crystal Palace vs Bournemouth (Premier League · 19:30 UTC)\n  Más de 1.5 goles · 82% · cuota mínima 1.29 (compárala con tu casa)\n• Kilmarnock vs Falkirk (Scottish Premiership · 19:45 UTC)\n  Más de 1.5 goles · 80% · cuota mínima 1.32 (compárala con tu casa)\nStake sugerido 2.0% de tu banca por pick (tope del día 6.0% en total). Es una probabilidad, no una garantía."
+ "mensaje": "Picks de hoy:\n• Kilmarnock vs Falkirk (Scottish Premiership · 19:45 UTC)\n  Más de 1.5 goles · 80% · cuota mínima 1.32 (compárala con tu casa)\n• Dundee United vs Celtic (Scottish Premiership · 19:45 UTC)\n  Celtic (empate no apuesta) · 80% · cuota mínima 1.32 (compárala con tu casa)\nStake sugerido 2.0% de tu banca por pick (tope del día 6.0% en total). Es una probabilidad, no una garantía."
 }
