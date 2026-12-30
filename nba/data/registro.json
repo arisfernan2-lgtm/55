@@ -541,7 +541,7 @@
   "cuota": 1.92,
   "ev_pct": 24.6,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 0
  },
  {
   "id": "401910218|Hándicap|Sacramento Kings",
@@ -558,7 +558,7 @@
   "cuota": 2.0,
   "ev_pct": 22.1,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 0
  },
  {
   "id": "401910214|Total|Más",
@@ -575,6 +575,6 @@
   "cuota": 1.93,
   "ev_pct": 20.3,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 0
  }
 ]

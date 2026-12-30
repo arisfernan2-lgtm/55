@@ -149,29 +149,24 @@
  ],
  "Golden State Warriors": [
   {
-   "jugador": "Anthony Davis",
-   "estado": "Day-To-Day",
-   "detalle": "The Wizards are trading Davis to the Warriors in exchange for Draymond Green, Kristaps Porzingis, Moses Moody and an unprotected 2032 first-"
-  },
-  {
-   "jugador": "Al Horford",
-   "estado": "Day-To-Day",
-   "detalle": "Horford will not play in Monday's game against the Suns for rest purposes, Nick Friedell of The Athletic reports."
-  },
-  {
-   "jugador": "Stephen Curry",
-   "estado": "Day-To-Day",
-   "detalle": "The Warriors announced Monday that Curry has been diagnosed with a right knee bone bruise and is considered day-to-day."
-  },
-  {
    "jugador": "Will Richard",
    "estado": "Day-To-Day",
-   "detalle": "Richard won't return to Monday's game against the Suns due to lower back soreness."
+   "detalle": "Richard (back) is listed as questionable for Wednesday's game against the Rockets."
   },
   {
    "jugador": "De'Anthony Melton",
    "estado": "Out",
-   "detalle": "Head coach Steve Kerr stated postgame Sunday that Melton (knee) is out for Monday's game against the Suns, Nick Friedell of The Athletic rep"
+   "detalle": "Melton (knee) has been ruled out for Wednesday's game against the Rockets."
+  },
+  {
+   "jugador": "Stephen Curry",
+   "estado": "Out",
+   "detalle": "Curry (knee) has been ruled out for Wednesday's game against Houston."
+  },
+  {
+   "jugador": "Anthony Davis",
+   "estado": "Out",
+   "detalle": "Davis (trade pending) will not play in Wednesday's game against the Rockets, Anthony Slater of ESPN.com reports."
   },
   {
    "jugador": "Jimmy Butler III",
@@ -183,7 +178,7 @@
   {
    "jugador": "Tari Eason",
    "estado": "Day-To-Day",
-   "detalle": "Eason (thigh) is questionable for Tuesday's game against the Lakers."
+   "detalle": "Eason (thigh) has been ruled out for Tuesday's game against the Lakers, Benjamin Royer of The Orange County Register reports."
   }
  ],
  "Indiana Pacers": [
@@ -222,26 +217,21 @@
  ],
  "Los Angeles Lakers": [
   {
-   "jugador": "Luka Doncic",
-   "estado": "Day-To-Day",
-   "detalle": "Doncic (quadriceps) is listed as questionable for Tuesday's game against the Rockets."
-  },
-  {
    "jugador": "Cameron Carr",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Carr (hip) is out for Tuesday's game against the Rockets."
   }
  ],
  "Memphis Grizzlies": [
   {
+   "jugador": "Kris Murray",
+   "estado": "Out",
+   "detalle": "Murray (back) has been ruled out for Tuesday's game against the Spurs."
+  },
+  {
    "jugador": "Quinten Post",
    "estado": "Out",
    "detalle": "Post (ankle) has been ruled out for Tuesday's game against the Spurs."
-  },
-  {
-   "jugador": "Kris Murray",
-   "estado": "Day-To-Day",
-   "detalle": "Murray (back) is questionable for Tuesday's game versus the Spurs."
   },
   {
    "jugador": "Karim Lopez",
@@ -272,18 +262,18 @@
  "Milwaukee Bucks": [
   {
    "jugador": "Ryan Rollins",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Rollins (lumbar spine spasm) is out for Tuesday's game against the Thunder."
+  },
+  {
+   "jugador": "Kyle Kuzma",
+   "estado": "Day-To-Day",
+   "detalle": "Kuzma (right external oblique muscle strain) is out for Tuesday's game against the Thunder."
   },
   {
    "jugador": "Jaime Jaquez Jr.",
    "estado": "Out",
    "detalle": "Jaquez (ankle) has been ruled out for Tuesday's game against the Thunder."
-  },
-  {
-   "jugador": "Kyle Kuzma",
-   "estado": "Out",
-   "detalle": "Kuzma (right external oblique muscle strain) is out for Tuesday's game against the Thunder."
   },
   {
    "jugador": "Myles Turner",
@@ -419,18 +409,8 @@
  "Philadelphia 76ers": [
   {
    "jugador": "Jaylen Brown",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Brown (left hamstring) is out for Tuesday's game against Sacramento, per Kris Rhim of ESPN.com."
-  },
-  {
-   "jugador": "Joel Embiid",
-   "estado": "Day-To-Day",
-   "detalle": "Embiid (ankle) is listed as questionable for Tuesday's game against the Kings."
-  },
-  {
-   "jugador": "LeBron James",
-   "estado": "Day-To-Day",
-   "detalle": "James (back) is listed as questionable for Tuesday's game against the Kings."
   },
   {
    "jugador": "Ariel Hukporti",
@@ -457,11 +437,6 @@
  ],
  "Portland Trail Blazers": [
   {
-   "jugador": "Donovan Clingan",
-   "estado": "Day-To-Day",
-   "detalle": "Clingan (ankle) is listed as questionable for Tuesday's game against the Nets."
-  },
-  {
    "jugador": "Vit Krejci",
    "estado": "Out",
    "detalle": "Krejci underwent surgery on his fractured left ankle Wednesday and will be re-evaluated in eight weeks, Brett Siegel of ClutchPoints.com rep"
@@ -473,6 +448,11 @@
   }
  ],
  "Sacramento Kings": [
+  {
+   "jugador": "Gabe Vincent",
+   "estado": "Day-To-Day",
+   "detalle": "Vincent (knee) won't return to Tuesday's game against the Sixers after injuring his right knee, Sean Cunningham of Fox 40 Sacramento reports"
+  },
   {
    "jugador": "Leaky Black",
    "estado": "Out",
@@ -490,16 +470,6 @@
   }
  ],
  "San Antonio Spurs": [
-  {
-   "jugador": "Jordan McLaughlin",
-   "estado": "Day-To-Day",
-   "detalle": "McLaughlin (illness) is questionable for Tuesday's game against the Grizzlies."
-  },
-  {
-   "jugador": "Victor Wembanyama",
-   "estado": "Day-To-Day",
-   "detalle": "Wembanyama (left ankle sprain) is questionable for Tuesday's game against the Grizzlies."
-  },
   {
    "jugador": "Maliq Brown",
    "estado": "Day-To-Day",
@@ -551,13 +521,8 @@
  "Utah Jazz": [
   {
    "jugador": "Jusuf Nurkic",
-   "estado": "Day-To-Day",
-   "detalle": "Nurkic (foot) has been ruled out for Sunday's game against the Kings."
-  },
-  {
-   "jugador": "Josh Okogie",
-   "estado": "Day-To-Day",
-   "detalle": "Okogie will not return to Sunday's game against the Kings due to a back injury."
+   "estado": "Out",
+   "detalle": "Nurkic (foot) has been ruled out for Wednesday's game against the Knicks."
   },
   {
    "jugador": "Josh Green",

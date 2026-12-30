@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-29 23:28",
- "n_consejos": 6687,
+ "generado": "2026-12-30 10:25",
+ "n_consejos": 6784,
  "n_alertas": 4,
  "estado": "4 tipos de alerta",
  "alertas": [
@@ -20,7 +20,7 @@
    "tipo": "pendiente_sin_resultado",
    "gravedad": "media",
    "detalle": "Consejos pendientes con fecha pasada y el partido no aparece en el histórico (¿aplazado o fecha equivocada?).",
-   "n": 33,
+   "n": 35,
    "ejemplos": [
     "N1_20261206_Den Haag_Excelsior (2026-12-06)",
     "UCL_20261208_Roma_Sp Lisbon (2026-12-08)",
@@ -36,16 +36,15 @@
    "tipo": "cuota_atipica_vs_consenso",
    "gravedad": "media",
    "detalle": "La mejor cuota supera en más de 20% a la media de las casas (en tus datos eso pasa en ~1-2% de las selecciones). No apuestes a esa cuota sin verificarla en tu casa.",
-   "n": 10,
+   "n": 7,
    "ejemplos": [
-    "T1_20261219_Konyaspor_Eyupspor: mejor cuota 20% sobre la media",
-    "E0_20261219_Bournemouth_Coventry: mejor cuota 20% sobre la media",
-    "T1_20261219_Galatasaray_Alanyaspor: mejor cuota 31% sobre la media",
     "G1_20261220_Olympiakos_Panetolikos: mejor cuota 48% sobre la media",
     "G1_20261220_Panathinaikos_Iraklis: mejor cuota 26% sobre la media",
     "N1_20261220_PSV Eindhoven_Zwolle: mejor cuota 27% sobre la media",
     "SP1_20261220_La Coruna_Real Madrid: mejor cuota 22% sobre la media",
-    "P1_20261222_Sp Lisbon_Estoril: mejor cuota 29% sobre la media"
+    "P1_20261222_Sp Lisbon_Estoril: mejor cuota 29% sobre la media",
+    "SC0_20261226_Celtic_Motherwell: mejor cuota 20% sobre la media",
+    "P1_20261228_Porto_Nacional: mejor cuota 29% sobre la media"
    ]
   },
   {

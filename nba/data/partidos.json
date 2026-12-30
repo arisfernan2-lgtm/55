@@ -15457,81 +15457,81 @@
   "fecha": "2026-12-30T00:00Z",
   "local": "Atlanta Hawks",
   "visita": "Chicago Bulls",
-  "pl": null,
-  "pv": null,
-  "final": false
+  "pl": 112,
+  "pv": 111,
+  "final": true
  },
  {
   "id": "401910212",
   "fecha": "2026-12-30T00:00Z",
   "local": "Charlotte Hornets",
   "visita": "Orlando Magic",
-  "pl": null,
-  "pv": null,
-  "final": false
+  "pl": 102,
+  "pv": 79,
+  "final": true
  },
  {
   "id": "401910213",
   "fecha": "2026-12-30T00:00Z",
   "local": "Indiana Pacers",
   "visita": "LA Clippers",
-  "pl": null,
-  "pv": null,
-  "final": false
+  "pl": 120,
+  "pv": 118,
+  "final": true
  },
  {
   "id": "401910214",
   "fecha": "2026-12-30T01:00Z",
   "local": "Dallas Mavericks",
   "visita": "Miami Heat",
-  "pl": null,
-  "pv": null,
-  "final": false
+  "pl": 115,
+  "pv": 99,
+  "final": true
  },
  {
   "id": "401910215",
   "fecha": "2026-12-30T01:00Z",
   "local": "Memphis Grizzlies",
   "visita": "San Antonio Spurs",
-  "pl": null,
-  "pv": null,
-  "final": false
+  "pl": 104,
+  "pv": 123,
+  "final": true
  },
  {
   "id": "401910216",
   "fecha": "2026-12-30T01:00Z",
   "local": "Oklahoma City Thunder",
   "visita": "Milwaukee Bucks",
-  "pl": null,
-  "pv": null,
-  "final": false
+  "pl": 116,
+  "pv": 104,
+  "final": true
  },
  {
   "id": "401910217",
   "fecha": "2026-12-30T03:00Z",
   "local": "Portland Trail Blazers",
   "visita": "Brooklyn Nets",
-  "pl": null,
-  "pv": null,
-  "final": false
+  "pl": 132,
+  "pv": 118,
+  "final": true
  },
  {
   "id": "401910218",
   "fecha": "2026-12-30T03:00Z",
   "local": "Sacramento Kings",
   "visita": "Philadelphia 76ers",
-  "pl": null,
-  "pv": null,
-  "final": false
+  "pl": 85,
+  "pv": 128,
+  "final": true
  },
  {
   "id": "401910219",
   "fecha": "2026-12-30T03:30Z",
   "local": "Los Angeles Lakers",
   "visita": "Houston Rockets",
-  "pl": null,
-  "pv": null,
-  "final": false
+  "pl": 131,
+  "pv": 113,
+  "final": true
  },
  {
   "id": "401910220",
