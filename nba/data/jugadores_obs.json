@@ -1843,5 +1843,47 @@
   "k5": "4/5",
   "min": 26.4,
   "r": null
+ },
+ {
+  "id": "401910235|Dylan Harper|ast",
+  "ev": "401910235",
+  "fecha": "2027-01-01",
+  "partido": "San Antonio Spurs @ Washington Wizards",
+  "jugador": "Dylan Harper",
+  "equipo": "San Antonio Spurs",
+  "met": "ast",
+  "L": 4.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 30.1,
+  "r": null
+ },
+ {
+  "id": "401910235|Alex Sarr|tpm",
+  "ev": "401910235",
+  "fecha": "2027-01-01",
+  "partido": "San Antonio Spurs @ Washington Wizards",
+  "jugador": "Alex Sarr",
+  "equipo": "Washington Wizards",
+  "met": "tpm",
+  "L": 1.5,
+  "k10": "8/10",
+  "k5": "5/5",
+  "min": 28.6,
+  "r": null
+ },
+ {
+  "id": "401910235|Alex Sarr|pra",
+  "ev": "401910235",
+  "fecha": "2027-01-01",
+  "partido": "San Antonio Spurs @ Washington Wizards",
+  "jugador": "Alex Sarr",
+  "equipo": "Washington Wizards",
+  "met": "pra",
+  "L": 14.5,
+  "k10": "8/10",
+  "k5": "4/5",
+  "min": 28.6,
+  "r": null
  }
 ]

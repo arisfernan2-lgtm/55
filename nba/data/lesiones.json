@@ -42,6 +42,11 @@
  ],
  "Charlotte Hornets": [
   {
+   "jugador": "Grant Williams",
+   "estado": "Out",
+   "detalle": "Williams (personal) has been ruled out for Thursday's game against the Spurs."
+  },
+  {
    "jugador": "Kon Knueppel",
    "estado": "Out",
    "detalle": "Knueppel (hamstring) is now practicing with the Hornets after progressing from individual activities, per Nick Carboni of WCNC Charlotte."
@@ -53,6 +58,11 @@
   }
  ],
  "Chicago Bulls": [
+  {
+   "jugador": "Tobe Awaka",
+   "estado": "Day-To-Day",
+   "detalle": "Awaka did not see the floor in Saturday's 115-106 loss to the Pistons."
+  },
   {
    "jugador": "Jalen Smith",
    "estado": "Out",
@@ -73,14 +83,14 @@
  ],
  "Dallas Mavericks": [
   {
-   "jugador": "Dereck Lively II",
-   "estado": "Out",
-   "detalle": "Lively (foot) was assigned to the G League's Texas Legends on Wednesday."
-  },
-  {
    "jugador": "Cooper Flagg",
    "estado": "Day-To-Day",
-   "detalle": "Flagg racked up 39 points (13-29 FG, 5-8 3Pt, 8-8 FT), 11 rebounds, 10 assists, three steals and three blocks across 37 minutes during Tuesd"
+   "detalle": "Flagg is expected to \"miss the start of 2027\" due to a muscle strain/deep bruise in his right arm, per NBA reporter Marc Stein."
+  },
+  {
+   "jugador": "Dereck Lively II",
+   "estado": "Out",
+   "detalle": "Dallas recalled Lively (foot) from the G League's Texas Legends on Wednesday."
   },
   {
    "jugador": "Tobi Lawal",
@@ -203,6 +213,11 @@
  ],
  "Indiana Pacers": [
   {
+   "jugador": "T.J. McConnell",
+   "estado": "Day-To-Day",
+   "detalle": "McConnell (hamstring injury management) is listed as questionable for Thursday's game against the Magic."
+  },
+  {
    "jugador": "Tyrese Haliburton",
    "estado": "Out",
    "detalle": "Haliburton (hamstring) will be re-evaluated in approximately three weeks, Tony East of Forbes.com reports."
@@ -247,6 +262,11 @@
  ],
  "Los Angeles Lakers": [
   {
+   "jugador": "Chris Manon",
+   "estado": "Day-To-Day",
+   "detalle": "Manon recorded 12 points (2-3 FG, 8-10 FT), five rebounds, one assist, one steal and one block in 12 minutes during Monday's 127-103 preseas"
+  },
+  {
    "jugador": "Cameron Carr",
    "estado": "Day-To-Day",
    "detalle": "Carr (right hip contusion) is listed as probable for Thursday's game against the Pelicans, per Trevor Lane of LakersNation.com."
@@ -287,6 +307,13 @@
    "jugador": "Richie Saunders",
    "estado": "Out",
    "detalle": "Saunders signed a two-way contract with the Grizzlies on Saturday, Shams Charania of ESPN reports."
+  }
+ ],
+ "Miami Heat": [
+  {
+   "jugador": "Tim Hardaway Jr.",
+   "estado": "Day-To-Day",
+   "detalle": "Hardaway ended with 13 points (4-7 FG, 3-5 3Pt, 2-4 FT), two rebounds and one assist across 10 minutes during Wednesday's 143-110 loss to th"
   }
  ],
  "Milwaukee Bucks": [
@@ -540,7 +567,7 @@
   {
    "jugador": "Immanuel Quickley",
    "estado": "Day-To-Day",
-   "detalle": "Quickley (finger) is out for Wednesday's game against the Wizards, Josh Lewenberg of TSN.ca reports."
+   "detalle": "Quickley (finger) is questionable for Friday's game against the Clippers, Michael Grange of Sportsnet.ca reports."
   },
   {
    "jugador": "Scottie Barnes",
@@ -559,6 +586,16 @@
   }
  ],
  "Utah Jazz": [
+  {
+   "jugador": "Chucky Hepburn",
+   "estado": "Day-To-Day",
+   "detalle": "The Raptors waived Hepburn (hamstring) on Monday, per Ryan Wolstat of the Toronto Sun."
+  },
+  {
+   "jugador": "Harrison Ingram",
+   "estado": "Day-To-Day",
+   "detalle": "Ingram was converted to a two-way contract by the Jazz on Saturday, Keith Smith of Spotrac.com reports."
+  },
   {
    "jugador": "Jaxson Hayes",
    "estado": "Day-To-Day",
@@ -595,11 +632,6 @@
    "jugador": "Kyshawn George",
    "estado": "Out",
    "detalle": "George (groin) has been ruled out for Wednesday's game against Toronto."
-  },
-  {
-   "jugador": "Felix Okpara",
-   "estado": "Day-To-Day",
-   "detalle": "Okpara (illness) is available for Friday's game against Toronto."
   },
   {
    "jugador": "Kristaps Porzingis",

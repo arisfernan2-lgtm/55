@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-31 10:21",
- "n_consejos": 6792,
+ "generado": "2026-12-31 18:23",
+ "n_consejos": 6806,
  "n_alertas": 4,
  "estado": "4 tipos de alerta",
  "alertas": [
@@ -47,7 +47,7 @@
    "tipo": "muestra_pequena",
    "gravedad": "baja",
    "detalle": "Grupos con menos de 20 cerrados y acierto extremo: no son conclusiones.",
-   "n": 13,
+   "n": 12,
    "ejemplos": [
     "Süper Lig (Turquía) · Resultado: 15/18",
     "Super League (Grecia) · Resultado: 12/12",
@@ -56,7 +56,7 @@
     "Bundesliga · Faltas: 9/9",
     "Bundesliga · Tiros: 5/6",
     "Ligue 1 · Faltas: 4/5",
-    "Premier League · Tiros: 13/16"
+    "Premier League · Tiros: 16/19"
    ]
   }
  ]
