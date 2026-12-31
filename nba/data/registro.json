@@ -592,7 +592,7 @@
   "cuota": 1.93,
   "ev_pct": 23.5,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 0
  },
  {
   "id": "401910224|Hándicap|Utah Jazz",
@@ -609,7 +609,7 @@
   "cuota": 2.02,
   "ev_pct": 19.4,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 1
  },
  {
   "id": "401910223|Total|Menos",
@@ -626,6 +626,6 @@
   "cuota": 1.96,
   "ev_pct": 18.3,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 0
  }
 ]

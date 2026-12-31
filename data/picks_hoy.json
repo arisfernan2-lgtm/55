@@ -1,45 +1,9 @@
 {
- "generado": "2026-12-30 23:07",
- "fecha_colombia": "2026-12-30",
- "n_picks": 2,
- "picks": [
-  {
-   "partido": "Kilmarnock vs Falkirk",
-   "liga": "Scottish Premiership",
-   "fecha": "2026-12-30",
-   "hora_utc": "19:45",
-   "mercado": "Más de 1.5 goles",
-   "familia": "Tendencias",
-   "nivel": "Alta",
-   "prob": 0.8,
-   "cuota_min": 1.32,
-   "cuota_justa": 1.25,
-   "cuota_mercado": null,
-   "ev_pct": null,
-   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
-   "stake_pct": 2.0
-  },
-  {
-   "partido": "Dundee United vs Celtic",
-   "liga": "Scottish Premiership",
-   "fecha": "2026-12-30",
-   "hora_utc": "19:45",
-   "mercado": "Celtic (empate no apuesta)",
-   "familia": "Resultado",
-   "nivel": "Alta",
-   "prob": 0.795,
-   "cuota_min": 1.32,
-   "cuota_justa": 1.26,
-   "cuota_mercado": null,
-   "ev_pct": null,
-   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
-   "stake_pct": 2.0
-  }
- ],
- "descartados": {
-  "prob o nivel insuficiente": 20,
-  "tope de picks por liga": 4
- },
+ "generado": "2026-12-31 10:21",
+ "fecha_colombia": "2026-12-31",
+ "n_picks": 0,
+ "picks": [],
+ "descartados": {},
  "criterios": {
   "max": 3,
   "prob_min": 0.7,
@@ -60,5 +24,5 @@
   "tope_diario_pct": 6.0,
   "max_por_liga": 2
  },
- "mensaje": "Picks de hoy:\n• Kilmarnock vs Falkirk (Scottish Premiership · 19:45 UTC)\n  Más de 1.5 goles · 80% · cuota mínima 1.32 (compárala con tu casa)\n• Dundee United vs Celtic (Scottish Premiership · 19:45 UTC)\n  Celtic (empate no apuesta) · 80% · cuota mínima 1.32 (compárala con tu casa)\nStake sugerido 2.0% de tu banca por pick (tope del día 6.0% en total). Es una probabilidad, no una garantía."
+ "mensaje": "Hoy no hay picks buenos. No apostar también es una decisión."
 }

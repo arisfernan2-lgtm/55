@@ -1,45 +1,5 @@
 {
- "generado": "2026-12-30 23:07 UTC",
+ "generado": "2026-12-31 10:21 UTC",
  "aviso": "Paper trading: el modelo NBA aún no demostró ventaja. Máx. 1% de banca por pick.",
- "picks": [
-  {
-   "mercado": "Total",
-   "seleccion": "Más",
-   "linea": 219.5,
-   "prob_modelo": 0.6399,
-   "prob_mercado": 0.5068,
-   "cuota": 1.93,
-   "edge": 0.1331,
-   "ev_pct": 23.5,
-   "partido": "Golden State Warriors vs Houston Rockets",
-   "inicio": "2026-12-31T03:00Z",
-   "stake_pct": 1.0
-  },
-  {
-   "mercado": "Hándicap",
-   "seleccion": "Utah Jazz",
-   "linea": 5.0,
-   "prob_modelo": 0.5912,
-   "prob_mercado": 0.4968,
-   "cuota": 2.02,
-   "edge": 0.0944,
-   "ev_pct": 19.4,
-   "partido": "Utah Jazz vs New York Knicks",
-   "inicio": "2026-12-31T02:00Z",
-   "stake_pct": 1.0
-  },
-  {
-   "mercado": "Total",
-   "seleccion": "Menos",
-   "linea": 221.5,
-   "prob_modelo": 0.6036,
-   "prob_mercado": 0.5028,
-   "cuota": 1.96,
-   "edge": 0.1008,
-   "ev_pct": 18.3,
-   "partido": "Phoenix Suns vs Philadelphia 76ers",
-   "inicio": "2026-12-31T02:00Z",
-   "stake_pct": 1.0
-  }
- ]
+ "picks": []
 }

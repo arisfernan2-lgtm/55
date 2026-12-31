@@ -29,7 +29,7 @@
  "Boston Celtics": [
   {
    "jugador": "Devin Carter",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Carter (right wrist sprain) is out for Wednesday's game against Chicago, Taylor Snow of the Celtics' official site reports."
   }
  ],
@@ -54,11 +54,6 @@
  ],
  "Chicago Bulls": [
   {
-   "jugador": "Zach Collins",
-   "estado": "Day-To-Day",
-   "detalle": "Collins (illness) is probable for Wednesday's game against the Celtics."
-  },
-  {
    "jugador": "Jalen Smith",
    "estado": "Out",
    "detalle": "Smith (calf) will be re-evaluated in one week, K.C. Johnson of Chicago Sports Network reports."
@@ -68,7 +63,7 @@
   {
    "jugador": "Jaylon Tyson",
    "estado": "Out",
-   "detalle": "Tyson is expected to miss at least the next 7-10 days while continuing treatment and rehabilitation of his right ankle."
+   "detalle": "Tyson (ankle) will remain on the inactive list for Thursday's game against the Clippers."
   },
   {
    "jugador": "Nae'Qwan Tomlin",
@@ -137,11 +132,6 @@
    "detalle": "Onyenso agreed to a two-way contract with the Pistons on Thursday."
   },
   {
-   "jugador": "Tolu Smith",
-   "estado": "Day-To-Day",
-   "detalle": "Smith (knee) is questionable for Wednesday's game against the Pelicans."
-  },
-  {
    "jugador": "John Collins",
    "estado": "Out",
    "detalle": "Pistons head coach J.B. Bickerstaff indicated Tuesday that Collins (ankle) will need more time before returning, Hunter Patterson of The Ath"
@@ -161,27 +151,27 @@
   {
    "jugador": "Gary Payton II",
    "estado": "Day-To-Day",
-   "detalle": "Payton (knee) is questionable for Wednesday's game against Houston."
+   "detalle": "Payton (knee) is out for Wednesday's game against the Rockets."
   },
   {
-   "jugador": "Will Richard",
+   "jugador": "Anthony Davis",
    "estado": "Day-To-Day",
-   "detalle": "Richard (back) is listed as questionable for Wednesday's game against the Rockets."
+   "detalle": "Davis (trade pending) will not play in Wednesday's game against the Rockets, Anthony Slater of ESPN.com reports."
+  },
+  {
+   "jugador": "Stephen Curry",
+   "estado": "Day-To-Day",
+   "detalle": "Head coach Steve Kerr said that Curry (knee) is day-to-day and it's a \"possibility\" that he could return for Saturday's game versus the Nets"
+  },
+  {
+   "jugador": "Brandin Podziemski",
+   "estado": "Day-To-Day",
+   "detalle": "Podziemski finished Wednesday's 106-105 win over Houston with 26 points (10-21 FG, 6-11 3Pt), four rebounds, two assists and one steal acros"
   },
   {
    "jugador": "De'Anthony Melton",
    "estado": "Out",
    "detalle": "Melton (knee) has been ruled out for Wednesday's game against the Rockets."
-  },
-  {
-   "jugador": "Stephen Curry",
-   "estado": "Out",
-   "detalle": "Curry (knee) has been ruled out for Wednesday's game against Houston."
-  },
-  {
-   "jugador": "Anthony Davis",
-   "estado": "Out",
-   "detalle": "Davis (trade pending) will not play in Wednesday's game against the Rockets, Anthony Slater of ESPN.com reports."
   },
   {
    "jugador": "Jimmy Butler III",
@@ -191,23 +181,18 @@
  ],
  "Houston Rockets": [
   {
-   "jugador": "Tari Eason",
-   "estado": "Day-To-Day",
-   "detalle": "Eason (thigh) is questionable to play Wednesday against the Warriors."
-  },
-  {
    "jugador": "Fred VanVleet",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "VanVleet (right knee injury management) is out for Wednesday's game against the Warriors."
   },
   {
-   "jugador": "Alperen Sengun",
+   "jugador": "Tari Eason",
    "estado": "Day-To-Day",
-   "detalle": "Sengun (right hand sprain) is questionable for Wednesday's game against the Warriors."
+   "detalle": "Eason (thigh) has been ruled out for Wednesday's game against the Warriors, Varun Shankar of the Houston Chronicle reports."
   },
   {
    "jugador": "Kevin Durant",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Durant (rest) is out for Wednesday's game against the Warriors."
   },
   {
@@ -264,7 +249,7 @@
   {
    "jugador": "Cameron Carr",
    "estado": "Day-To-Day",
-   "detalle": "Carr (hip) is out for Tuesday's game against the Rockets."
+   "detalle": "Carr (right hip contusion) is listed as probable for Thursday's game against the Pelicans, per Trevor Lane of LakersNation.com."
   }
  ],
  "Memphis Grizzlies": [
@@ -361,12 +346,12 @@
  "New Orleans Pelicans": [
   {
    "jugador": "Michael Porter Jr.",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Porter (illness) has been ruled out for Wednesday's game against the Pistons."
   },
   {
    "jugador": "Saddiq Bey",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Bey (illness) has been ruled out for Wednesday's game against Detroit."
   }
  ],
@@ -374,24 +359,24 @@
   {
    "jugador": "Miles McBride",
    "estado": "Out",
-   "detalle": "McBride (groin) is out for Wednesday's game against the Jazz."
+   "detalle": "McBride (groin) will not travel with the Knicks for the entirety of an upcoming six-game road trip, Stefan Bondy of The New York Post report"
+  },
+  {
+   "jugador": "Mohamed Diawara",
+   "estado": "Out",
+   "detalle": "Diawara (calf) has been ruled out for Wednesday's game against the Jazz."
   },
   {
    "jugador": "Tyler Nickel",
    "estado": "Day-To-Day",
    "detalle": "Nickel recorded 11 points (3-11 FG, 1-9 3Pt, 4-5 FT), two rebounds and two steals in 21 minutes during Tuesday's 148-98 preseason loss to th"
-  },
-  {
-   "jugador": "Mohamed Diawara",
-   "estado": "Out",
-   "detalle": "Diawara (calf) has been ruled out for Sunday's game against the Nets."
   }
  ],
  "Oklahoma City Thunder": [
   {
-   "jugador": "Jaylin Williams",
+   "jugador": "Chet Holmgren",
    "estado": "Out",
-   "detalle": "Williams (illness) is out for Tuesday's game against the Bucks."
+   "detalle": "Holmgren (knee) is out for Thursday's game against the Heat."
   },
   {
    "jugador": "Ajay Mitchell",
@@ -412,11 +397,6 @@
    "jugador": "Cason Wallace",
    "estado": "Out",
    "detalle": "Wallace underwent surgery Friday to repair a torn labrum in his left shoulder and will be re-evaluated before the end of the regular season,"
-  },
-  {
-   "jugador": "Chet Holmgren",
-   "estado": "Out",
-   "detalle": "Holmgren underwent a biological treatment Friday to address a small patellar tendon tear and will miss at least 8-10 weeks, Nick Crain of Sl"
   }
  ],
  "Orlando Magic": [
@@ -453,14 +433,19 @@
  ],
  "Philadelphia 76ers": [
   {
-   "jugador": "Joel Embiid",
-   "estado": "Out",
-   "detalle": "Embiid (ankle) is out for Wednesday's game against Phoenix, Kris Rhim of ESPN.com reports."
+   "jugador": "VJ Edgecombe",
+   "estado": "Day-To-Day",
+   "detalle": "Edgecombe (head) did not return to Wednesday's 123-117 loss to Phoenix."
   },
   {
    "jugador": "LeBron James",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "James (back) is out for Wednesday's game against the Suns, Noah Levick of NBC Sports Philadelphia reports."
+  },
+  {
+   "jugador": "Joel Embiid",
+   "estado": "Day-To-Day",
+   "detalle": "Embiid (ankle) is out for Wednesday's game against Phoenix, Kris Rhim of ESPN.com reports."
   },
   {
    "jugador": "Ariel Hukporti",
@@ -470,14 +455,14 @@
  ],
  "Phoenix Suns": [
   {
-   "jugador": "Dillon Brooks",
-   "estado": "Out",
-   "detalle": "Brooks remains week-to-week in his recovery from a left knee strain, Hayden Cilley of ClutchPoints.com reports."
-  },
-  {
    "jugador": "Koa Peat",
    "estado": "Out",
-   "detalle": "Peat (ankle) remains week-to-week in his recover from a left ankle boney edema, Hayden Cilley of ClutchPoints.com reports."
+   "detalle": "Peat (ankle) remains on the inactive list for Wednesday's game against the 76ers."
+  },
+  {
+   "jugador": "Dillon Brooks",
+   "estado": "Out",
+   "detalle": "Brooks (knee) is out for Wednesday's game against the 76ers."
   },
   {
    "jugador": "Mark Williams",
@@ -504,19 +489,24 @@
  ],
  "Sacramento Kings": [
   {
-   "jugador": "Gabe Vincent",
-   "estado": "Day-To-Day",
-   "detalle": "Vincent (knee) won't return to Tuesday's game against the Sixers after injuring his right knee, Sean Cunningham of Fox 40 Sacramento reports"
-  },
-  {
    "jugador": "Leaky Black",
    "estado": "Out",
-   "detalle": "Black (ankle) won't play in Tuesday's game against the 76ers."
+   "detalle": "Black (foot) will remain on the inactive list for Thursday's game versus the Nets."
+  },
+  {
+   "jugador": "Gabe Vincent",
+   "estado": "Out",
+   "detalle": "Vincent (knee) is on the inactive list for Thursday's game against the Nets."
+  },
+  {
+   "jugador": "De'Andre Hunter",
+   "estado": "Day-To-Day",
+   "detalle": "Hunter is questionable for Thursday's game against the Nets due to right hip soreness."
   },
   {
    "jugador": "Keegan Murray",
    "estado": "Out",
-   "detalle": "Murray will miss at least one more week as he continues to recover from a left ankle injury, Sean Cunningham of Fox 40 Sacramento reports."
+   "detalle": "Murray (ankle) is listed as questionable for Thursday's game against the Nets."
   },
   {
    "jugador": "Ben Simmons",
@@ -526,31 +516,31 @@
  ],
  "San Antonio Spurs": [
   {
+   "jugador": "Jayden Quaintance",
+   "estado": "Out",
+   "detalle": "Quaintance (knee) remains on the inactive list for Thursday's game against the Hornets."
+  },
+  {
+   "jugador": "Keldon Johnson",
+   "estado": "Out",
+   "detalle": "Johnson (hamstring) won't play Thursday against the Hornets."
+  },
+  {
    "jugador": "Maliq Brown",
    "estado": "Day-To-Day",
    "detalle": "Brown (back) scored eight points (3-3 FG, 2-2 3Pt) and added a rebound across 10 minutes off the bench in Saturday's 102-98 preseason loss t"
   },
   {
-   "jugador": "Jayden Quaintance",
-   "estado": "Out",
-   "detalle": "Quaintance (knee) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports."
-  },
-  {
    "jugador": "De'Aaron Fox",
    "estado": "Out",
    "detalle": "Fox is expected to miss several weeks due to a right hamstring strain, Shams Charania of ESPN reports."
-  },
-  {
-   "jugador": "Keldon Johnson",
-   "estado": "Out",
-   "detalle": "Johnson will miss at least a few weeks due to a right hamstring strain, Shams Charania of ESPN reports."
   }
  ],
  "Toronto Raptors": [
   {
    "jugador": "Immanuel Quickley",
-   "estado": "Out",
-   "detalle": "Quickley (finger sprain) is questionable for Wednesday's game against the Wizards, per Blake Murphy of Sportsnet.ca."
+   "estado": "Day-To-Day",
+   "detalle": "Quickley (finger) is out for Wednesday's game against the Wizards, Josh Lewenberg of TSN.ca reports."
   },
   {
    "jugador": "Scottie Barnes",
@@ -572,7 +562,7 @@
   {
    "jugador": "Jaxson Hayes",
    "estado": "Day-To-Day",
-   "detalle": "Hayes (left knee tendinitis) is questionable for Wednesday's game against the Knicks."
+   "detalle": "Hayes (knee) has been ruled out for Wednesday's game against the Knicks."
   },
   {
    "jugador": "Jusuf Nurkic",
@@ -592,14 +582,14 @@
  ],
  "Washington Wizards": [
   {
+   "jugador": "Will Riley",
+   "estado": "Day-To-Day",
+   "detalle": "Riley (migraine) has been ruled out for Wednesday's game at Toronto."
+  },
+  {
    "jugador": "Draymond Green",
    "estado": "Out",
    "detalle": "Green was traded to the Wizards on Tuesday as part of a deal that sends Anthony Davis to the Warriors, per Shams Charania of ESPN."
-  },
-  {
-   "jugador": "Will Riley",
-   "estado": "Out",
-   "detalle": "Riley (migraine) has been ruled out for Wednesday's game at Toronto."
   },
   {
    "jugador": "Kyshawn George",
