@@ -505,14 +505,14 @@
  ],
  "Philadelphia 76ers": [
   {
+   "jugador": "Kentavious Caldwell-Pope",
+   "estado": "Out",
+   "detalle": "Caldwell-Pope (toe) is out for Friday's game versus the Bucks, Adam Aaronson of PhillyVoice.com reports."
+  },
+  {
    "jugador": "VJ Edgecombe",
    "estado": "Out",
    "detalle": "Edgecombe (back) is listed as out for Friday's game in Milwaukee."
-  },
-  {
-   "jugador": "Kentavious Caldwell-Pope",
-   "estado": "Out",
-   "detalle": "Caldwell-Pope (toe) is listed as questionable for Friday's game against the Bucks."
   },
   {
    "jugador": "Ariel Hukporti",
