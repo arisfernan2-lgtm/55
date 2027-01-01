@@ -40,7 +40,8 @@ def test_observacion_candidatos_y_cierre():
 
 
 def test_fuera_juego_construir(tmp_path):
-    import sys, json, random; sys.path.insert(0, "espn"); import fuera_juego as F
+    import sys, json, random, importlib.util
+    sp = importlib.util.spec_from_file_location("fuera_juego", "espn/fuera_juego.py"); F = importlib.util.module_from_spec(sp); sp.loader.exec_module(F)
     random.seed(0); P = []
     for i in range(400):
         h, a = "E%d" % (i % 8), "E%d" % ((i * 3 + 1) % 8)
