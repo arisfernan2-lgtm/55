@@ -1534,7 +1534,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 36.0,
-  "r": null
+  "r": 0,
+  "val": 18
  },
  {
   "id": "401910234|Landry Shamet|reb",
@@ -1548,7 +1549,7 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 30.3,
-  "r": null
+  "r": "nj"
  },
  {
   "id": "401910233|Jared McCain|tpm",
@@ -1562,7 +1563,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 31.6,
-  "r": null
+  "r": 1,
+  "val": 6
  },
  {
   "id": "401910226|Dylan Harper|ast",
@@ -1576,7 +1578,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 30.1,
-  "r": null
+  "r": 1,
+  "val": 7
  },
  {
   "id": "401910230|Rudy Gobert|reb",
@@ -1590,7 +1593,8 @@
   "k10": "7/10",
   "k5": "5/5",
   "min": 34.6,
-  "r": null
+  "r": 1,
+  "val": 16
  },
  {
   "id": "401910230|Rudy Gobert|pra",
@@ -1604,7 +1608,8 @@
   "k10": "7/10",
   "k5": "5/5",
   "min": 34.6,
-  "r": null
+  "r": 1,
+  "val": 40
  },
  {
   "id": "401910227|Kingston Flemings|pts",
@@ -1618,7 +1623,8 @@
   "k10": "8/10",
   "k5": "4/5",
   "min": 32.3,
-  "r": null
+  "r": 1,
+  "val": 12
  },
  {
   "id": "401910229|Nikola Vucevic|reb",
@@ -1632,7 +1638,8 @@
   "k10": "8/10",
   "k5": "5/5",
   "min": 23.0,
-  "r": null
+  "r": 1,
+  "val": 9
  },
  {
   "id": "401910229|Nikola Vucevic|pra",
@@ -1646,7 +1653,8 @@
   "k10": "8/10",
   "k5": "5/5",
   "min": 23.0,
-  "r": null
+  "r": 1,
+  "val": 26
  },
  {
   "id": "401910226|Brandon Miller|reb",
@@ -1660,7 +1668,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 32.4,
-  "r": null
+  "r": 1,
+  "val": 7
  },
  {
   "id": "401910232|Austin Reaves|ast",
@@ -1674,7 +1683,8 @@
   "k10": "8/10",
   "k5": "4/5",
   "min": 35.3,
-  "r": null
+  "r": 1,
+  "val": 8
  },
  {
   "id": "401910232|Trey Murphy III|tpm",
@@ -1688,7 +1698,7 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 33.6,
-  "r": null
+  "r": "nj"
  },
  {
   "id": "401910234|Miles Bridges|pts",
@@ -1702,7 +1712,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 32.2,
-  "r": null
+  "r": 0,
+  "val": 12
  },
  {
   "id": "401910234|Devin Booker|pts",
@@ -1716,7 +1727,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 36.1,
-  "r": null
+  "r": 1,
+  "val": 37
  },
  {
   "id": "401910234|Ryan Dunn|pra",
@@ -1730,7 +1742,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 21.4,
-  "r": null
+  "r": 1,
+  "val": 15
  },
  {
   "id": "401910228|Baba Miller|pts",
@@ -1744,7 +1757,7 @@
   "k10": "7/10",
   "k5": "5/5",
   "min": 21.6,
-  "r": null
+  "r": "nj"
  },
  {
   "id": "401910228|Baba Miller|reb",
@@ -1758,7 +1771,7 @@
   "k10": "7/10",
   "k5": "5/5",
   "min": 21.6,
-  "r": null
+  "r": "nj"
  },
  {
   "id": "401910228|Baba Miller|pra",
@@ -1772,7 +1785,7 @@
   "k10": "8/10",
   "k5": "5/5",
   "min": 21.6,
-  "r": null
+  "r": "nj"
  },
  {
   "id": "401910227|Zuby Ejiofor|pts",
@@ -1786,7 +1799,8 @@
   "k10": "8/10",
   "k5": "4/5",
   "min": 20.9,
-  "r": null
+  "r": 1,
+  "val": 7
  },
  {
   "id": "401910229|Aaron Nesmith|pts",
@@ -1800,7 +1814,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 31.2,
-  "r": null
+  "r": 1,
+  "val": 20
  },
  {
   "id": "401910229|Aaron Nesmith|tpm",
@@ -1814,7 +1829,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 31.2,
-  "r": null
+  "r": 0,
+  "val": 1
  },
  {
   "id": "401910234|Devin Booker|pra",
@@ -1828,7 +1844,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 36.0,
-  "r": null
+  "r": 1,
+  "val": 52
  },
  {
   "id": "401910234|Collin Gillespie|ast",
@@ -1842,7 +1859,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 26.4,
-  "r": null
+  "r": 1,
+  "val": 4
  },
  {
   "id": "401910235|Dylan Harper|ast",
@@ -1884,6 +1902,230 @@
   "k10": "8/10",
   "k5": "4/5",
   "min": 28.6,
+  "r": null
+ },
+ {
+  "id": "401910238|LeBron James|pra",
+  "ev": "401910238",
+  "fecha": "2027-01-02",
+  "partido": "Philadelphia 76ers @ Milwaukee Bucks",
+  "jugador": "LeBron James",
+  "equipo": "Philadelphia 76ers",
+  "met": "pra",
+  "L": 32.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 32.2,
+  "r": null
+ },
+ {
+  "id": "401910238|Joel Embiid|reb",
+  "ev": "401910238",
+  "fecha": "2027-01-02",
+  "partido": "Philadelphia 76ers @ Milwaukee Bucks",
+  "jugador": "Joel Embiid",
+  "equipo": "Philadelphia 76ers",
+  "met": "reb",
+  "L": 8.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 31.3,
+  "r": null
+ },
+ {
+  "id": "401910236|Nikola Vucevic|pts",
+  "ev": "401910236",
+  "fecha": "2027-01-02",
+  "partido": "Orlando Magic @ Detroit Pistons",
+  "jugador": "Nikola Vucevic",
+  "equipo": "Orlando Magic",
+  "met": "pts",
+  "L": 5.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 24.7,
+  "r": null
+ },
+ {
+  "id": "401910236|Nikola Vucevic|reb",
+  "ev": "401910236",
+  "fecha": "2027-01-02",
+  "partido": "Orlando Magic @ Detroit Pistons",
+  "jugador": "Nikola Vucevic",
+  "equipo": "Orlando Magic",
+  "met": "reb",
+  "L": 6.5,
+  "k10": "8/10",
+  "k5": "5/5",
+  "min": 24.7,
+  "r": null
+ },
+ {
+  "id": "401910236|Nikola Vucevic|pra",
+  "ev": "401910236",
+  "fecha": "2027-01-02",
+  "partido": "Orlando Magic @ Detroit Pistons",
+  "jugador": "Nikola Vucevic",
+  "equipo": "Orlando Magic",
+  "met": "pra",
+  "L": 15.5,
+  "k10": "8/10",
+  "k5": "4/5",
+  "min": 24.7,
+  "r": null
+ },
+ {
+  "id": "401910238|Brayden Burries|pts",
+  "ev": "401910238",
+  "fecha": "2027-01-02",
+  "partido": "Philadelphia 76ers @ Milwaukee Bucks",
+  "jugador": "Brayden Burries",
+  "equipo": "Milwaukee Bucks",
+  "met": "pts",
+  "L": 15.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 31.5,
+  "r": null
+ },
+ {
+  "id": "401910237|Collin Murray-Boyles|pra",
+  "ev": "401910237",
+  "fecha": "2027-01-02",
+  "partido": "LA Clippers @ Toronto Raptors",
+  "jugador": "Collin Murray-Boyles",
+  "equipo": "Toronto Raptors",
+  "met": "pra",
+  "L": 22.5,
+  "k10": "7/10",
+  "k5": "5/5",
+  "min": 27.1,
+  "r": null
+ },
+ {
+  "id": "401910240|Keyonte George|ast",
+  "ev": "401910240",
+  "fecha": "2027-01-02",
+  "partido": "Boston Celtics @ Utah Jazz",
+  "jugador": "Keyonte George",
+  "equipo": "Utah Jazz",
+  "met": "ast",
+  "L": 7.5,
+  "k10": "8/10",
+  "k5": "5/5",
+  "min": 34.4,
+  "r": null
+ },
+ {
+  "id": "401910239|Cooper Flagg|pts",
+  "ev": "401910239",
+  "fecha": "2027-01-02",
+  "partido": "Dallas Mavericks @ Houston Rockets",
+  "jugador": "Cooper Flagg",
+  "equipo": "Dallas Mavericks",
+  "met": "pts",
+  "L": 28.5,
+  "k10": "8/10",
+  "k5": "5/5",
+  "min": 38.1,
+  "r": null
+ },
+ {
+  "id": "401910239|Cooper Flagg|pra",
+  "ev": "401910239",
+  "fecha": "2027-01-02",
+  "partido": "Dallas Mavericks @ Houston Rockets",
+  "jugador": "Cooper Flagg",
+  "equipo": "Dallas Mavericks",
+  "met": "pra",
+  "L": 45.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 38.1,
+  "r": null
+ },
+ {
+  "id": "401910237|Baba Miller|pts",
+  "ev": "401910237",
+  "fecha": "2027-01-02",
+  "partido": "LA Clippers @ Toronto Raptors",
+  "jugador": "Baba Miller",
+  "equipo": "LA Clippers",
+  "met": "pts",
+  "L": 5.5,
+  "k10": "7/10",
+  "k5": "5/5",
+  "min": 21.6,
+  "r": null
+ },
+ {
+  "id": "401910237|Baba Miller|reb",
+  "ev": "401910237",
+  "fecha": "2027-01-02",
+  "partido": "LA Clippers @ Toronto Raptors",
+  "jugador": "Baba Miller",
+  "equipo": "LA Clippers",
+  "met": "reb",
+  "L": 2.5,
+  "k10": "7/10",
+  "k5": "5/5",
+  "min": 21.6,
+  "r": null
+ },
+ {
+  "id": "401910237|Baba Miller|pra",
+  "ev": "401910237",
+  "fecha": "2027-01-02",
+  "partido": "LA Clippers @ Toronto Raptors",
+  "jugador": "Baba Miller",
+  "equipo": "LA Clippers",
+  "met": "pra",
+  "L": 11.5,
+  "k10": "8/10",
+  "k5": "5/5",
+  "min": 21.6,
+  "r": null
+ },
+ {
+  "id": "401910237|Kobe Sanders|reb",
+  "ev": "401910237",
+  "fecha": "2027-01-02",
+  "partido": "LA Clippers @ Toronto Raptors",
+  "jugador": "Kobe Sanders",
+  "equipo": "LA Clippers",
+  "met": "reb",
+  "L": 1.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 24.0,
+  "r": null
+ },
+ {
+  "id": "401910239|Santi Aldama|ast",
+  "ev": "401910239",
+  "fecha": "2027-01-02",
+  "partido": "Dallas Mavericks @ Houston Rockets",
+  "jugador": "Santi Aldama",
+  "equipo": "Dallas Mavericks",
+  "met": "ast",
+  "L": 1.5,
+  "k10": "8/10",
+  "k5": "5/5",
+  "min": 24.8,
+  "r": null
+ },
+ {
+  "id": "401910239|Santi Aldama|pra",
+  "ev": "401910239",
+  "fecha": "2027-01-02",
+  "partido": "Dallas Mavericks @ Houston Rockets",
+  "jugador": "Santi Aldama",
+  "equipo": "Dallas Mavericks",
+  "met": "pra",
+  "L": 11.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 24.8,
   "r": null
  }
 ]

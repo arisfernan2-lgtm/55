@@ -1,9 +1,61 @@
 {
- "generado": "2026-12-31 18:23",
- "fecha_colombia": "2026-12-31",
- "n_picks": 0,
- "picks": [],
- "descartados": {},
+ "generado": "2027-01-01 10:48",
+ "fecha_colombia": "2027-01-01",
+ "n_picks": 3,
+ "picks": [
+  {
+   "partido": "Swansea vs Charlton",
+   "liga": "Championship",
+   "fecha": "2027-01-01",
+   "hora_utc": "15:00",
+   "mercado": "Más de 1.5 goles",
+   "familia": "Goles",
+   "nivel": "Alta",
+   "prob": 0.804,
+   "cuota_min": 1.31,
+   "cuota_justa": 1.24,
+   "cuota_mercado": null,
+   "ev_pct": null,
+   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
+   "stake_pct": 2.0
+  },
+  {
+   "partido": "Norwich vs Lincoln",
+   "liga": "Championship",
+   "fecha": "2027-01-01",
+   "hora_utc": "15:00",
+   "mercado": "Más de 1.5 goles",
+   "familia": "Tendencias",
+   "nivel": "Alta",
+   "prob": 0.789,
+   "cuota_min": 1.34,
+   "cuota_justa": 1.27,
+   "cuota_mercado": null,
+   "ev_pct": null,
+   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
+   "stake_pct": 2.0
+  },
+  {
+   "partido": "Leeds vs Everton",
+   "liga": "Premier League",
+   "fecha": "2027-01-01",
+   "hora_utc": "20:00",
+   "mercado": "Menos de 3.5 goles",
+   "familia": "Tendencias",
+   "nivel": "Alta",
+   "prob": 0.752,
+   "cuota_min": 1.4,
+   "cuota_justa": 1.33,
+   "cuota_mercado": null,
+   "ev_pct": null,
+   "tipo_cuota": "solo cuota mínima: compárala con tu casa",
+   "stake_pct": 2.0
+  }
+ ],
+ "descartados": {
+  "prob o nivel insuficiente": 40,
+  "tope de picks por liga": 8
+ },
  "criterios": {
   "max": 3,
   "prob_min": 0.7,
@@ -24,5 +76,5 @@
   "tope_diario_pct": 6.0,
   "max_por_liga": 2
  },
- "mensaje": "Hoy no hay picks buenos. No apostar también es una decisión."
+ "mensaje": "Picks de hoy:\n• Swansea vs Charlton (Championship · 15:00 UTC)\n  Más de 1.5 goles · 80% · cuota mínima 1.31 (compárala con tu casa)\n• Norwich vs Lincoln (Championship · 15:00 UTC)\n  Más de 1.5 goles · 79% · cuota mínima 1.34 (compárala con tu casa)\n• Leeds vs Everton (Premier League · 20:00 UTC)\n  Menos de 3.5 goles · 75% · cuota mínima 1.4 (compárala con tu casa)\nStake sugerido 2.0% de tu banca por pick (tope del día 6.0% en total). Es una probabilidad, no una garantía."
 }
