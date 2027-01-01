@@ -86,6 +86,11 @@
  ],
  "Cleveland Cavaliers": [
   {
+   "jugador": "Ernest Udeh Jr.",
+   "estado": "Day-To-Day",
+   "detalle": ""
+  },
+  {
    "jugador": "Jaylon Tyson",
    "estado": "Out",
    "detalle": "Tyson (ankle) will remain on the inactive list for Thursday's game against the Clippers."
@@ -194,11 +199,6 @@
    "detalle": "Payton (knee) is out for Wednesday's game against the Rockets."
   },
   {
-   "jugador": "Anthony Davis",
-   "estado": "Day-To-Day",
-   "detalle": "Davis (trade pending) will not play in Wednesday's game against the Rockets, Anthony Slater of ESPN.com reports."
-  },
-  {
    "jugador": "Stephen Curry",
    "estado": "Day-To-Day",
    "detalle": "Head coach Steve Kerr said that Curry (knee) is day-to-day and it's a \"possibility\" that he could return for Saturday's game versus the Nets"
@@ -215,6 +215,11 @@
   }
  ],
  "Houston Rockets": [
+  {
+   "jugador": "Marcus Smart",
+   "estado": "Day-To-Day",
+   "detalle": "Smart is questionable for Friday's game against the Mavericks due to an illness."
+  },
   {
    "jugador": "Tari Eason",
    "estado": "Day-To-Day",
@@ -246,8 +251,13 @@
  "LA Clippers": [
   {
    "jugador": "Baba Miller",
-   "estado": "Day-To-Day",
-   "detalle": "Miller (right foot injury management) is out for Thursday's game against the Cavaliers, Danny Cunningham of Sports Radio 92.3 The Fan Clevel"
+   "estado": "Out",
+   "detalle": "Miller (foot) is out for Friday's game against Toronto."
+  },
+  {
+   "jugador": "Darius Garland",
+   "estado": "Out",
+   "detalle": "Garland has been ruled out for Friday's game against the Raptors due to a left ankle sprain, Ohm Youngmisuk of ESPN reports."
   },
   {
    "jugador": "Bradley Beal",
@@ -558,14 +568,24 @@
  ],
  "San Antonio Spurs": [
   {
-   "jugador": "Jayden Quaintance",
+   "jugador": "Julian Champagnie",
    "estado": "Out",
-   "detalle": "Quaintance (knee) remains on the inactive list for Thursday's game against the Hornets."
+   "detalle": "Champagnie is out for Friday's game against the Wizards due to rest."
   },
   {
    "jugador": "Keldon Johnson",
    "estado": "Out",
-   "detalle": "Johnson (hamstring) won't play Thursday against the Hornets."
+   "detalle": "Johnson (hamstring) is out for Friday's game against the Wizards."
+  },
+  {
+   "jugador": "Stephon Castle",
+   "estado": "Out",
+   "detalle": "Castle is out for Friday's game against the Wizards due to rest."
+  },
+  {
+   "jugador": "Jayden Quaintance",
+   "estado": "Out",
+   "detalle": "Quaintance (knee) remains on the inactive list for Thursday's game against the Hornets."
   },
   {
    "jugador": "Maliq Brown",
