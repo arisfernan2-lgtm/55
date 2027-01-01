@@ -1,20 +1,7 @@
 {
- "generado": "2027-01-01 19:18 UTC",
+ "generado": "2027-01-01 23:51 UTC",
  "aviso": "Paper trading: el modelo NBA aún no demostró ventaja. Máx. 1% de banca por pick.",
  "picks": [
-  {
-   "mercado": "Total",
-   "seleccion": "Menos",
-   "linea": 216.5,
-   "prob_modelo": 0.6149,
-   "prob_mercado": 0.4941,
-   "cuota": 2.0,
-   "edge": 0.1208,
-   "ev_pct": 23.0,
-   "partido": "Washington Wizards vs San Antonio Spurs",
-   "inicio": "2027-01-01T22:00Z",
-   "stake_pct": 1.0
-  },
   {
    "mercado": "Hándicap",
    "seleccion": "Orlando Magic",
@@ -39,6 +26,19 @@
    "ev_pct": 17.9,
    "partido": "Utah Jazz vs Boston Celtics",
    "inicio": "2027-01-02T02:30Z",
+   "stake_pct": 1.0
+  },
+  {
+   "mercado": "Hándicap",
+   "seleccion": "LA Clippers",
+   "linea": 9.5,
+   "prob_modelo": 0.5493,
+   "prob_mercado": 0.5004,
+   "cuota": 2.0,
+   "edge": 0.0489,
+   "ev_pct": 9.9,
+   "partido": "Toronto Raptors vs LA Clippers",
+   "inicio": "2027-01-02T00:30Z",
    "stake_pct": 1.0
   }
  ]

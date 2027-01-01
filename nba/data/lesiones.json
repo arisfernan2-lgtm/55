@@ -2,8 +2,8 @@
  "Atlanta Hawks": [
   {
    "jugador": "Jock Landale",
-   "estado": "Day-To-Day",
-   "detalle": "Landale (knee) has been ruled out for Thursday's game against the Bucks."
+   "estado": "Out",
+   "detalle": "Landale (knee) is listed as out ahead of Saturday's game against Dallas."
   },
   {
    "jugador": "Mouhamed Gueye",
@@ -33,19 +33,19 @@
  ],
  "Boston Celtics": [
   {
-   "jugador": "Mitchell Robinson",
-   "estado": "Day-To-Day",
-   "detalle": "Robinson (rest) is listed as questionable for Friday's game against the Jazz, Bobby Krivitsky of Forbes.com reports."
+   "jugador": "Devin Carter",
+   "estado": "Out",
+   "detalle": "Carter (right wrist sprain) is out for Friday's game against the Jazz, Jack Simone of BostonSportsJournal.com reports."
   },
   {
-   "jugador": "Devin Carter",
-   "estado": "Day-To-Day",
-   "detalle": "Carter (wrist) is listed as doubtful for Friday's game against the Jazz, Bobby Krivitsky of Forbes.com reports."
+   "jugador": "Mitchell Robinson",
+   "estado": "Out",
+   "detalle": "Robinson (rest) is out for Friday's game against the Jazz, Bobby Krivitsky of Forbes.com reports."
   },
   {
    "jugador": "Jayson Tatum",
-   "estado": "Day-To-Day",
-   "detalle": "Tatum (rest) is questionable for Friday's game versus Utah, Bobby Krivitsky of Forbes.com reports."
+   "estado": "Out",
+   "detalle": "Tatum (rest) is out for Friday's game against the Jazz, Bobby Krivitsky of Forbes.com reports."
   }
  ],
  "Brooklyn Nets": [
@@ -74,6 +74,11 @@
  ],
  "Chicago Bulls": [
   {
+   "jugador": "Josh Giddey",
+   "estado": "Day-To-Day",
+   "detalle": "Giddey (right low back spasms) is questionable for Saturday's game against the Lakers."
+  },
+  {
    "jugador": "Tobe Awaka",
    "estado": "Day-To-Day",
    "detalle": "Awaka did not see the floor in Saturday's 115-106 loss to the Pistons."
@@ -86,14 +91,19 @@
  ],
  "Cleveland Cavaliers": [
   {
+   "jugador": "Jaylon Tyson",
+   "estado": "Out",
+   "detalle": "Tyson (right ankle injury management) is questionable for Saturday's game against the Hornets."
+  },
+  {
+   "jugador": "Jarrett Allen",
+   "estado": "Day-To-Day",
+   "detalle": "Allen (right knee injury management) is questionable for Saturday's game against the Hornets."
+  },
+  {
    "jugador": "Ernest Udeh Jr.",
    "estado": "Day-To-Day",
    "detalle": ""
-  },
-  {
-   "jugador": "Jaylon Tyson",
-   "estado": "Out",
-   "detalle": "Tyson (ankle) will remain on the inactive list for Thursday's game against the Clippers."
   },
   {
    "jugador": "Nae'Qwan Tomlin",
@@ -146,18 +156,13 @@
  "Denver Nuggets": [
   {
    "jugador": "Derrick Jones Jr.",
-   "estado": "Day-To-Day",
-   "detalle": "Jones (right adductor strain) is out for Thursday's game against Minnesota, per Brendan Vogt of TheDNVR.com."
+   "estado": "Out",
+   "detalle": "Jones (adductor) is listed as out for Saturday's game versus the Knicks."
   },
   {
    "jugador": "Rui Hachimura",
    "estado": "Out",
-   "detalle": "Hachimura (illness) is out for Thursday's game against Minnesota, per Harrison Wind of TheDNVR.com."
-  },
-  {
-   "jugador": "Trevon Brazile",
-   "estado": "Out",
-   "detalle": "Brazile (thumb) has been ruled out for Monday's game against Minnesota."
+   "detalle": "Hachimura (illness) is listed as out for Saturday's game versus New York."
   },
   {
    "jugador": "Spencer Jones",
@@ -273,8 +278,8 @@
  "Los Angeles Lakers": [
   {
    "jugador": "Walker Kessler",
-   "estado": "Out",
-   "detalle": "Kessler (illness) is listed as out for Thursday's game versus New Orleans, Khobi Price of The California Post reports."
+   "estado": "Day-To-Day",
+   "detalle": "Kessler (illness) is listed as questionable for Saturday's game in Chicago."
   },
   {
    "jugador": "Chris Manon",
@@ -284,6 +289,11 @@
  ],
  "Memphis Grizzlies": [
   {
+   "jugador": "Karim Lopez",
+   "estado": "Out",
+   "detalle": "Lopez underwent successful surgery to repair a high-grade musculotendinous right hamstring injury and will miss the rest of the regular seas"
+  },
+  {
    "jugador": "Kris Murray",
    "estado": "Day-To-Day",
    "detalle": "Murray (back) has been ruled out for Tuesday's game against the Spurs."
@@ -292,11 +302,6 @@
    "jugador": "Quinten Post",
    "estado": "Out",
    "detalle": "Post (ankle) has been ruled out for Tuesday's game against the Spurs."
-  },
-  {
-   "jugador": "Karim Lopez",
-   "estado": "Out",
-   "detalle": "Lopez (hamstring) has been ruled out for Monday's game at New Orleans."
   },
   {
    "jugador": "Lawson Lovering",
@@ -321,6 +326,11 @@
  ],
  "Miami Heat": [
   {
+   "jugador": "Pelle Larsson",
+   "estado": "Day-To-Day",
+   "detalle": "Larsson (ankle) is listed as probable for Saturday's game against the Pelicans."
+  },
+  {
    "jugador": "Tim Hardaway Jr.",
    "estado": "Day-To-Day",
    "detalle": "Hardaway (illness) is listed as out for Thursday's game versus the Thunder."
@@ -329,8 +339,8 @@
  "Milwaukee Bucks": [
   {
    "jugador": "Ryan Rollins",
-   "estado": "Day-To-Day",
-   "detalle": "Rollins (lumbar spine spasm) is questionable for Friday's game against the 76ers."
+   "estado": "Out",
+   "detalle": "Rollins (lumbar spine spasm) is out for Friday's game against Philadelphia."
   },
   {
    "jugador": "Kyle Kuzma",
@@ -350,14 +360,19 @@
  ],
  "Minnesota Timberwolves": [
   {
-   "jugador": "Jaylen Clark",
+   "jugador": "Terrence Shannon Jr.",
    "estado": "Out",
-   "detalle": "Clark (hamstring) is out for Thursday's game against Denver."
+   "detalle": "Shannon (wrist) is listed as questionable for Saturday's game versus the Pacers."
   },
   {
    "jugador": "Bones Hyland",
    "estado": "Out",
-   "detalle": "Hyland (ankle) has been ruled out for Thursday's game against the Nuggets."
+   "detalle": "Hyland (ankle) is out for Saturday's game against the Pacers."
+  },
+  {
+   "jugador": "Jaylen Clark",
+   "estado": "Out",
+   "detalle": "Clark (hamstring) is out for Thursday's game against Denver."
   },
   {
    "jugador": "Jonathan Kuminga",
@@ -370,11 +385,6 @@
    "detalle": "Beringer (knee) has been ruled out for Monday's game at Denver."
   },
   {
-   "jugador": "Terrence Shannon Jr.",
-   "estado": "Out",
-   "detalle": "Shannon (wrist) remains out for Monday's game against Minnesota, per Vinny Benedetto of The Denver Gazette."
-  },
-  {
    "jugador": "Anthony Edwards",
    "estado": "Out",
    "detalle": "Edwards (knee) is aiming for a mid-to-late January return, Shams Charania of ESPN reports."
@@ -382,19 +392,24 @@
  ],
  "New Orleans Pelicans": [
   {
+   "jugador": "Herbert Jones",
+   "estado": "Day-To-Day",
+   "detalle": "Jones (ankle) is listed as questionable for Saturday's game against the Heat."
+  },
+  {
+   "jugador": "Saddiq Bey",
+   "estado": "Day-To-Day",
+   "detalle": "Bey (illness) is listed as probable for Saturday's game versus Miami."
+  },
+  {
    "jugador": "Zion Williamson",
    "estado": "Day-To-Day",
-   "detalle": "Williamson (lower back pain) is out for Thursday's game against the Lakers."
+   "detalle": "Williamson (back) is listed as probable for Saturday's game against the Heat."
   },
   {
    "jugador": "Michael Porter Jr.",
    "estado": "Day-To-Day",
-   "detalle": "Porter (illness) has been ruled out for Thursday's game against the Lakers."
-  },
-  {
-   "jugador": "Herbert Jones",
-   "estado": "Day-To-Day",
-   "detalle": "Jones (ankle) has been ruled out for Thursday's game against the Lakers."
+   "detalle": "Porter (illness) is listed as questionable for Saturday's game against Miami."
   }
  ],
  "New York Knicks": [
@@ -490,14 +505,14 @@
  ],
  "Philadelphia 76ers": [
   {
-   "jugador": "Kentavious Caldwell-Pope",
-   "estado": "Day-To-Day",
-   "detalle": "Caldwell-Pope (toe) is listed as questionable for Friday's game against the Bucks."
+   "jugador": "VJ Edgecombe",
+   "estado": "Out",
+   "detalle": "Edgecombe (back) is listed as out for Friday's game in Milwaukee."
   },
   {
-   "jugador": "VJ Edgecombe",
-   "estado": "Day-To-Day",
-   "detalle": "Edgecombe (lumbar spine contusion) is questionable for Friday's game in Milwaukee, Austin Krell of Vertical 76 reports."
+   "jugador": "Kentavious Caldwell-Pope",
+   "estado": "Out",
+   "detalle": "Caldwell-Pope (toe) is listed as questionable for Friday's game against the Bucks."
   },
   {
    "jugador": "Ariel Hukporti",
@@ -601,13 +616,8 @@
  "Toronto Raptors": [
   {
    "jugador": "Jakob Poeltl",
-   "estado": "Day-To-Day",
-   "detalle": "Poeltl (rib) is listed as questionable for Friday's game against the Clippers."
-  },
-  {
-   "jugador": "Immanuel Quickley",
-   "estado": "Day-To-Day",
-   "detalle": "Quickley (finger) is questionable for Friday's game against the Clippers, Michael Grange of Sportsnet.ca reports."
+   "estado": "Out",
+   "detalle": "Poeltl (rib) is out for Friday's game against the Clippers, Michael Grange of Sportsnet.ca reports."
   },
   {
    "jugador": "Scottie Barnes",
@@ -664,6 +674,11 @@
  ],
  "Washington Wizards": [
   {
+   "jugador": "Will Riley",
+   "estado": "Out",
+   "detalle": "Riley (head) is listed as out for Friday's game against the Spurs."
+  },
+  {
    "jugador": "Draymond Green",
    "estado": "Out",
    "detalle": "The Wizards will allow Green to remain away from the team while both sides navigate a potential trade, Shams Charania of ESPN reports."
@@ -677,16 +692,6 @@
    "jugador": "Kristaps Porzingis",
    "estado": "Out",
    "detalle": "Porzingis and the Wizards are working on and expected to finalize a contract buyout in the coming days, per Shams Charania of ESPN."
-  },
-  {
-   "jugador": "Will Riley",
-   "estado": "Day-To-Day",
-   "detalle": "Riley (head) is listed as questionable for Friday's game against the Spurs."
-  },
-  {
-   "jugador": "Alex Sarr",
-   "estado": "Day-To-Day",
-   "detalle": "Sarr (thumb) is listed as questionable for Friday's game against the Spurs."
   },
   {
    "jugador": "Kyshawn George",

@@ -2435,5 +2435,47 @@
   "k5": "5/5",
   "min": 25.1,
   "r": null
+ },
+ {
+  "id": "401910249|Devin Booker|pra",
+  "ev": "401910249",
+  "fecha": "2027-01-03",
+  "partido": "Sacramento Kings @ Phoenix Suns",
+  "jugador": "Devin Booker",
+  "equipo": "Phoenix Suns",
+  "met": "pra",
+  "L": 36.5,
+  "k10": "8/10",
+  "k5": "4/5",
+  "min": 36.1,
+  "r": null
+ },
+ {
+  "id": "401910249|Ryan Dunn|pts",
+  "ev": "401910249",
+  "fecha": "2027-01-03",
+  "partido": "Sacramento Kings @ Phoenix Suns",
+  "jugador": "Ryan Dunn",
+  "equipo": "Phoenix Suns",
+  "met": "pts",
+  "L": 3.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 21.2,
+  "r": null
+ },
+ {
+  "id": "401910249|Ryan Dunn|pra",
+  "ev": "401910249",
+  "fecha": "2027-01-03",
+  "partido": "Sacramento Kings @ Phoenix Suns",
+  "jugador": "Ryan Dunn",
+  "equipo": "Phoenix Suns",
+  "met": "pra",
+  "L": 9.5,
+  "k10": "7/10",
+  "k5": "5/5",
+  "min": 21.2,
+  "r": null
  }
 ]

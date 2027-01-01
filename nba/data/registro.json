@@ -678,5 +678,22 @@
   "ev_pct": 17.9,
   "stake_pct": 1.0,
   "resultado": null
+ },
+ {
+  "id": "401910237|Hándicap|LA Clippers",
+  "game_id": "401910237",
+  "dia": "2027-01-01",
+  "inicio": "2027-01-02T00:30Z",
+  "partido": "Toronto Raptors vs LA Clippers",
+  "local": "Toronto Raptors",
+  "mercado": "Hándicap",
+  "seleccion": "LA Clippers",
+  "linea": 9.5,
+  "prob_modelo": 0.5493,
+  "prob_mercado": 0.5004,
+  "cuota": 2.0,
+  "ev_pct": 9.9,
+  "stake_pct": 1.0,
+  "resultado": null
  }
 ]
