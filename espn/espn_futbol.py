@@ -12,7 +12,7 @@ LIGAS = {"eng.1": "Premier League", "eng.2": "Championship", "esp.1": "La Liga",
          "gre.1": "Super League (Grecia)"}
 _S = requests.Session(); _S.headers["User-Agent"] = "Mozilla/5.0"
 EQ_CLAVES = {"totalShots": "sh", "shotsOnTarget": "sot", "foulsCommitted": "fc", "yellowCards": "yc", "redCards": "rc",
-             "wonCorners": "co", "possessionPct": "pos"}
+             "wonCorners": "co", "possessionPct": "pos", "offsides": "of", "saves": "sv"}
 J_CLAVES = ["totalShots", "shotsOnTarget", "foulsCommitted", "foulsSuffered", "yellowCards", "redCards", "totalGoals", "goalAssists"]
 
 
@@ -86,7 +86,7 @@ def sincronizar(ruta, dias=3, hoy=None, max_dias_guardados=260, ligas=None, hilo
     fechas = [(hoy - dt.timedelta(days=k)).strftime("%Y%m%d") for k in range(dias + 1)]
     tareas = [(l, d) for l in (ligas or LIGAS) for d in fechas]
     with ThreadPoolExecutor(hilos) as ex:
-        evs = [(l, e) for l, lst in ex.map(_dia_liga, tareas) for e in lst if str(e["id"]) not in datos]
+        evs = [(l, e) for l, lst in ex.map(_dia_liga, tareas) for e in lst if str(e["id"]) not in datos or "of" not in (datos[str(e["id"])].get("eq", {}).get("h") or {})]
         nuevos = [r for r in ex.map(_resumen, evs) if r]
     for r in nuevos:
         datos[r["id"]] = r
