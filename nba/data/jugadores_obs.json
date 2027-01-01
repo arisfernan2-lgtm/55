@@ -2379,5 +2379,61 @@
   "k5": "4/5",
   "min": 24.8,
   "r": null
+ },
+ {
+  "id": "401910247|Jared McCain|ast",
+  "ev": "401910247",
+  "fecha": "2027-01-03",
+  "partido": "Utah Jazz @ Oklahoma City Thunder",
+  "jugador": "Jared McCain",
+  "equipo": "Oklahoma City Thunder",
+  "met": "ast",
+  "L": 1.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 31.7,
+  "r": null
+ },
+ {
+  "id": "401910247|Jared McCain|tpm",
+  "ev": "401910247",
+  "fecha": "2027-01-03",
+  "partido": "Utah Jazz @ Oklahoma City Thunder",
+  "jugador": "Jared McCain",
+  "equipo": "Oklahoma City Thunder",
+  "met": "tpm",
+  "L": 3.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 31.7,
+  "r": null
+ },
+ {
+  "id": "401910247|Keyonte George|ast",
+  "ev": "401910247",
+  "fecha": "2027-01-03",
+  "partido": "Utah Jazz @ Oklahoma City Thunder",
+  "jugador": "Keyonte George",
+  "equipo": "Utah Jazz",
+  "met": "ast",
+  "L": 7.5,
+  "k10": "8/10",
+  "k5": "5/5",
+  "min": 34.4,
+  "r": null
+ },
+ {
+  "id": "401910246|Nic Claxton|pra",
+  "ev": "401910246",
+  "fecha": "2027-01-03",
+  "partido": "Los Angeles Lakers @ Chicago Bulls",
+  "jugador": "Nic Claxton",
+  "equipo": "Chicago Bulls",
+  "met": "pra",
+  "L": 13.5,
+  "k10": "7/10",
+  "k5": "5/5",
+  "min": 25.1,
+  "r": null
  }
 ]
