@@ -49,3 +49,13 @@ def test_fuera_juego_construir(tmp_path):
         P.append({"id": str(i), "l": "eng.1", "f": "2026-%02d-%02d" % (1 + i // 28, 1 + i % 28), "h": h, "a": a, "eq": {"h": {"of": random.randint(0, 4)}, "a": {"of": random.randint(0, 4)}}})
     r = tmp_path / "e.json"; json.dump({"partidos": P}, open(r, "w"))
     o = F.construir(str(r)); assert o and o["n"] > 100 and 0.3 <= o["slope"] <= 1.2 and o["equipos"]["E0"][3] == 10
+
+
+def test_tendencias_construir(tmp_path):
+    import json, importlib.util
+    sp = importlib.util.spec_from_file_location("tendencias", "espn/tendencias.py"); T = importlib.util.module_from_spec(sp); sp.loader.exec_module(T)
+    P = [{"id": str(i), "l": "eng.1", "f": "2026-%02d-%02d" % (1 + i // 28, 1 + i % 28), "h": "A%d" % (i % 6), "a": "A%d" % ((i + 1 + i % 4) % 6), "gh": i % 3, "ga": 1,
+          "eq": {"h": {"co": 6 + i % 3, "sot": 3, "sh": 10, "fc": 10, "yc": 2, "of": 2}, "a": {"co": 4, "sot": 2, "sh": 8, "fc": 11, "yc": 2, "of": 1}}} for i in range(300) if i % 6 != (i + 1 + i % 4) % 6]
+    r = tmp_path / "e.json"; json.dump({"partidos": P}, open(r, "w"))
+    o = T.construir(str(r), max_base=1.0); assert o["N"] == 10 and isinstance(o["filas"], list) and "backtest" in o
+    assert T._mejor([5] * 10, .9)[0][0] in ("Más de", "Menos de")

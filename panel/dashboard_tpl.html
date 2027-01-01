@@ -323,6 +323,10 @@ table.cmp tbody tr{transition:background .15s}table.cmp tbody tr:hover{backgroun
 @media (min-width:900px){nav.tabs{flex-wrap:wrap;overflow:visible}}
 @media (max-width:640px){h1{font-size:32px}.adv-card .big{font-size:26px}nav.tabs button{padding:8px 12px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.rc{display:flex;flex-direction:row;gap:12px;align-items:center;text-align:left;padding:12px 14px;margin:8px 0;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:transform .18s,border-color .18s}.rc:hover{transform:translateY(-2px);border-color:rgba(39,225,160,.4)}#rcp{width:18px;height:18px;flex:0 0 auto;padding:0;accent-color:#27E1A0}
+.rc-b{flex:0 0 46px;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font:800 15px var(--f-display);color:#fff;border:1px solid rgba(255,255,255,.14)}
+.rc-t{font-size:15px;font-weight:700;line-height:1.3}.rc-t b{color:var(--good)}.rc-s{color:var(--muted);font-size:12px;margin-top:3px}
+.chipbtn{background:var(--surface);color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:6px 13px;font:600 12.5px var(--f-body);cursor:pointer;transition:all .15s}.chipbtn.on{background:linear-gradient(135deg,#27E1A0,#4C8DFF);color:#04130D;border-color:transparent}
 </style>
 
 <div class="wrap">
@@ -1143,6 +1147,24 @@ function fjHTML(){
   else h+='<p style="color:var(--muted);font-size:12.5px">No hay partidos próximos con equipos reconocidos.</p>';
   return h+'</section>'}
 var viewEquipos0=viewEquipos;viewEquipos=function(){return viewEquipos0()+fjHTML()};
+/* ───── Rachas de equipos (estilo feed): "Equipo: Más de X en 9/10" ───── */
+var RC={cat:"",prox:true,n:30};
+var RC_CATS=[["","Todo"],["gol","Goles"],["córn","Córners"],["tiro","Tiros"],["falt","Faltas"],["tarj","Tarjetas"],["fuera","Fuera de juego"]];
+function rcHTML(){
+  var R=DATA.rachas;if(!R||!R.filas||!R.filas.length)return "";
+  var hoy=fechaLocal(new Date()),lim=fechaLocal(new Date(Date.now()+2*864e5)),eqs={};R.equipos.forEach(function(k){eqs[k]=1});
+  var prox={};(DATA.matches||[]).filter(function(m){return m.fecha>=hoy&&m.fecha<=lim}).forEach(function(m){[[m.local,m.visitante],[m.visitante,m.local]].forEach(function(q){var k=fjBuscar(eqs,q[0]);if(k&&!prox[k])prox[k]={rival:q[1],fecha:m.fecha,hora:m.hora}})});
+  var L=R.filas.filter(function(r){return(!RC.cat||r[2].indexOf(RC.cat)>=0)&&(!RC.prox||prox[r[0]])}).sort(function(a,b){return b[5]/b[6]-a[5]/a[6]||a[8]-b[8]});
+  var tot=L.length;L=L.slice(0,RC.n);var B=R.backtest||{};
+  var h='<section class="wide" style="margin-top:12px"><h2>Rachas de equipos</h2><p style="color:var(--muted);font-size:12.5px;max-width:74ch;margin:2px 0 8px">Líneas que un equipo cumplió en 9 o más de sus últimos '+R.N+' partidos (ESPN). Son hechos del pasado, no consejos.'+(B.n?' Comprobación: tras rachas así, la línea se repitió en el siguiente partido el <b>'+Math.round(B.real*100)+'%</b> de las veces, contra <b>'+Math.round(B.base*100)+'%</b> que ocurre en general en su liga ('+B.n+' casos, no independientes entre sí): una ventaja pequeña, que una cuota baja se come fácil.':'')+'</p>'+
+    '<div class="filters" style="flex-wrap:wrap">'+RC_CATS.map(function(c){return '<button class="chipbtn'+(RC.cat===c[0]?' on':'')+'" data-rc="'+c[0]+'">'+c[1]+'</button>'}).join("")+'<label style="font-size:12.5px;color:var(--muted);display:flex;gap:6px;align-items:center"><input type="checkbox" id="rcp"'+(RC.prox?' checked':'')+'> Solo equipos que juegan hoy o mañana</label></div><div class="list">';
+  h+=L.map(function(r){var ini=r[0].split(" ").filter(Boolean).slice(0,2).map(function(w){return w[0]}).join("").toUpperCase(),px=prox[r[0]],pr=r[5]/r[6];
+    return '<article class="rc"><div class="rc-b" style="background:hsl('+(r[0].length*37%360)+',55%,32%)">'+esc(ini)+'</div><div style="min-width:0"><div class="rc-t"><span>'+esc(r[0].toUpperCase())+':</span> <b class="'+(pr>=1?'pos':'')+'">'+r[3]+' '+num(r[4],1)+' '+esc(r[2])+' en '+r[5]+'/'+r[6]+'</b></div><div class="rc-s">Promedio '+num(r[7],1)+' · en su liga pasa el '+Math.round(r[8]*100)+'% · '+esc(r[1])+(px?' · próximo: vs '+esc(px.rival)+' '+esc(px.fecha||"")+' '+esc(px.hora||""):'')+'</div></div></article>'}).join("")+'</div>';
+  if(!L.length)h+='<p style="color:var(--muted)">No hay rachas con estos filtros.</p>';
+  if(tot>L.length)h+='<button class="btn ghost" id="rcm">Ver más ('+(tot-L.length)+')</button>';
+  return h+'</section>'}
+document.addEventListener("click",function(ev){var c=ev.target.closest&&ev.target.closest("[data-rc]");if(c){RC.cat=c.getAttribute("data-rc");RC.n=30;window._keepY=true;render();return}if(ev.target.id==="rcm"){RC.n+=30;window._keepY=true;render()}});
+var viewTend0=viewTend;viewTend=function(){return rcHTML()+viewTend0()};
 /* ───────── EQUIPOS: ranking de quién remata, hace faltas y recibe tarjetas más ───────── */
 var RK={liga:"",met:"tiros",ord:"favor"};
 var RK_M={tiros:"Remates",sot:"Tiros a puerta",corn:"Córners",tarj:"Tarjetas",faltas:"Faltas"};
@@ -1732,6 +1754,7 @@ document.addEventListener("input",function(ev){
 document.addEventListener("change",function(ev){
   var t=ev.target;
   if(t&&t.id==="bt"){SLIPMETA.tipo=t.value;saveSlip();render()}
+  if(t&&t.id==="rcp"){RC.prox=t.checked;RC.n=30;window._keepY=true;render();return}
   if(t&&t.id==="fjl"){FJ.liga=t.value;window._keepY=true;render();return}
   if(t&&t.classList&&t.classList.contains("arbsel")){if(t.value)ARBSEL[t.dataset.p]=t.value;else delete ARBSEL[t.dataset.p];ss("tipster_arbitros",ARBSEL);window._keepY=true;render()}
   if(t&&t.id==="bimp"&&t.files[0]){var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d||!Array.isArray(d.boletos))throw 0;
