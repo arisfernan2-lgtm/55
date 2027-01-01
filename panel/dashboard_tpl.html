@@ -412,7 +412,7 @@ function matchHTMLFull(m){
   h+='<section><h3>Goles</h3>'+meter("Over 1.5",p.o15,inc.o15)+meter("Over 2.5",p.o25,inc.o25)+meter("Over 3.5",p.o35,inc.o35)+meter("BTTS",p.btts,inc.btts)+
      (p.x1!=null?meter("Local o empate",p.x1,inc.x1)+meter("Empate o visita",p.x2,inc.x2)+meter("Local o visita",p.d12,inc.d12):'')+
      '<div class="kv"><span>Marcador más probable</span><b>'+esc(m.marcador_top)+'</b></div>'+
-     '<div class="kv"><span>Goles esperados (λ)</span><b>'+num(m.lambda_local)+' – '+num(m.lambda_visit)+'</b></div>'+
+     heatMarcadores(m)+'<div class="kv"><span>Goles esperados (λ)</span><b>'+num(m.lambda_local)+' – '+num(m.lambda_visit)+'</b></div>'+
      (m.rating?'<div class="kv"><span>Ataque (×liga)</span><b>'+num(m.rating.local.ataque)+' – '+num(m.rating.visitante.ataque)+'</b></div><div class="kv"><span>Defensa (×liga, menor = mejor)</span><b>'+num(m.rating.local.defensa==null?null:1/m.rating.local.defensa)+' – '+num(m.rating.visitante.defensa==null?null:1/m.rating.visitante.defensa)+'</b></div>':(m.elo_local!=null?'<div class="kv"><span>ELO</span><b>'+esc(m.elo_local)+' – '+esc(m.elo_visit)+'</b></div>':''))+
      (m.margen_1x2_pct!=null?'<div class="kv"><span>Margen de la casa (1X2)</span><b>'+num(m.margen_1x2_pct,1)+'%</b></div>':'')+
      '<div class="kv"><span>Confianza de muestra</span><b>'+pn(m.confianza)+'</b></div>'+
@@ -1064,6 +1064,25 @@ function pkAll(){
   var L=[];(DATA.matches||[]).forEach(function(m){var k=0;(m.consejos||[]).slice().sort(function(a,b){return b.prob-a.prob}).forEach(function(x){if(k>=3)return;k++;L.push({m:m,x:x})})});
   return L;
 }
+/* ───── Gráficas nuevas: mapa de marcadores (Poisson simple) y acierto acumulado de los picks ───── */
+function poisPmf(l,n){var a=[],p=Math.exp(-l);a.push(p);for(var k=1;k<=n;k++){p=p*l/k;a.push(p)}return a}
+function heatMarcadores(m){
+  var a=+m.lambda_local,b=+m.lambda_visit;if(!(a>0)||!(b>0))return "";
+  var N=5,pa=poisPmf(a,N),pb=poisPmf(b,N),mx=0,i,j,c=[];
+  for(i=0;i<=N;i++)for(j=0;j<=N;j++){var v=pa[i]*pb[j];c.push([i,j,v]);if(v>mx)mx=v}
+  var S=34,W=S*(N+1)+26,H=S*(N+1)+26,g='';
+  c.forEach(function(z){var al=Math.max(.05,z[2]/mx),top=z[2]===mx;g+='<rect x="'+(26+z[1]*S)+'" y="'+(z[0]*S)+'" width="'+(S-2)+'" height="'+(S-2)+'" rx="6" fill="rgba(39,225,160,'+al.toFixed(2)+')"'+(top?' stroke="#fff" stroke-width="1.5"':'')+'/><text x="'+(26+z[1]*S+(S-2)/2)+'" y="'+(z[0]*S+S/2+3)+'" text-anchor="middle" font-size="10" fill="'+(al>.3?'#04130D':'#E8EEFB')+'" font-family="monospace">'+(z[2]*100>=1?Math.round(z[2]*100):'·')+'</text>'});
+  for(i=0;i<=N;i++){g+='<text x="20" y="'+(i*S+S/2+3)+'" text-anchor="end" font-size="10" fill="#8A98B8">'+i+'</text><text x="'+(26+i*S+(S-2)/2)+'" y="'+(S*(N+1)+12)+'" text-anchor="middle" font-size="10" fill="#8A98B8">'+i+'</text>'}
+  return '<div style="margin:10px 0"><div style="color:var(--muted);font-size:12px;margin-bottom:4px">Mapa de marcadores · filas = goles del local, columnas = goles del visitante (% aprox.)</div><svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:260px" role="img" aria-label="Mapa de marcadores">'+g+'</svg><div style="color:var(--muted);font-size:11px">Poisson simple con los goles esperados; el modelo real corrige los marcadores bajos, así que puede diferir un poco.</div></div>'}
+function accPicksHTML(P){
+  var L=(P.lista||[]).filter(function(x){return x.resultado===0||x.resultado===1}).slice().sort(function(a,b){return String(a.dia).localeCompare(String(b.dia))});
+  if(L.length<6)return "";
+  var W=320,H=130,px=28,py=10,ok=0,sp=0,A=[],B=[];
+  L.forEach(function(x,i){ok+=x.resultado;sp+=x.prob;A.push(ok/(i+1));B.push(sp/(i+1))});
+  var n=L.length,X=function(i){return px+(W-px-8)*i/(n-1)},Y=function(v){return py+(H-2*py)*(1-v)};
+  var pa=A.map(function(v,i){return X(i).toFixed(1)+','+Y(v).toFixed(1)}).join(' '),pb=B.map(function(v,i){return X(i).toFixed(1)+','+Y(v).toFixed(1)}).join(' ');
+  var gr=[0,.25,.5,.75,1].map(function(v){return '<line x1="'+px+'" x2="'+(W-8)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#1F2A44"/><text x="'+(px-4)+'" y="'+(Y(v)+3)+'" text-anchor="end" font-size="9" fill="#8A98B8">'+Math.round(v*100)+'</text>'}).join('');
+  return '<div style="margin:0 0 10px"><div style="color:var(--muted);font-size:12px;margin-bottom:2px">Acierto acumulado <b style="color:var(--good)">real</b> vs lo que <b style="color:var(--p-home)">decía el sistema</b> ('+n+' picks cerrados)</div><svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:520px" role="img" aria-label="Acierto acumulado">'+gr+'<polyline points="'+pb+'" fill="none" stroke="#4C8DFF" stroke-width="2" stroke-dasharray="4 3"/><polyline points="'+pa+'" fill="none" stroke="#27E1A0" stroke-width="2.5"/></svg><div style="color:var(--muted);font-size:11px">Al inicio oscila mucho por pocos picks; lo que importa es si las dos líneas terminan juntas.</div></div>'}
 function picksHistHTML(){
   var P=DATA.registro&&DATA.registro.consejos&&DATA.registro.consejos.picks_historial;if(!P||!P.lista.length)return "";
   var r=P.resumen,cerr=r.ok+r.fallo;
@@ -1071,7 +1090,7 @@ function picksHistHTML(){
     return '<tr><td>'+esc(x.dia)+'</td><td>'+esc(x.partido)+'</td><td>'+esc(x.mercado)+'</td><td class="n">'+Math.round(x.prob*100)+'%</td><td>'+st+'</td></tr>'}).join("");
   return '<div class="card" style="margin-bottom:14px"><h3 style="margin:0 0 6px">Picks que recomendó el sistema y cómo les fue</h3><p style="color:var(--muted);font-size:12.5px;margin:0 0 8px">'+
     (cerr?('Cerrados: <b>'+r.ok+' de '+cerr+'</b> ('+Math.round(100*r.ok/cerr)+'%). '):'Aún no hay picks cerrados. ')+r.pend+' pendientes. Los de remates, faltas y tarjetas se cierran 2-5 días después, cuando la fuente publica esas estadísticas; los de goles y resultado, al terminar el partido. Muestra pequeña: no saques conclusiones con pocos picks.</p>'+
-    '<div class="tablewrap"><table><thead><tr><th>Día</th><th>Partido</th><th>Pick</th><th class="n">Prob.</th><th>Resultado</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>'}
+    accPicksHTML(P)+'<div class="tablewrap"><table><thead><tr><th>Día</th><th>Partido</th><th>Pick</th><th class="n">Prob.</th><th>Resultado</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>'}
 var RESUMEN=null;try{fetch('resumen_diario.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.texto){RESUMEN=j;if(typeof TAB!=='undefined'&&TAB==='picks')render()}}).catch(function(){})}catch(e){}
 function resumenHTML(){if(!RESUMEN)return '';return '<div class="det" style="border:1px solid rgba(139,148,158,.3);border-radius:10px;padding:10px 14px;margin:0 0 12px"><b>Resumen del día</b> <span style="color:var(--muted);font-size:11.5px">('+esc(RESUMEN.origen)+')</span><div style="white-space:pre-line;font-size:13px;margin-top:6px">'+esc(RESUMEN.texto)+'</div></div>'}
 function viewPicks(){
