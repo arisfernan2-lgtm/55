@@ -37,3 +37,14 @@ def test_observacion_candidatos_y_cierre():
     assert {x["met"]: x["r"] for x in c} == {"sh": 0, "sot": 1, "fc": 1}
     c2 = O.candidatos([fila], {"A": ("e2", "d", "p", "l")}); O.cerrar(c2, P + [{"id": "e2", "j": []}])
     assert all(x["r"] == "nj" for x in c2)
+
+
+def test_fuera_juego_construir(tmp_path):
+    import sys, json, random; sys.path.insert(0, "espn"); import fuera_juego as F
+    random.seed(0); P = []
+    for i in range(400):
+        h, a = "E%d" % (i % 8), "E%d" % ((i * 3 + 1) % 8)
+        if h == a: continue
+        P.append({"id": str(i), "l": "eng.1", "f": "2026-%02d-%02d" % (1 + i // 28, 1 + i % 28), "h": h, "a": a, "eq": {"h": {"of": random.randint(0, 4)}, "a": {"of": random.randint(0, 4)}}})
+    r = tmp_path / "e.json"; json.dump({"partidos": P}, open(r, "w"))
+    o = F.construir(str(r)); assert o and o["n"] > 100 and 0.3 <= o["slope"] <= 1.2 and o["equipos"]["E0"][3] == 10

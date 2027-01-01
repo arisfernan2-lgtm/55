@@ -1116,6 +1116,33 @@ function viewPicks(){
 document.addEventListener("change",function(ev){var t=ev.target;if(t&&t.dataset&&t.dataset.pk){var k=t.dataset.pk;PK[k]=k==="min"?+t.value:t.value;PK.n=24;render()}});
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-pkmas]");if(b){PK.n+=24;render()}});
 
+/* ───── Fuera de juego (observación): ranking de equipos y total esperado por partido ───── */
+var FJ={liga:""};
+function fjNorm(n){var q=String(n||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(function(w){return w&&["fc","cf","afc","sc","ac","as","ss","us","cd","ud","sd","rc","fk","sk","club","de","the","1899","1907","1909","calcio"].indexOf(w)<0});return q}
+function fjBuscar(eq,nombre){
+  var t=fjNorm(nombre);if(!t.length)return null;var mejor=null,cnt=0;
+  Object.keys(eq).forEach(function(k){var u=fjNorm(k),a=t.join(" "),b=u.join(" ");
+    var ok=a===b||(t.every(function(w){return u.indexOf(w)>=0})||u.every(function(w){return t.indexOf(w)>=0}));
+    if(ok){if(!mejor||(a===b)){mejor=k}cnt++}});
+  return mejor}
+function fjPred(F,h,a){var eq=F.equipos,kh=fjBuscar(eq,h),ka=fjBuscar(eq,a);if(!kh||!ka||kh===ka)return null;
+  var H=eq[kh],A=eq[ka],pred=(H[1]+A[2])/2+(A[1]+H[2])/2,mu=F.media+F.slope*(pred-F.media);
+  return {mu:mu,pred:pred,l:{"3.5":nbOver(mu,3.5,F.phi),"4.5":nbOver(mu,4.5,F.phi),"5.5":nbOver(mu,5.5,F.phi)}}}
+function fjHTML(){
+  var F=DATA.fuera_juego;if(!F||!F.equipos)return "";
+  var hoy=fechaLocal(new Date()),E=F.equipos,ks=Object.keys(E);
+  var M=(DATA.matches||[]).filter(function(m){return m.fecha>=hoy}).map(function(m){var r=fjPred(F,m.local,m.visitante);return r?{m:m,r:r}:null}).filter(Boolean).sort(function(a,b){return b.r.mu-a.r.mu}).slice(0,16);
+  var ligas=uniq(ks.map(function(k){return E[k][0]})).sort();
+  var rows=ks.filter(function(k){return !FJ.liga||E[k][0]===FJ.liga});
+  function top(ix,titulo){var L=rows.slice().sort(function(a,b){return E[b][ix]-E[a][ix]}).slice(0,8),mx=Math.max.apply(null,L.map(function(k){return E[k][ix]}))||1;
+    return '<div style="flex:1 1 260px"><div style="color:var(--muted);font-size:12px;margin-bottom:4px">'+titulo+'</div>'+L.map(function(k){return '<div style="display:grid;grid-template-columns:130px 1fr 34px;gap:6px;align-items:center;font-size:12.5px;margin:2px 0"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(k)+'</span><span class="gauge" style="width:100%"><i style="width:'+Math.round(100*E[k][ix]/mx)+'%"></i></span><b class="mono">'+num(E[k][ix],1)+'</b></div>'}).join("")+'</div>'}
+  var h='<section class="wide" style="margin-top:14px"><h2>Fuera de juego</h2><p style="color:var(--muted);font-size:12.5px;max-width:72ch;margin:2px 0 8px">Observación, no consejo oficial. En '+F.n+' partidos de prueba, la predicción (promedio de los últimos 10 partidos de cada equipo) separó bien los partidos con muchos y pocos fueras de juego. Todavía no sabemos si las casas pagan este mercado a una cuota que valga la pena, ni se cuenta en el registro.</p>'+
+    '<div class="filters"><select id="fjl" aria-label="Liga"><option value="">Todas las ligas</option>'+ligas.map(function(l){return '<option'+(l===FJ.liga?' selected':'')+'>'+esc(l)+'</option>'}).join("")+'</select></div>'+
+    '<div style="display:flex;gap:18px;flex-wrap:wrap;margin:10px 0">'+top(1,"Más fueras de juego cometen (por partido)")+top(2,"Más fueras de juego provocan (del rival)")+'</div>';
+  if(M.length)h+='<h3 style="margin:12px 0 6px">Próximos partidos · total esperado</h3><div class="tablewrap"><table class="cmp"><thead><tr><th>Partido</th><th class="n">Esperado</th><th class="n">&gt;3.5</th><th class="n">&gt;4.5</th><th class="n">&gt;5.5</th></tr></thead><tbody>'+M.map(function(z){return '<tr><td>'+esc(z.m.local)+' vs '+esc(z.m.visitante)+'<div class="mono" style="color:var(--muted);font-size:11px">'+esc(z.m.fecha)+' · '+esc(z.m.liga)+'</div></td><td class="n">'+num(z.r.mu,1)+'</td><td class="n">'+pct(z.r.l["3.5"])+'</td><td class="n">'+pct(z.r.l["4.5"])+'</td><td class="n">'+pct(z.r.l["5.5"])+'</td></tr>'}).join("")+'</tbody></table></div><p style="color:var(--muted);font-size:11.5px">Los partidos cuyo equipo no coincide con los nombres de ESPN no aparecen (mejor sin dato que inventado).</p>';
+  else h+='<p style="color:var(--muted);font-size:12.5px">No hay partidos próximos con equipos reconocidos.</p>';
+  return h+'</section>'}
+var viewEquipos0=viewEquipos;viewEquipos=function(){return viewEquipos0()+fjHTML()};
 /* ───────── EQUIPOS: ranking de quién remata, hace faltas y recibe tarjetas más ───────── */
 var RK={liga:"",met:"tiros",ord:"favor"};
 var RK_M={tiros:"Remates",sot:"Tiros a puerta",corn:"Córners",tarj:"Tarjetas",faltas:"Faltas"};
@@ -1705,6 +1732,7 @@ document.addEventListener("input",function(ev){
 document.addEventListener("change",function(ev){
   var t=ev.target;
   if(t&&t.id==="bt"){SLIPMETA.tipo=t.value;saveSlip();render()}
+  if(t&&t.id==="fjl"){FJ.liga=t.value;window._keepY=true;render();return}
   if(t&&t.classList&&t.classList.contains("arbsel")){if(t.value)ARBSEL[t.dataset.p]=t.value;else delete ARBSEL[t.dataset.p];ss("tipster_arbitros",ARBSEL);window._keepY=true;render()}
   if(t&&t.id==="bimp"&&t.files[0]){var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d||!Array.isArray(d.boletos))throw 0;
     var ids={};BOL.forEach(function(b){ids[b.id]=1});var mx=BOL.reduce(function(a,b){return Math.max(a,b.id)},0);

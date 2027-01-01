@@ -30,6 +30,16 @@ def cargar_motor():
                 json.dump(d, open(ruta, "w", encoding="utf-8"), ensure_ascii=False)
         except Exception as e:
             print("⚠ jugadores ESPN no agregados:", e)
+        try:   # fueras de juego por equipo (observación); si falla, el panel sale igual
+            rf = ROOT / "data" / "espn_futbol.json"
+            if rf.exists():
+                sys.path.insert(0, str(ROOT / "espn")); import fuera_juego as _FJ
+                fj = _FJ.construir(str(rf))
+                if fj:
+                    d = json.load(open(ruta, encoding="utf-8")); d["fuera_juego"] = fj
+                    json.dump(d, open(ruta, "w", encoding="utf-8"), ensure_ascii=False)
+        except Exception as e:
+            print("⚠ fuera de juego no agregado:", e)
         return r
     ns["export_dashboard_v4"] = _exp
     ns["_celda_final"] = final
