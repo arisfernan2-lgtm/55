@@ -66,7 +66,17 @@ def partido_compacto(liga, ev, resumen):
 def _dia_liga(args):
     liga, d = args
     j = _get(f"{BASE}/{liga}/scoreboard?dates={d}")
-    return liga, [e for e in (j or {}).get("events", []) if e.get("status", {}).get("type", {}).get("completed")]
+    evs = (j or {}).get("events", [])
+    logos = {}
+    for e in evs:
+        try:
+            for c in e["competitions"][0]["competitors"]:
+                t = c["team"]
+                if t.get("logo") and str(t["logo"]).startswith("https://a.espncdn.com/"):
+                    logos[t["displayName"]] = t["logo"]
+        except Exception:
+            pass
+    return liga, [e for e in evs if e.get("status", {}).get("type", {}).get("completed")], logos
 
 
 def _resumen(args):
@@ -86,10 +96,18 @@ def sincronizar(ruta, dias=3, hoy=None, max_dias_guardados=260, ligas=None, hilo
     fechas = [(hoy - dt.timedelta(days=k)).strftime("%Y%m%d") for k in range(dias + 1)]
     tareas = [(l, d) for l in (ligas or LIGAS) for d in fechas]
     with ThreadPoolExecutor(hilos) as ex:
-        evs = [(l, e) for l, lst in ex.map(_dia_liga, tareas) for e in lst if str(e["id"]) not in datos or "of" not in (datos[str(e["id"])].get("eq", {}).get("h") or {})]
+        dias_res = list(ex.map(_dia_liga, tareas)); logos = {}
+        for _, _, lg in dias_res: logos.update(lg)
+        evs = [(l, e) for l, lst, _ in dias_res for e in lst if str(e["id"]) not in datos or "of" not in (datos[str(e["id"])].get("eq", {}).get("h") or {})]
         nuevos = [r for r in ex.map(_resumen, evs) if r]
     for r in nuevos:
         datos[r["id"]] = r
+    try:   # escudos (URLs publicas de ESPN), se van acumulando
+        re_ = os.path.join(os.path.dirname(ruta) or ".", "escudos.json")
+        viejo = json.load(open(re_, encoding="utf-8")) if os.path.exists(re_) else {}
+        viejo.update(logos); json.dump(viejo, open(re_, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    except Exception:
+        pass
     corte = (hoy - dt.timedelta(days=max_dias_guardados)).isoformat()
     datos = {k: v for k, v in datos.items() if v["f"] >= corte}
     os.makedirs(os.path.dirname(ruta) or ".", exist_ok=True)

@@ -18,6 +18,6 @@ jobs:
       - name: Guardar
         run: |
           git config user.name "55-bot"; git config user.email "55-bot@users.noreply.github.com"
-          git add data/espn_futbol.json data/espn_resumen.json data/obs_jugadores.json data/obs_resumen.json data/prueba_fuera_de_juego.json 2>/dev/null || true
+          git add data/espn_futbol.json data/escudos.json data/espn_resumen.json data/obs_jugadores.json data/obs_resumen.json data/prueba_fuera_de_juego.json 2>/dev/null || true
           git commit -m "Historial ESPN con fuera de juego y prueba" || exit 0
           for i in 1 2 3; do git pull --rebase -X theirs && git push && break; git rebase --abort || true; sleep 5; done

@@ -40,6 +40,8 @@ def cargar_motor():
                     json.dump(d, open(ruta, "w", encoding="utf-8"), ensure_ascii=False)
                 import tendencias as _TD
                 td = _TD.construir(str(rf)); d = json.load(open(ruta, encoding="utf-8")); d["rachas"] = td
+                re_ = ROOT / "data" / "escudos.json"
+                if re_.exists(): d["escudos"] = json.load(open(re_, encoding="utf-8"))
                 json.dump(d, open(ruta, "w", encoding="utf-8"), ensure_ascii=False)
         except Exception as e:
             print("⚠ fuera de juego / rachas no agregados:", e)
