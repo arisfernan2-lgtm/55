@@ -113,14 +113,14 @@
  ],
  "Dallas Mavericks": [
   {
+   "jugador": "Cooper Flagg",
+   "estado": "Out",
+   "detalle": "Flagg (arm) is listed as doubtful for Friday's game against the Rockets."
+  },
+  {
    "jugador": "Tobi Lawal",
    "estado": "Out",
    "detalle": "Lawal (ankle) has been ruled out for Friday's game against the Rockets."
-  },
-  {
-   "jugador": "Cooper Flagg",
-   "estado": "Day-To-Day",
-   "detalle": "Flagg (arm) is listed as doubtful for Friday's game against the Rockets."
   },
   {
    "jugador": "Caleb Martin",
@@ -224,11 +224,6 @@
    "jugador": "Marcus Smart",
    "estado": "Day-To-Day",
    "detalle": "Smart is questionable for Friday's game against the Mavericks due to an illness."
-  },
-  {
-   "jugador": "Tari Eason",
-   "estado": "Day-To-Day",
-   "detalle": "Eason (thigh) is listed as questionable for Friday's game against the Rockets."
   },
   {
    "jugador": "Julian Phillips",
@@ -414,19 +409,19 @@
  ],
  "New York Knicks": [
   {
-   "jugador": "OG Anunoby",
-   "estado": "Day-To-Day",
-   "detalle": "Anunoby (left toe sprain) is out for Thursday's game against the Suns."
-  },
-  {
    "jugador": "Landry Shamet",
    "estado": "Day-To-Day",
-   "detalle": "Shamet (calf) has been ruled out for Thursday's game at Phoenix."
+   "detalle": "Shamet (shoulder) is listed as doubtful for Saturday's game against the Nuggets."
   },
   {
    "jugador": "Jordan Clarkson",
+   "estado": "Out",
+   "detalle": "Clarkson (foot) is out for Saturday's game versus the Nuggets."
+  },
+  {
+   "jugador": "OG Anunoby",
    "estado": "Day-To-Day",
-   "detalle": "Clarkson (foot) won't return to Thursday's game against Phoenix. He finished with three points (1-4 FG, 1-2 FT), one rebound and one assist "
+   "detalle": "Anunoby (toe) is listed as questionable for Saturday's game versus Denver."
   },
   {
    "jugador": "Miles McBride",

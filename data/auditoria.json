@@ -1,6 +1,6 @@
 {
- "generado": "2027-01-01 23:58",
- "n_consejos": 7039,
+ "generado": "2027-01-02 00:10",
+ "n_consejos": 7134,
  "n_alertas": 4,
  "estado": "4 tipos de alerta",
  "alertas": [
@@ -36,9 +36,8 @@
    "tipo": "cuota_atipica_vs_consenso",
    "gravedad": "media",
    "detalle": "La mejor cuota supera en más de 20% a la media de las casas (en tus datos eso pasa en ~1-2% de las selecciones). No apuestes a esa cuota sin verificarla en tu casa.",
-   "n": 7,
+   "n": 6,
    "ejemplos": [
-    "P1_20261222_Sp Lisbon_Estoril: mejor cuota 29% sobre la media",
     "SC0_20261226_Celtic_Motherwell: mejor cuota 20% sobre la media",
     "P1_20261228_Porto_Nacional: mejor cuota 29% sobre la media",
     "E0_20270102_Liverpool_Coventry: mejor cuota 22% sobre la media",
