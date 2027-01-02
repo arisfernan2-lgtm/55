@@ -1874,7 +1874,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 30.1,
-  "r": null
+  "r": 1,
+  "val": 12
  },
  {
   "id": "401910235|Alex Sarr|tpm",
@@ -1888,7 +1889,8 @@
   "k10": "8/10",
   "k5": "5/5",
   "min": 28.6,
-  "r": null
+  "r": 0,
+  "val": 0
  },
  {
   "id": "401910235|Alex Sarr|pra",
@@ -1902,7 +1904,8 @@
   "k10": "8/10",
   "k5": "4/5",
   "min": 28.6,
-  "r": null
+  "r": 0,
+  "val": 7
  },
  {
   "id": "401910238|LeBron James|pra",
@@ -1916,7 +1919,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 32.2,
-  "r": null
+  "r": 1,
+  "val": 39
  },
  {
   "id": "401910238|Joel Embiid|reb",
@@ -1930,7 +1934,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 31.3,
-  "r": null
+  "r": 0,
+  "val": 8
  },
  {
   "id": "401910236|Nikola Vucevic|pts",
@@ -1944,7 +1949,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 24.7,
-  "r": null
+  "r": 1,
+  "val": 15
  },
  {
   "id": "401910236|Nikola Vucevic|reb",
@@ -1958,7 +1964,8 @@
   "k10": "8/10",
   "k5": "5/5",
   "min": 24.7,
-  "r": null
+  "r": 0,
+  "val": 6
  },
  {
   "id": "401910236|Nikola Vucevic|pra",
@@ -1972,7 +1979,8 @@
   "k10": "8/10",
   "k5": "4/5",
   "min": 24.7,
-  "r": null
+  "r": 1,
+  "val": 25
  },
  {
   "id": "401910238|Brayden Burries|pts",
@@ -1986,7 +1994,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 31.5,
-  "r": null
+  "r": 0,
+  "val": 8
  },
  {
   "id": "401910237|Collin Murray-Boyles|pra",
@@ -2000,7 +2009,8 @@
   "k10": "7/10",
   "k5": "5/5",
   "min": 27.1,
-  "r": null
+  "r": 1,
+  "val": 35
  },
  {
   "id": "401910240|Keyonte George|ast",
@@ -2014,7 +2024,8 @@
   "k10": "8/10",
   "k5": "5/5",
   "min": 34.4,
-  "r": null
+  "r": 0,
+  "val": 5
  },
  {
   "id": "401910239|Cooper Flagg|pts",
@@ -2028,7 +2039,7 @@
   "k10": "8/10",
   "k5": "5/5",
   "min": 38.1,
-  "r": null
+  "r": "nj"
  },
  {
   "id": "401910239|Cooper Flagg|pra",
@@ -2042,7 +2053,7 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 38.1,
-  "r": null
+  "r": "nj"
  },
  {
   "id": "401910237|Baba Miller|pts",
@@ -2056,7 +2067,7 @@
   "k10": "7/10",
   "k5": "5/5",
   "min": 21.6,
-  "r": null
+  "r": "nj"
  },
  {
   "id": "401910237|Baba Miller|reb",
@@ -2070,7 +2081,7 @@
   "k10": "7/10",
   "k5": "5/5",
   "min": 21.6,
-  "r": null
+  "r": "nj"
  },
  {
   "id": "401910237|Baba Miller|pra",
@@ -2084,7 +2095,7 @@
   "k10": "8/10",
   "k5": "5/5",
   "min": 21.6,
-  "r": null
+  "r": "nj"
  },
  {
   "id": "401910237|Kobe Sanders|reb",
@@ -2098,7 +2109,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 24.0,
-  "r": null
+  "r": 1,
+  "val": 4
  },
  {
   "id": "401910239|Santi Aldama|ast",
@@ -2112,7 +2124,8 @@
   "k10": "8/10",
   "k5": "5/5",
   "min": 24.8,
-  "r": null
+  "r": 1,
+  "val": 5
  },
  {
   "id": "401910239|Santi Aldama|pra",
@@ -2126,7 +2139,8 @@
   "k10": "7/10",
   "k5": "4/5",
   "min": 24.8,
-  "r": null
+  "r": 1,
+  "val": 35
  },
  {
   "id": "401910243|Rudy Gobert|pts",
@@ -2476,6 +2490,34 @@
   "k10": "7/10",
   "k5": "5/5",
   "min": 21.2,
+  "r": null
+ },
+ {
+  "id": "401910245|Morez Johnson Jr.|pra",
+  "ev": "401910245",
+  "fecha": "2027-01-03",
+  "partido": "Dallas Mavericks @ Atlanta Hawks",
+  "jugador": "Morez Johnson Jr.",
+  "equipo": "Dallas Mavericks",
+  "met": "pra",
+  "L": 14.5,
+  "k10": "7/10",
+  "k5": "5/5",
+  "min": 26.2,
+  "r": null
+ },
+ {
+  "id": "401910245|Zaccharie Risacher|pts",
+  "ev": "401910245",
+  "fecha": "2027-01-03",
+  "partido": "Dallas Mavericks @ Atlanta Hawks",
+  "jugador": "Zaccharie Risacher",
+  "equipo": "Dallas Mavericks",
+  "met": "pts",
+  "L": 12.5,
+  "k10": "7/10",
+  "k5": "4/5",
+  "min": 26.9,
   "r": null
  }
 ]

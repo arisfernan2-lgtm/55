@@ -586,5 +586,41 @@
   "prob": 0.752,
   "cuota_min": 1.4,
   "stake_pct": 2.0
+ },
+ {
+  "dia": "2027-01-02",
+  "partido": "Bournemouth vs Aston Villa",
+  "liga": "Premier League",
+  "fecha": "2027-01-02",
+  "mercado": "Más de 1.5 goles",
+  "familia": "Goles",
+  "nivel": "Alta",
+  "prob": 0.829,
+  "cuota_min": 1.27,
+  "stake_pct": 2.0
+ },
+ {
+  "dia": "2027-01-02",
+  "partido": "Troyes vs Rennes",
+  "liga": "Ligue 1",
+  "fecha": "2027-01-02",
+  "mercado": "Más de 1.5 goles",
+  "familia": "Tendencias",
+  "nivel": "Alta",
+  "prob": 0.82,
+  "cuota_min": 1.28,
+  "stake_pct": 2.0
+ },
+ {
+  "dia": "2027-01-02",
+  "partido": "Sociedad vs Osasuna",
+  "liga": "La Liga",
+  "fecha": "2027-01-02",
+  "mercado": "Más de 1.5 goles",
+  "familia": "Goles",
+  "nivel": "Alta",
+  "prob": 0.818,
+  "cuota_min": 1.29,
+  "stake_pct": 2.0
  }
 ]

@@ -33,19 +33,24 @@
  ],
  "Boston Celtics": [
   {
-   "jugador": "Devin Carter",
-   "estado": "Out",
-   "detalle": "Carter (right wrist sprain) is out for Friday's game against the Jazz, Jack Simone of BostonSportsJournal.com reports."
-  },
-  {
-   "jugador": "Mitchell Robinson",
-   "estado": "Out",
-   "detalle": "Robinson (rest) is out for Friday's game against the Jazz, Bobby Krivitsky of Forbes.com reports."
+   "jugador": "Paul George",
+   "estado": "Day-To-Day",
+   "detalle": "George stated his arm feels \"fine\" after exiting Friday's 121-107 win over Utah, Bobby Krivitsky of Forbes.com reports."
   },
   {
    "jugador": "Jayson Tatum",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Tatum (rest) is out for Friday's game against the Jazz, Bobby Krivitsky of Forbes.com reports."
+  },
+  {
+   "jugador": "Mitchell Robinson",
+   "estado": "Day-To-Day",
+   "detalle": "Robinson (rest) is out for Friday's game against the Jazz, Bobby Krivitsky of Forbes.com reports."
+  },
+  {
+   "jugador": "Devin Carter",
+   "estado": "Day-To-Day",
+   "detalle": "Carter (right wrist sprain) is out for Friday's game against the Jazz, Jack Simone of BostonSportsJournal.com reports."
   }
  ],
  "Brooklyn Nets": [
@@ -56,11 +61,6 @@
   }
  ],
  "Charlotte Hornets": [
-  {
-   "jugador": "Grant Williams",
-   "estado": "Day-To-Day",
-   "detalle": "Williams (personal) has been ruled out for Thursday's game against the Spurs."
-  },
   {
    "jugador": "Kon Knueppel",
    "estado": "Out",
@@ -113,24 +113,24 @@
  ],
  "Dallas Mavericks": [
   {
+   "jugador": "Daniel Gafford",
+   "estado": "Day-To-Day",
+   "detalle": "Gafford (knee) is listed as out for Friday's game against the Rockets."
+  },
+  {
+   "jugador": "Caleb Martin",
+   "estado": "Day-To-Day",
+   "detalle": "Martin (ankle) has been ruled out for Friday's game against Houston."
+  },
+  {
    "jugador": "Cooper Flagg",
-   "estado": "Out",
-   "detalle": "Flagg (arm) is listed as doubtful for Friday's game against the Rockets."
+   "estado": "Day-To-Day",
+   "detalle": "Flagg (arm) won't play in Friday's game against Houston."
   },
   {
    "jugador": "Tobi Lawal",
    "estado": "Out",
    "detalle": "Lawal (ankle) has been ruled out for Friday's game against the Rockets."
-  },
-  {
-   "jugador": "Caleb Martin",
-   "estado": "Day-To-Day",
-   "detalle": "Martin (left ankle contusion) is doubtful for Friday's game against the Rockets."
-  },
-  {
-   "jugador": "Daniel Gafford",
-   "estado": "Day-To-Day",
-   "detalle": "Gafford (left knee sprain) is doubtful for Friday's game against the Rockets."
   },
   {
    "jugador": "Kyrie Irving",
@@ -155,6 +155,11 @@
  ],
  "Denver Nuggets": [
   {
+   "jugador": "Kris Dunn",
+   "estado": "Suspension",
+   "detalle": "Dunn (suspension) won't play in Saturday's game versus the Knicks."
+  },
+  {
    "jugador": "Derrick Jones Jr.",
    "estado": "Out",
    "detalle": "Jones (adductor) is listed as out for Saturday's game versus the Knicks."
@@ -171,6 +176,11 @@
   }
  ],
  "Detroit Pistons": [
+  {
+   "jugador": "Paul Reed",
+   "estado": "Day-To-Day",
+   "detalle": "Reed will not return to Friday's game against the Magic due to a head injury, Coty M. Davis of The Detroit News reports."
+  },
   {
    "jugador": "Ugonna Onyenso",
    "estado": "Day-To-Day",
@@ -194,24 +204,24 @@
  ],
  "Golden State Warriors": [
   {
-   "jugador": "Brandin Podziemski",
+   "jugador": "De'Anthony Melton",
    "estado": "Out",
-   "detalle": "Podziemski is expected to miss at least two weeks after being diagnosed with an oblique strain, per Shams Charania of ESPN."
+   "detalle": "Melton (knee) has been ruled out for Saturday's game against Brooklyn."
   },
   {
    "jugador": "Gary Payton II",
-   "estado": "Day-To-Day",
-   "detalle": "Payton (knee) is out for Wednesday's game against the Rockets."
+   "estado": "Out",
+   "detalle": "Payton (knee) has been ruled out for Saturday's game against the Nets."
   },
   {
    "jugador": "Stephen Curry",
    "estado": "Day-To-Day",
-   "detalle": "Head coach Steve Kerr said that Curry (knee) is day-to-day and it's a \"possibility\" that he could return for Saturday's game versus the Nets"
+   "detalle": "Head coach Steve Kerr said Friday that Curry \"should play\" in Saturday's game against the Nets, Luca Evans of the San Francisco Chronicle re"
   },
   {
-   "jugador": "De'Anthony Melton",
+   "jugador": "Brandin Podziemski",
    "estado": "Out",
-   "detalle": "Melton (knee) has been ruled out for Wednesday's game against the Rockets."
+   "detalle": "Podziemski is expected to miss at least two weeks after being diagnosed with an oblique strain, per Shams Charania of ESPN."
   },
   {
    "jugador": "Jimmy Butler III",
@@ -223,7 +233,7 @@
   {
    "jugador": "Marcus Smart",
    "estado": "Day-To-Day",
-   "detalle": "Smart is questionable for Friday's game against the Mavericks due to an illness."
+   "detalle": "Smart (illness) has been ruled out for Friday's game against the Mavericks, per Michael C. Wright of ESPN.com."
   },
   {
    "jugador": "Julian Phillips",
@@ -251,8 +261,13 @@
  "LA Clippers": [
   {
    "jugador": "Baba Miller",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Miller (foot) is out for Friday's game against Toronto."
+  },
+  {
+   "jugador": "Jalen Pickett",
+   "estado": "Day-To-Day",
+   "detalle": "Pickett has been ruled out for the remainder of Friday's game against the Raptors due to a left calf contusion, per NBA writer Justin Russo."
   },
   {
    "jugador": "Darius Garland",
@@ -500,14 +515,14 @@
  ],
  "Philadelphia 76ers": [
   {
-   "jugador": "Kentavious Caldwell-Pope",
-   "estado": "Out",
-   "detalle": "Caldwell-Pope (toe) is out for Friday's game versus the Bucks, Adam Aaronson of PhillyVoice.com reports."
+   "jugador": "VJ Edgecombe",
+   "estado": "Day-To-Day",
+   "detalle": "Edgecombe (back) is listed as out for Friday's game in Milwaukee."
   },
   {
-   "jugador": "VJ Edgecombe",
-   "estado": "Out",
-   "detalle": "Edgecombe (back) is listed as out for Friday's game in Milwaukee."
+   "jugador": "Kentavious Caldwell-Pope",
+   "estado": "Day-To-Day",
+   "detalle": "Caldwell-Pope (toe) is out for Friday's game versus the Bucks, Adam Aaronson of PhillyVoice.com reports."
   },
   {
    "jugador": "Ariel Hukporti",
@@ -516,11 +531,6 @@
   }
  ],
  "Phoenix Suns": [
-  {
-   "jugador": "Dejounte Murray",
-   "estado": "Day-To-Day",
-   "detalle": "Murray (illness) is listed as out for Thursday's game versus New York, Duane Rankin of The Arizona Republic reports."
-  },
   {
    "jugador": "Koa Peat",
    "estado": "Out",
@@ -538,6 +548,11 @@
   }
  ],
  "Portland Trail Blazers": [
+  {
+   "jugador": "Ja Morant",
+   "estado": "Day-To-Day",
+   "detalle": "Morant (illness) is listed as questionable for Saturday's game versus Boston."
+  },
   {
    "jugador": "Chris Youngblood",
    "estado": "Day-To-Day",
@@ -558,7 +573,7 @@
   {
    "jugador": "De'Andre Hunter",
    "estado": "Day-To-Day",
-   "detalle": "Hunter (right hip soreness) is out for Thursday's game against the Nets."
+   "detalle": "Hunter (hip) is listed as questionable for Saturday's game against the Suns."
   },
   {
    "jugador": "Leaky Black",
@@ -579,18 +594,18 @@
  "San Antonio Spurs": [
   {
    "jugador": "Julian Champagnie",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Champagnie is out for Friday's game against the Wizards due to rest."
+  },
+  {
+   "jugador": "Stephon Castle",
+   "estado": "Day-To-Day",
+   "detalle": "Castle is out for Friday's game against the Wizards due to rest."
   },
   {
    "jugador": "Keldon Johnson",
    "estado": "Out",
    "detalle": "Johnson (hamstring) is out for Friday's game against the Wizards."
-  },
-  {
-   "jugador": "Stephon Castle",
-   "estado": "Out",
-   "detalle": "Castle is out for Friday's game against the Wizards due to rest."
   },
   {
    "jugador": "Jayden Quaintance",
@@ -611,7 +626,7 @@
  "Toronto Raptors": [
   {
    "jugador": "Jakob Poeltl",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Poeltl (rib) is out for Friday's game against the Clippers, Michael Grange of Sportsnet.ca reports."
   },
   {
@@ -632,19 +647,19 @@
  ],
  "Utah Jazz": [
   {
-   "jugador": "Josh Green",
-   "estado": "Out",
-   "detalle": "Green (ankle) has been ruled out for Friday's game against the Celtics."
+   "jugador": "Jaxson Hayes",
+   "estado": "Day-To-Day",
+   "detalle": "Hayes (knee) has been ruled out for Friday's game against the Celtics."
   },
   {
    "jugador": "Ace Bailey",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Bailey (hip) won't play in Friday's game against the Celtics."
   },
   {
-   "jugador": "Jaxson Hayes",
+   "jugador": "Josh Green",
    "estado": "Out",
-   "detalle": "Hayes (knee) has been ruled out for Friday's game against the Celtics."
+   "detalle": "Green (ankle) has been ruled out for Friday's game against the Celtics."
   },
   {
    "jugador": "Jusuf Nurkic",
@@ -670,18 +685,13 @@
  "Washington Wizards": [
   {
    "jugador": "Will Riley",
-   "estado": "Out",
+   "estado": "Day-To-Day",
    "detalle": "Riley (head) is listed as out for Friday's game against the Spurs."
   },
   {
    "jugador": "Draymond Green",
    "estado": "Out",
    "detalle": "The Wizards will allow Green to remain away from the team while both sides navigate a potential trade, Shams Charania of ESPN reports."
-  },
-  {
-   "jugador": "Tristan Vukcevic",
-   "estado": "Out",
-   "detalle": "Vukcevic (hip) was waived by the Wizards on Thursday, per Josh Robbins of The Athletic."
   },
   {
    "jugador": "Kristaps Porzingis",

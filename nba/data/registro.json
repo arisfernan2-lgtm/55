@@ -643,7 +643,7 @@
   "cuota": 2.0,
   "ev_pct": 23.0,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 0
  },
  {
   "id": "401910236|Hándicap|Orlando Magic",
@@ -660,7 +660,7 @@
   "cuota": 2.0,
   "ev_pct": 22.7,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 0
  },
  {
   "id": "401910240|Hándicap|Boston Celtics",
@@ -677,7 +677,7 @@
   "cuota": 1.93,
   "ev_pct": 17.9,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 1
  },
  {
   "id": "401910237|Hándicap|LA Clippers",
@@ -694,6 +694,6 @@
   "cuota": 2.0,
   "ev_pct": 9.9,
   "stake_pct": 1.0,
-  "resultado": null
+  "resultado": 0
  }
 ]
