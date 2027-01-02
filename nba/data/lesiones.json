@@ -62,6 +62,11 @@
  ],
  "Charlotte Hornets": [
   {
+   "jugador": "Ryan Kalkbrenner",
+   "estado": "Out",
+   "detalle": "Kalkbrenner (thigh) has been ruled out for Saturday's game against the Cavaliers."
+  },
+  {
    "jugador": "Kon Knueppel",
    "estado": "Out",
    "detalle": "Knueppel (hamstring) is now practicing with the Hornets after progressing from individual activities, per Nick Carboni of WCNC Charlotte."
@@ -90,6 +95,11 @@
   }
  ],
  "Cleveland Cavaliers": [
+  {
+   "jugador": "Craig Porter Jr.",
+   "estado": "Day-To-Day",
+   "detalle": "Porter (illness) has been downgraded to questionable for Saturday's game against the Hornets."
+  },
   {
    "jugador": "Jaylon Tyson",
    "estado": "Out",
@@ -260,14 +270,14 @@
  ],
  "LA Clippers": [
   {
+   "jugador": "Jalen Pickett",
+   "estado": "Day-To-Day",
+   "detalle": "Pickett (calf) closed with 11 points (4-6 FG, 3-4 3Pt) in 12 minutes during Friday's 130-95 loss to the Raptors."
+  },
+  {
    "jugador": "Baba Miller",
    "estado": "Day-To-Day",
    "detalle": "Miller (foot) is out for Friday's game against Toronto."
-  },
-  {
-   "jugador": "Jalen Pickett",
-   "estado": "Day-To-Day",
-   "detalle": "Pickett has been ruled out for the remainder of Friday's game against the Raptors due to a left calf contusion, per NBA writer Justin Russo."
   },
   {
    "jugador": "Darius Garland",
@@ -405,21 +415,6 @@
    "jugador": "Herbert Jones",
    "estado": "Day-To-Day",
    "detalle": "Jones (ankle) is listed as questionable for Saturday's game against the Heat."
-  },
-  {
-   "jugador": "Saddiq Bey",
-   "estado": "Day-To-Day",
-   "detalle": "Bey (illness) is listed as probable for Saturday's game versus Miami."
-  },
-  {
-   "jugador": "Zion Williamson",
-   "estado": "Day-To-Day",
-   "detalle": "Williamson (back) is listed as probable for Saturday's game against the Heat."
-  },
-  {
-   "jugador": "Michael Porter Jr.",
-   "estado": "Day-To-Day",
-   "detalle": "Porter (illness) is listed as questionable for Saturday's game against Miami."
   }
  ],
  "New York Knicks": [

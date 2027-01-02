@@ -1,5 +1,45 @@
 {
- "generado": "2027-01-02 10:01 UTC",
+ "generado": "2027-01-02 17:17 UTC",
  "aviso": "Paper trading: el modelo NBA aún no demostró ventaja. Máx. 1% de banca por pick.",
- "picks": []
+ "picks": [
+  {
+   "mercado": "Hándicap",
+   "seleccion": "Dallas Mavericks",
+   "linea": 6.5,
+   "prob_modelo": 0.6267,
+   "prob_mercado": 0.4963,
+   "cuota": 1.99,
+   "edge": 0.1304,
+   "ev_pct": 24.7,
+   "partido": "Atlanta Hawks vs Dallas Mavericks",
+   "inicio": "2027-01-03T00:30Z",
+   "stake_pct": 1.0
+  },
+  {
+   "mercado": "Total",
+   "seleccion": "Más",
+   "linea": 217.5,
+   "prob_modelo": 0.5995,
+   "prob_mercado": 0.4902,
+   "cuota": 1.97,
+   "edge": 0.1093,
+   "ev_pct": 18.1,
+   "partido": "Charlotte Hornets vs Cleveland Cavaliers",
+   "inicio": "2027-01-02T18:00Z",
+   "stake_pct": 1.0
+  },
+  {
+   "mercado": "Total",
+   "seleccion": "Menos",
+   "linea": 225.5,
+   "prob_modelo": 0.6027,
+   "prob_mercado": 0.4944,
+   "cuota": 1.95,
+   "edge": 0.1082,
+   "ev_pct": 17.5,
+   "partido": "Denver Nuggets vs New York Knicks",
+   "inicio": "2027-01-02T22:00Z",
+   "stake_pct": 1.0
+  }
+ ]
 }
